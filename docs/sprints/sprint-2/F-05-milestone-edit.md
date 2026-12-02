@@ -13,6 +13,7 @@
 | 0.5 | 2026-11-23 | ILoveSiesta | Defect #94 group A (`DEF-DEADLINE`): §2 `deadline` uses the exact F-02 v0.5 format (zone required; impossible and non-ISO dates → `INVALID_DATE`, nothing stored); §3 the edit form shows "Invalid date" for a date the browser cannot convert, without a request; AC-05-05 revised, AC-05-10 new; TEST-05-11, TEST-05-12 new; §8.1 added. Written before the regression tests |
 | 0.6 | 2026-11-23 | ILoveSiesta | §8.1 filled with executed RED, GREEN and regression results of #94 group A; no rule change |
 | 0.7 | 2026-11-23 | phet526 | Defect #102 (`DEF-MILESTONE-STATE`): note in §3 that changing `:milestoneId` via Back/Forward / `history.go` closes and resets `MilestoneEditForm` so edits typed for one milestone cannot overwrite another (`TEST-08-21`) |
+| 0.8 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 2 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -124,11 +125,11 @@ No schema change and no migration: `Milestone.title`, `description` and `deadlin
 - [x] All STS tests executed and passing on a fresh test database — on `fdfdff4`: `npm run build` OK; `npm test` server 96 passed (F-05: 7 API + 5 unit), client 19 passed (F-05: 2), 0 failed, 0 skipped; `npm run test:e2e` 4 passed; `python -m unittest discover -s deploy/tests` 17 OK. CI `test-and-docker`: recorded on the PR
 - [x] TDD red → green: failing tests `931814a` (F-05 files only: server 12 failed — 7 API with 404 because the route did not exist, 5 unit with `validateMilestoneUpdate is not a function`; client 2 failed — no "Edit milestone" button) → implementation `fdfdff4` (all pass). TEST-05-06 was corrected before the test commit: its first version set the deadline exactly 2 days back, so the late version counted 3 days (BR-05 rounds up) and failed for the wrong reason
 - [x] SRS BR-13 (v0.6), System SDS §3.1 / §4 / §4.2 / §5 (v0.6), `docs/traceability.md` (v1.5), `docs/features.md` (v1.0) updated
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-2`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-2` — PR #69 approved by phet526 on `b8e57d4` (2026-11-21 05:53Z), merged into `sprint-2` by phet526 → `41e7284`
 
 ### 8.1 Defect #94 group A (`DEF-DEADLINE`, v0.5)
 
 - [x] Contract v0.5 committed before the tests — `6056d1b`
 - [x] RED: `33d0cdf` — TEST-05-11 `expected 200 to be 400` for `2028-02-30T12:00:00.000Z`; TEST-05-12 "Invalid date" not found and an uncaught `RangeError: Invalid time value` (full counts in F-02 §8.1)
 - [x] GREEN: `6eeb7c5`; the same tests pass; full regression on `a0f56b6`: `npm run build` OK; `npm test` server **210 passed** (30 files), client **57 passed** (15 files); `npm run test:e2e` **5 passed** ×3 on a temporary database (ports 3197/5197); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-3` — PR #104 approved by phet526 on `3c8c1f5` (2026-11-23 06:22Z), merged into `sprint-3` by phet526 → `326e66a`; released in `v0.3.0` (`72b589a`); re-test RT-94A PASS (#85 comment 7104098090)

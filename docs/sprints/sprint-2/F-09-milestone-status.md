@@ -8,6 +8,7 @@
 |---|---|---|---|
 | 0.1 | 2026-11-21 | phet526 | Initial contract for F-09 (issue #67), incorporating the team decision on BR-05 rev. / CHG-03 |
 | 0.2 | 2026-11-21 | phet526 | Definition of Done filled with executed RED/GREEN and regression results (#67) |
+| 0.3 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 1 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -118,4 +119,4 @@ No schema change and no migration. Uses existing `Milestone.deadline`, `Submissi
 - [x] All STS tests executed and passing on a fresh test database — on `31949c8`: `npm run build` OK; `npm test` server **114 passed** (16 files; F-09: 5 API + 1 unit), client **25 passed** (8 files; F-09: 2), 0 failed, 0 skipped; `npm run test:e2e` **4 passed**; `python -m unittest discover -s deploy/tests` **17 OK**
 - [x] TDD red → green evidence recorded — contract `62522ec` → RED `f9eab65` (build OK; server **6 failed / 108 passed**: `TEST-09-01..05` returned `status: undefined`, `TEST-09-06` `deriveMilestoneStatus is not a function`; client **2 failed / 23 passed**: `TEST-09-07/08` status badges missing) → GREEN `31949c8` (all pass; existing Sprint 1/2 tests unchanged)
 - [x] SRS (`BR-12`, v0.9), System SDS (`docs/system-sds.md` v0.11), `docs/traceability.md` (v2.2), `docs/features.md` (v1.6), and `docs/ai-use.md` updated
-- [ ] PR reviewed by ILoveSiesta (approve before merge) and merged into `sprint-2`
+- [x] PR reviewed by ILoveSiesta (approve before merge) and merged into `sprint-2` — PR #77 approved by ILoveSiesta on `35b029f` (2026-11-21 14:03Z), merged into `sprint-2` by ILoveSiesta → `1da45f5`
