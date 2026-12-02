@@ -16,7 +16,7 @@ under the IDs given. Contract and test details are in `docs/sprints/` and `docs/
 |---|---|
 | Sprint 1 release (Deliverable 1) | `v0.1.0` = `25211ac` (6 Nov 2026) |
 | Accepted Sprint 1 release (Lab 6) | `v0.1.2` = `9dd9239`, Deploy demo run 44744094900, Cloud Run revision `cpms-00008-qwd`; accepted without conditions by the partner team (YourMoneyOurMoney) on 2026-11-20 |
-| Previous releases on `main` | `v0.2.0` = `7c3a970` (Sprint 2), Deploy demo run 44915248527, revision `cpms-00009-w5t` |
+| Previous release on `main` | `v0.2.0` = `7c3a970` (Sprint 2), Deploy demo run 44915248527, revision `cpms-00009-w5t` |
 | Current release on `main` | `v0.3.0` = `72b589a` (Sprint 3 release candidate, Deliverable 2 and Lab 7), release PR #109, Deploy demo run 45149777839 (`cpms-00010-6x8`), then re-run 45198256294 with an empty `image_tag` (`cpms-00011-hwv`, the revision submitted for Deliverable 2) |
 | Next release | `v1.0.0` from `sprint-3` (final delivery) |
 | Original critical journey | Supervisor creates a milestone → student submits → supervisor records feedback → student sees it (TEST-E2E-01, `e2e/sprint1-normal-journey.spec.ts`); rejection journey TEST-E2E-02 (4th version rejected). Both run in `npm run test:e2e` on every release candidate |

@@ -45,12 +45,13 @@ fixed test-first and reviewed in Sprint 3 (register §3). All of them were re-te
 ## 3. Sprint 1 continuity
 
 The original Sprint 1 critical journey (TEST-E2E-01) and the rejection journey (TEST-E2E-02) run in
-`npm run test:e2e` on the release-preparation code: 15 passed in each of 3 runs (§4). The same journey is checked by hand on the public URL
-after `v0.3.0` is deployed (#85).
+`npm run test:e2e` on the release-preparation code: 15 passed in each of 3 runs (§4). The same journey was checked by hand on the public URL
+after `v0.3.0` was deployed: PD3-04..PD3-06 PASS (#85 comment 7130573242).
 
 ## 4. Product Definition of Done (release candidate)
 
-Checked on `chore/v0.3.0-rc-prep` (#107). The same checks are run again on the release commit on `main` (#85).
+Checked on `chore/v0.3.0-rc-prep` (#107). The same checks were run again on the release commit `72b589a` on `main`
+with the same counts (#85 comment 7097261900).
 
 - [x] Sprint 2 features complete (`v0.2.0`); Sprint 3 contracts for every remaining baseline feature (F-10..F-13)
 - [x] At least one Sprint 3 workflow implemented and tested: F-13 team management
@@ -73,8 +74,8 @@ are targets, not commitments.
 |---|---|---|---|---|---|
 | #85 release `v0.3.0` | **Done** on 2026-11-24: `72b589a`, revision `cpms-00011-hwv` (§4, register §3) | — | ILoveSiesta (release), phet526 (review, signed-in checks) | #107 merged | 28 Nov (met) |
 | F-10 Progress board (AC-10-01..07) | Planned, contract v0.2 | Issue, RED (TEST-10-01..08), implementation, review | phet526 | F-09 (done) | 9 Dec (was 2 Dec) |
-| F-12 Submission filter (AC-12-01..08) | Planned, contract v0.2 | Settle the open questions from the PR #87 review (empty query values; `isLatest` across all versions) in the contract, then RED (TEST-12-01..08), implementation, review | ILoveSiesta | F-09 (done) | 10 Dec (was 2 Dec) |
 | F-11 Summary report + NFR-10 (AC-11-01..08) | Planned, contract v0.1 | Settle the `groupBy` note from the PR #87 review in the contract; RED (TEST-11-01..09), implementation, `npm run test:perf` against the 20 × 10 × 3 dataset | ILoveSiesta | F-08, F-09 (done) | 9–10 Dec (was 4 Dec) |
+| F-12 Submission filter (AC-12-01..08) | Planned, contract v0.2 | Settle the open questions from the PR #87 review (empty query values; `isLatest` across all versions) in the contract, then RED (TEST-12-01..08), implementation, review | ILoveSiesta | F-09 (done) | 10 Dec (was 2 Dec) |
 | NFR-11 viewport checks (TD-03) | In progress (two E2E specs at phone width) | Playwright journeys of the main screens at 375 px and 1280 px | phet526 | F-10..F-12 merged | 10 Dec (was 6 Dec) |
 | TD-01 browser E2E for Sprint 2 and 3 screens | E2E covers Sprint 1, #54, F-13 and #103 | One E2E journey through F-05..F-09 and F-10..F-12 | ILoveSiesta | F-10..F-12 merged | 11 Dec (was 6 Dec) |
 | TD-02 NFR-05 forced 5xx shape | Shape checked for unexpected errors by TEST-90-13 (#90) | Confirm coverage in the traceability; add a test only if a gap remains | phet526 | — | 10 Dec (was 6 Dec) |
