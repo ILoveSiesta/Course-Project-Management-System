@@ -30,6 +30,7 @@ Course Project Management System — CPE334 Theme 6
 | 0.24 | 2026-11-23 | phet526 | Defect #102 (`DEF-MILESTONE-STATE`): §3.2 require detail pages keyed by a route parameter (`:milestoneId` / `:teamId`, including Supervisor/Student milestone detail, Grade card, Edit milestone, Feedback, Revision history, and Supervisor team detail) to reset page and child-form state to Loading immediately when the route parameter changes |
 | 0.25 | 2026-11-23 | ILoveSiesta | Defect #103 (`DEF-GRADE-BUTTON-SHIFT`): §3.2 an action that cannot be undone is never placed where a moving layout can put it under a click meant for another button; the F-08 Grade card keeps **Save grade** and **Release grade** on one row and its alert after the buttons (F-08 v0.16) |
 | 0.26 | 2026-11-23 | ILoveSiesta | Release candidate `v0.3.0` (#107): §2.1/§3.1 headings and the navigation diagram describe the current product; §2.2 `daysLate` is guaranteed by the service (no database check, F-03 v0.5) and only `TeamMembership` rows are ever deleted (F-13); §2.3 records what was added after Sprint 1; §3.2 validation is done by the API (the client does not repeat length checks); §4 `GET /api/ready` needs no token; §9 the test database is reset once per test run and E2E covers F-13 and F-08 |
+| 0.27 | 2026-12-03 | ILoveSiesta | F-11 implemented (#113): §2 data note, §3.1 summary report screen and navigation, §4.3 endpoint no longer planned |
 
 Requirement IDs (FR/BR/NFR/D) refer to `docs/srs.md`. Feature contracts in `docs/sprints/sprint-N/` give the
 exact endpoint request/response shapes; this document defines the shared structure and conventions they follow.
@@ -138,7 +139,7 @@ Foreign keys use `ON DELETE RESTRICT`: no operation deletes users, teams, milest
 - Grades and grade release (FR-18, FR-19): `Grade` and `Milestone.gradesReleasedAt`, migration `f08_grades` (F-08, §2.2). This is the only migration after Sprint 1.
 - Team–milestone status (FR-20, BR-12) is **derived** from existing data at request time, not stored (F-09).
 - Team management (FR-07, F-13) reuses `Team`, `TeamMembership` and `SupervisorAssignment`; no migration.
-- F-10, F-11 and F-12 (planned) read existing data only; their contracts state no schema change and no migration.
+- F-11 (implemented, #113) and F-10, F-12 (planned) read existing data only; no schema change and no migration.
 
 ### 2.4 Migrations and seed data
 
@@ -165,6 +166,7 @@ flowchart TD
   SH --> SM["/student/milestones/:id<br/>submit · versions · feedback · grade"]
   SM --> SR["/student/milestones/:id/history"]
   PH --> PT["/supervisor/teams/:id<br/>members · milestones · create milestone"]
+  PH --> RP["/supervisor/report<br/>summary report"]
   PT --> PM["/supervisor/milestones/:id<br/>versions · feedback · edit · grade"]
   PM --> PR["/supervisor/milestones/:id/history"]
 ```
@@ -177,6 +179,7 @@ flowchart TD
 | My teams | Supervisor | Assigned teams with members; create-team form (`F-13`) | F-02, F-13 |
 | Supervisor team detail | Supervisor | Member management (unassigned-student picker, add/remove member); milestone list with derived status badge; create-milestone form, optionally for several assigned teams at once | F-02, F-06, F-09, F-13 |
 | Supervisor milestone detail | Supervisor | Versions with late badge; add feedback to a version; edit the milestone and extend its deadline; record, change and release the grade | F-03, F-04, F-05, F-08 |
+| Summary report | Supervisor | Per assigned team: milestones by derived status, late versions, average of released grades, and totals; table from 1024 px, one card per team below | F-11 |
 | Revision history | All | Dedicated read-only revision history per milestone: version ordering (`desc`/`asc`), `Latest` badge, submitter/time, late status, and per-version feedback with author and time | F-07 |
 
 A header on every signed-in page shows the user's name, role and a **Log out** button. Visiting a page for the
@@ -279,7 +282,7 @@ Exact request/response shapes are defined in each feature contract.
 
 ### 4.3 Sprint 3 endpoints (contracts in `docs/sprints/sprint-3/`)
 
-F-13 is implemented (#83). F-10, F-11 and F-12 are planned: read-only endpoints, no schema change; status comes from the F-09 helper with one `now` per request.
+F-13 (#83) and F-11 (#113) are implemented. F-10 and F-12 are planned. All four are without schema change; F-10..F-12 are read-only and take the status from the F-09 helper with one `now` per request.
 
 | Method | Path | Role | Feature | Screen |
 |---|---|---|---|---|
@@ -288,7 +291,7 @@ F-13 is implemented (#83). F-10, F-11 and F-12 are planned: read-only endpoints,
 | POST | `/api/teams/:teamId/members` | Supervisor, assigned (student `403`) | F-13 | `/supervisor/teams/:teamId` |
 | DELETE | `/api/teams/:teamId/members/:studentId` | Supervisor, assigned (student `403`) | F-13 | `/supervisor/teams/:teamId` |
 | GET | `/api/board` | Any, scoped (student: own team; supervisor: assigned teams) | F-10 (planned) | `/student/board`, `/supervisor/board` |
-| GET | `/api/reports/summary` | Supervisor, assigned teams (student 403) | F-11 (planned) | `/supervisor/report` |
+| GET | `/api/reports/summary` | Supervisor, assigned teams (student 403); query parameters ignored | F-11 | `/supervisor/report` |
 | GET | `/api/submissions?teamId=&milestoneId=&status=` | Supervisor, assigned teams (student 403; invalid filter 400 `INVALID_FILTER`; out-of-scope team/milestone 404) | F-12 (planned) | `/supervisor/submissions` |
 
 ## 5. Roles and permissions

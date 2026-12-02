@@ -4,7 +4,7 @@
 > tests (`test(F-11): ...`), then the implementation (`feat(F-11): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.3):** contract written in #84 (v0.1), revised in #113 before the tests (v0.2) and after the self-review of the screen (v0.3). Implementation
+> **Status (v0.4):** contract written in #84 (v0.1), revised in #113 before the tests (v0.2) and after the self-review of the screen (v0.3); implemented and tested in #113 (v0.4: Definition of Done). Implementation
 > in #113 (contract → RED → GREEN).
 
 | Version | Date | Author(s) | Change |
@@ -12,6 +12,7 @@
 | 0.1 | 2026-11-22 | ILoveSiesta | Initial contract for F-11 and the NFR-10 measurement plan (SR-05) (#84) |
 | 0.2 | 2026-12-02 | ILoveSiesta | Before the tests (#113): §2.4 late-version count grouped by `milestoneId` (no `teamId` column on `Submission`; note from the PR #87 review); §2.2 rounding with integer arithmetic; §2.4 NFR-10 endpoints are added by each feature's PR and the numbers for the release are taken on the release commit (#119); §3 links and screen layout; §7 tests use their own teams (seed teams can hold data of other test files), TEST-11-08 in its own spec file, new unit test TEST-11-10 |
 | 0.3 | 2026-12-03 | ILoveSiesta | §3 after the self-review of the GREEN code (#113): the table needs about 1000 px for its nine columns, so at 768 px the last two columns were only reachable by scrolling inside the card; the table is now shown from 1024 px and the cards below 1024 px. AC-11-07 (375 px cards, 1280 px table) is unchanged |
+| 0.4 | 2026-12-03 | ILoveSiesta | Definition of Done filled with the RED, GREEN, regression and NFR-10 results (#113); §2.4 records the measured SQL statement count |
 
 ## 1. Linked requirements
 
@@ -51,7 +52,7 @@
 
 ### 2.4 Query design and NFR-10 measurement plan (SR-05)
 
-- **Queries:** one `team.findMany` in scope with milestones (the F-09 `milestoneInclude` for status) and the score of each milestone's grade, plus one `submission.groupBy({ by: ["milestoneId"], where: { daysLate: { gt: 0 }, milestone: { team: <scope> } }, _count })`. `Submission` has `milestoneId` and no `teamId` column, so the late counts are grouped by milestone and added up per team through the milestones already loaded (note from the PR #87 review). Two queries per request whatever the number of teams; no per-team or per-milestone query.
+- **Queries:** one `team.findMany` in scope with milestones (the F-09 `milestoneInclude` for status) and the score of each milestone's grade, plus one `submission.groupBy({ by: ["milestoneId"], where: { daysLate: { gt: 0 }, milestone: { team: <scope> } }, _count })`. `Submission` has `milestoneId` and no `teamId` column, so the late counts are grouped by milestone and added up per team through the milestones already loaded (note from the PR #87 review). Two Prisma calls per request; measured on a throwaway database they run 5 SQL statements both for 2 teams and for 20 teams (60 milestones), so there is no per-team or per-milestone query.
 - A grade counts as released only when its milestone has `gradesReleasedAt` set (BR-11).
 - **NFR-10 target (SRS):** p95 API response ≤ 500 ms for list and report endpoints with 20 teams, 10 milestones each and 3 versions per milestone.
 - **Dataset:** created by the performance test in the separate test database (`cpms_test`), never on the GCP demo database: one supervisor assigned to 20 teams; 10 milestones per team (200); 3 versions per milestone (600 submissions); feedback on the latest version of half the milestones; released grades on a quarter of the milestones.
@@ -142,10 +143,19 @@ No schema change and no migration. Reads `Team`, `SupervisorAssignment`, `Milest
 
 ## 8. Definition of Done and evidence
 
-- [ ] All AC-11-01..AC-11-08 implemented
-- [ ] All STS tests executed and passing on a fresh test database (command, commit and pass/fail/skip counts recorded here)
-- [ ] NFR-10 table (endpoint, p50, p95, max, commit, machine) recorded here and in `docs/traceability.md`
-- [ ] TDD red → green evidence recorded (contract commit → RED commit with tests only → GREEN commit)
-- [ ] Existing Sprint 1–2 tests, F-08 grade tests and F-09 status tests still pass (none weakened or skipped)
-- [ ] `docs/system-sds.md`, `docs/traceability.md`, `docs/features.md` and `docs/ai-use.md` updated
+- [x] AC-11-01..AC-11-07 implemented; AC-11-08 implemented for the endpoints that exist (see the NFR-10 item)
+- [x] All STS tests executed and passing on a fresh test database, on `61d2356` (code of #113): `npm run build` OK; `npm test` server **217 passed** (32 files; F-11: TEST-11-01..06 in `summary-report.api.test.ts`, TEST-11-10 in `summary-report.test.ts`), client **69 passed** (18 files; TEST-11-07 ×4 in `SummaryReport.test.tsx`); `npm run test:e2e` **16 passed** in each of 3 runs on a throwaway database (ports 3197/5197; TEST-11-08 in `e2e/f11-summary-report.spec.ts`); `npm run test:perf --prefix server` **1 passed** (TEST-11-09); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
+- [x] NFR-10 table (TEST-11-09 on `61d2356`, 20 teams × 10 milestones × 3 versions, 5 warm-up + 30 measured calls; machine: Intel i5-11400H, 12 cores, 16 GB, Windows 11 (10.0.26300), Node v24.14.0, PostgreSQL 16 in Docker):
+
+  | Endpoint | p50 (ms) | p95 (ms) | max (ms) | Target p95 |
+  |---|---|---|---|---|
+  | `GET /api/reports/summary` | 14.6 | 16.8 | 19.0 | ≤ 500 ms — PASS |
+  | `GET /api/teams/:teamId/milestones` | 11.0 | 15.6 | 19.6 | ≤ 500 ms — PASS |
+  | `GET /api/board` (F-10) | — | — | — | added by #112 |
+  | `GET /api/submissions` (F-12) | — | — | — | added by #114 |
+
+  NFR-10 stays INCOMPLETE until all four endpoints are measured on the release-preparation commit (#119).
+- [x] TDD red → green: contract v0.2 `a443a82` → RED `6a077cb` (tests only, plus the `test:perf` script and its Vitest config): build OK; server **7 failed / 210 passed** (TEST-11-01..06 `expected 404 to be 200` at the supervisor1 positive control because `GET /api/reports/summary` did not exist; TEST-11-10 `mod.averageScore is not a function`); client **3 failed / 66 passed** (no "Summary report" link, heading or alert); `test:perf` 1 failed (`expected 404 to be 200`); E2E TEST-11-08 1 failed (no "Summary report" link). Passing at RED as a guard: the student case of TEST-11-07 (no link, `/supervisor/report` sends a student to `/student`). Two test mistakes were fixed before the RED commit: deadlines exactly N days back gave `daysLate` N+1 by the time of the request (now 10 minutes inside), and the empty-state UI test passed on the dashboard's identical text (now checks the report heading and URL first) → GREEN `764d6b9` (all pass) → self-review fix `61d2356` (layout, contract v0.3; tests unchanged)
+- [x] Existing Sprint 1–3 tests still pass (none weakened or skipped): server 210 → 217, client 65 → 69, E2E 15 → 16
+- [x] `docs/system-sds.md`, `docs/traceability.md`, `docs/features.md`, `docs/sprints/sprint-3/README.md` and `docs/ai-use.md` updated
 - [ ] PR reviewed by the teammate (approve before merge) and merged into `sprint-3`
