@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Milestone, MilestoneStatus, Person, Team } from "../api.js";
 import { formatDeadline } from "../format.js";
 
-const STATUS_BADGE_CLASS: Record<MilestoneStatus, string> = {
+export const STATUS_BADGE_CLASS: Record<MilestoneStatus, string> = {
   "Not submitted": "badge badge-neutral",
   Overdue: "badge badge-danger",
   Submitted: "badge",

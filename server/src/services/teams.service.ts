@@ -18,7 +18,7 @@ const teamInclude = {
   supervisorAssignments: { include: { supervisor: { select: personSelect } } },
 } satisfies Prisma.TeamInclude;
 
-const milestoneInclude = {
+export const milestoneInclude = {
   createdBy: { select: { id: true, name: true } },
   // F-09 (no N+1): load only the latest submission version and its feedback count.
   submissions: {
