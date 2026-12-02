@@ -12,6 +12,7 @@ import { SupervisorTeam } from "./components/SupervisorTeam.js";
 import { StudentMilestone } from "./components/StudentMilestone.js";
 import { SupervisorMilestone } from "./components/SupervisorMilestone.js";
 import { RevisionHistory } from "./components/RevisionHistory.js";
+import { SummaryReport } from "./components/SummaryReport.js";
 import { ProtectedRoute } from "./components/ProtectedRoute.js";
 
 export function AppRoutes() {
@@ -79,6 +80,14 @@ export function AppRoutes() {
             element={
               <ProtectedRoute allowedRole="SUPERVISOR">
                 <SupervisorBoard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/supervisor/report"
+            element={
+              <ProtectedRoute allowedRole="SUPERVISOR">
+                <SummaryReport />
               </ProtectedRoute>
             }
           />

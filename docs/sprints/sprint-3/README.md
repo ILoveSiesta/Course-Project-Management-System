@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 0.1 | 2026-11-23 | ILoveSiesta | Sprint 3 status at the release candidate `v0.3.0` (#107): contracts, implemented progress, defect fixes, Product Definition of Done and the remaining-work plan to 13 Dec |
 | 0.2 | 2026-12-02 | ILoveSiesta | Status after `v0.3.0` was released and deployed (#110): PR numbers of #107/#85, F-13 post-deployment checks, release item of the Definition of Done, #85 done in §5, and new targets after the final examinations (the 2–6 Dec targets were missed) |
+| 0.3 | 2026-12-03 | ILoveSiesta | F-11 and SR-05 status after #113 |
 
 Staging branch: `sprint-3`, opened from the Sprint 2 release `v0.2.0` (`7c3a970`) on 2026-11-21 (#81, PR #82). It
 stays open until the final release `v1.0.0`. Scope and dates: [`../plan.md`](../plan.md) v0.7. Findings and
@@ -34,9 +35,9 @@ the other student before merging, and was merged with a merge commit.
 |---|---|---|---|---|
 | F-13 Team management | FR-07, BR-10, BR-14, NFR-08 | AC-13-01..AC-13-15 | **Tested**; post-deployment checks on `v0.3.0` PASS (PD3-10, PD3-11, PD3-13, PD3-15, and NFR08-01/02 after a redeploy that ran the seed; #85 comment 7130573242). Independent acceptance by the partner team is planned on the final release (§5) | Contract `26b20bc` → RED `eae26bf` (server 11 failed: routes and validation functions missing) → implementation `0f39b85`. Fixes found in review followed the same order: RED `a1632b9` (case-insensitive duplicate names, INT4 ids, concurrent creation) and RED for TEST-13-19 (`cpms-migrate` seed re-run restoring removed memberships) before each fix. TEST-13-01..TEST-13-20 pass on `1397c2e` (CI 45005779308); TEST-13-21 (#94) and TEST-13-22 (#102) added later. E2E `e2e/f13-team-management.spec.ts` |
 | F-10 Progress board | FR-21 | AC-10-01..AC-10-07 | **Planned** (contract v0.2) | TEST-10-01..TEST-10-08 specified, not implemented |
-| F-11 Summary report | FR-22, NFR-10 | AC-11-01..AC-11-08 | **Planned** (contract v0.1, including the NFR-10 measurement plan) | TEST-11-01..TEST-11-09 specified, not implemented |
+| F-11 Summary report | FR-22, NFR-10 | AC-11-01..AC-11-08 | **Tested** on `61d2356`, re-run with F-10 merged on `e13f745` (#113, PR pending review; not yet released) | Contract v0.2 `a443a82` → RED `6a077cb` → GREEN `764d6b9`; TEST-11-01..08 and TEST-11-10 pass; TEST-11-09 measured for 2 of 4 endpoints |
 | F-12 Submission filter | FR-23 | AC-12-01..AC-12-08 | **Planned** (contract v0.2) | TEST-12-01..TEST-12-08 specified, not implemented |
-| SR-05 Performance (NFR-10) | NFR-10 | AC-11-08 | **Planned** | Measured with F-11 (`npm run test:perf`) |
+| SR-05 Performance (NFR-10) | NFR-10 | AC-11-08 | **In progress**: p95 `/api/reports/summary` 17.8 ms, `/api/board` 15.7 ms, `/api/teams/:id/milestones` 10.7 ms on `e13f745` (F-10 + F-11); `/api/submissions` added with F-12 | `npm run test:perf --prefix server`; release numbers in #119 |
 | SR-06 Responsive UI (NFR-11) | NFR-11 | AC-10-07, AC-11-07, AC-12-08 + existing screens | **In progress**: #54 wrapping E2E and the #103 E2E at 320/375 px; no viewport suite for every screen | `e2e/issue54-text-wrapping.spec.ts`, `e2e/f08-grade-double-click.spec.ts` |
 
 **Hardening in Sprint 3:** eight defect issues with eleven finding IDs were triaged, revised in the contracts,

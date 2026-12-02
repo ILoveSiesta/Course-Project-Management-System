@@ -373,3 +373,30 @@ export interface BoardResponse {
 export async function getBoardApi(token: string): Promise<BoardResponse> {
   return apiRequest<BoardResponse>(token, "/board");
 }
+
+// --- F-11: supervisor summary report ---
+
+export const REPORT_STATUSES: MilestoneStatus[] = ["Not submitted", "Overdue", "Submitted", "Submitted late", "Reviewed"];
+
+export interface ReportCounts {
+  milestoneCount: number;
+  statusCounts: Record<MilestoneStatus, number>;
+  lateSubmissions: number;
+  releasedGradeCount: number;
+  averageReleasedGrade: number | null;
+}
+
+export interface TeamReportRow extends ReportCounts {
+  teamId: number;
+  teamName: string;
+}
+
+export interface SummaryReport {
+  generatedAt: string;
+  teams: TeamReportRow[];
+  totals: ReportCounts;
+}
+
+export async function getSummaryReportApi(token: string): Promise<SummaryReport> {
+  return apiRequest<SummaryReport>(token, "/reports/summary");
+}

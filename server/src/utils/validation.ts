@@ -227,6 +227,92 @@ export function deriveMilestoneStatus(input: {
   return now.getTime() > deadline.getTime() ? "Overdue" : "Not submitted";
 }
 
+// F-11 (FR-22): summary report aggregation. Pure functions; the service only loads the data.
+export const MILESTONE_STATUSES: readonly MilestoneStatus[] = [
+  "Not submitted",
+  "Overdue",
+  "Submitted",
+  "Submitted late",
+  "Reviewed",
+];
+
+export type StatusCounts = Record<MilestoneStatus, number>;
+
+export interface TeamReportInput {
+  teamId: number;
+  teamName: string;
+  statuses: MilestoneStatus[];
+  lateSubmissions: number;
+  releasedScores: number[];
+}
+
+export interface ReportCounts {
+  milestoneCount: number;
+  statusCounts: StatusCounts;
+  lateSubmissions: number;
+  releasedGradeCount: number;
+  averageReleasedGrade: number | null;
+}
+
+export interface TeamReportRow extends ReportCounts {
+  teamId: number;
+  teamName: string;
+}
+
+const emptyStatusCounts = (): StatusCounts =>
+  Object.fromEntries(MILESTONE_STATUSES.map((s) => [s, 0])) as StatusCounts;
+
+// Mean of integer scores, half up to one decimal place, in integer arithmetic: round(10 * sum / count) / 10.
+function averageOf(sum: number, count: number): number | null {
+  if (count === 0) return null;
+  return Math.floor((20 * sum + count) / (2 * count)) / 10;
+}
+
+export function averageScore(scores: number[]): number | null {
+  return averageOf(
+    scores.reduce((a, b) => a + b, 0),
+    scores.length
+  );
+}
+
+export function buildSummaryReport(inputs: TeamReportInput[]): { teams: TeamReportRow[]; totals: ReportCounts } {
+  const totals = { counts: emptyStatusCounts(), milestones: 0, late: 0, scoreSum: 0, scoreCount: 0 };
+
+  const teams = inputs.map((input) => {
+    const statusCounts = emptyStatusCounts();
+    for (const status of input.statuses) statusCounts[status] += 1;
+    const scoreSum = input.releasedScores.reduce((a, b) => a + b, 0);
+
+    for (const s of MILESTONE_STATUSES) totals.counts[s] += statusCounts[s];
+    totals.milestones += input.statuses.length;
+    totals.late += input.lateSubmissions;
+    totals.scoreSum += scoreSum;
+    totals.scoreCount += input.releasedScores.length;
+
+    return {
+      teamId: input.teamId,
+      teamName: input.teamName,
+      milestoneCount: input.statuses.length,
+      statusCounts,
+      lateSubmissions: input.lateSubmissions,
+      releasedGradeCount: input.releasedScores.length,
+      averageReleasedGrade: averageOf(scoreSum, input.releasedScores.length),
+    };
+  });
+
+  return {
+    teams,
+    totals: {
+      milestoneCount: totals.milestones,
+      statusCounts: totals.counts,
+      lateSubmissions: totals.late,
+      releasedGradeCount: totals.scoreCount,
+      // Mean over all released grades, not the mean of the team means (contract §2.1).
+      averageReleasedGrade: averageOf(totals.scoreSum, totals.scoreCount),
+    },
+  };
+}
+
 const TEAM_NAME_MAX = 80;
 
 // F-13 (FR-07): team name is a trimmed string 1–80 characters.
