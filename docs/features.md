@@ -21,7 +21,8 @@
 | 1.7 | 2026-11-22 | phet526 | F-13 status updated to Implemented (#83) |
 | 1.8 | 2026-11-22 | ILoveSiesta | F-10, F-11, F-12: contracts written (#84), status Contract; implementation after Deliverable 2 (renumbered from 1.7 after F-13 PR #88 took 1.7) |
 | 1.9 | 2026-11-23 | ILoveSiesta | Release candidate `v0.3.0` (#107): statuses use the defined values with their evidence (Sprint 1 accepted in Lab 6, Sprint 2 tested and released in `v0.2.0`, F-13 tested, F-10..F-12 planned with contracts); intro no longer says Sprint 2–3 are unspecified |
-| 1.10 | 2026-12-03 | ILoveSiesta | F-11 status Tested (#113, not yet released) |
+| 2.0 | 2026-12-02 | phet526 | F-10 Progress board status updated to Tested (#112, `af2fb03`, CI `46929513964`) |
+| 2.1 | 2026-12-03 | ILoveSiesta | F-11 status Tested (#113, not yet released) (renumbered from 1.10: PR #123 (F-10) used 2.0 first) |
 
 Requirement IDs refer to `docs/srs.md`. Every feature has a GitHub issue and an engineering contract in
 `docs/sprints/sprint-1/`, `docs/sprints/sprint-2/` or `docs/sprints/sprint-3/`. Defect fixes are listed in
@@ -42,7 +43,7 @@ Status values: **Planned** (contract only) · **In progress** · **Implemented**
 | F-07 | Revision history | Full version history per team–milestone with feedback on each version | FR-15, BR-09 | F-03, F-04 | 2 | #64 | Tested (released `v0.2.0`) |
 | F-08 | Grades and release | Record a grade per team–milestone; release grades; students see released grades only | FR-18, FR-19, BR-11 | F-03 | 2 | #66 | Tested (released `v0.2.0`) |
 | F-09 | Team–milestone status | Derived status (Not submitted, Overdue, Submitted, Submitted late, Reviewed) shown on lists | FR-20, BR-12 | F-03, F-04 | 2 | #67 | Tested (released `v0.2.0`) |
-| F-10 | Progress board | Student: own team's milestones by status; supervisor: teams × milestones board | FR-21 | F-09 | 3 | #84 (contract) | Planned (contract `docs/sprints/sprint-3/F-10-progress-board.md` v0.2); implementation after D2 |
+| F-10 | Progress board | Student: own team's milestones by status; supervisor: teams × milestones board | FR-21 | F-09 | 3 | #84 (contract); #112 | Tested (`af2fb03`, CI `46929513964`; release in `v1.0.0`) |
 | F-11 | Supervisor summary report | Per-team counts by status, late submissions, average released grade | FR-22, NFR-10 | F-08, F-09 | 3 | #84 (contract), #113 | Tested (on `61d2356`, not yet released; contract `docs/sprints/sprint-3/F-11-summary-report.md` v0.4; NFR-10 measured for 2 of 4 endpoints) |
 | F-12 | Submission filtering | Filter supervisor submission list by team, milestone and status | FR-23 | F-09 | 3 | #84 (contract) | Planned (contract `docs/sprints/sprint-3/F-12-submission-filter.md` v0.2); implementation after D2 |
 | F-13 | Team management | Supervisor creates teams they supervise and manages members (D-06) | FR-07, BR-10, BR-14 | F-01 | 3 | #83 | Tested (released in `v0.3.0`, #85) |

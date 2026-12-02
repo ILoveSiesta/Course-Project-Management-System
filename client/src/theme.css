@@ -512,6 +512,132 @@ a:hover {
   font-size: 0.9rem;
 }
 
+/* --- F-10 Progress board (NFR-11: no horizontal page scroll at 375 px and 1280 px) --- */
+
+.page-actions {
+  margin: 0 0 16px;
+}
+
+.board-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.board-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.board-group-count {
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.board-desktop {
+  display: none;
+}
+
+.board-mobile {
+  display: block;
+}
+
+.board-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.board-table th,
+.board-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.board-table thead th {
+  font-weight: 600;
+  background: var(--color-bg);
+  min-width: 8rem;
+  max-width: 14rem;
+  overflow-wrap: break-word;
+}
+
+.board-table thead th:first-child {
+  min-width: 10rem;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.board-table th[scope="row"] {
+  min-width: 10rem;
+  max-width: 16rem;
+  overflow-wrap: anywhere;
+  position: sticky;
+  left: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+
+.board-table td {
+  white-space: nowrap;
+}
+
+.board-cell-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.board-cell-link {
+  text-decoration: none;
+}
+
+.board-mobile-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.board-mobile-list li:last-child {
+  border-bottom: none;
+}
+
+.board-mobile-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.board-mobile-title {
+  color: var(--color-primary);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .board-desktop {
+    display: block;
+  }
+
+  .board-mobile {
+    display: none;
+  }
+}
+
 /* --- F-11 summary report: table at >= 1024 px, cards below (contract v0.3) --- */
 
 .page-links {

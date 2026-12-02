@@ -70,6 +70,9 @@ export const SupervisorHome: React.FC = () => {
       <h2 className="page-title">Supervisor Dashboard</h2>
       <p className="page-subtitle">Welcome, {user?.name}!</p>
       <div className="page-links">
+        <Link className="btn btn-secondary" to="/supervisor/board">
+          Progress board
+        </Link>
         <Link className="btn btn-secondary" to="/supervisor/report">
           Summary report
         </Link>

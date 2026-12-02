@@ -6,6 +6,8 @@ import { Login } from "./components/Login.js";
 import { Header } from "./components/Header.js";
 import { StudentHome } from "./components/StudentHome.js";
 import { SupervisorHome } from "./components/SupervisorHome.js";
+import { StudentBoard } from "./components/StudentBoard.js";
+import { SupervisorBoard } from "./components/SupervisorBoard.js";
 import { SupervisorTeam } from "./components/SupervisorTeam.js";
 import { StudentMilestone } from "./components/StudentMilestone.js";
 import { SupervisorMilestone } from "./components/SupervisorMilestone.js";
@@ -42,6 +44,14 @@ export function AppRoutes() {
             }
           />
           <Route
+            path="/student/board"
+            element={
+              <ProtectedRoute allowedRole="STUDENT">
+                <StudentBoard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/student/milestones/:milestoneId"
             element={
               <ProtectedRoute allowedRole="STUDENT">
@@ -62,6 +72,14 @@ export function AppRoutes() {
             element={
               <ProtectedRoute allowedRole="SUPERVISOR">
                 <SupervisorHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/supervisor/board"
+            element={
+              <ProtectedRoute allowedRole="SUPERVISOR">
+                <SupervisorBoard />
               </ProtectedRoute>
             }
           />

@@ -342,6 +342,38 @@ export async function logoutApi(token: string): Promise<void> {
   await sendRequest<void>("/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
 }
 
+// --- F-10: progress board ---
+
+export interface BoardColumn {
+  key: string;
+  title: string;
+  firstDeadline: string;
+}
+
+export interface BoardMilestone {
+  id: number;
+  title: string;
+  deadline: string;
+  status: MilestoneStatus;
+  columnKey: string;
+}
+
+export interface BoardTeam {
+  id: number;
+  name: string;
+  milestones: BoardMilestone[];
+}
+
+export interface BoardResponse {
+  generatedAt: string;
+  columns: BoardColumn[];
+  teams: BoardTeam[];
+}
+
+export async function getBoardApi(token: string): Promise<BoardResponse> {
+  return apiRequest<BoardResponse>(token, "/board");
+}
+
 // --- F-11: supervisor summary report ---
 
 export const REPORT_STATUSES: MilestoneStatus[] = ["Not submitted", "Overdue", "Submitted", "Submitted late", "Reviewed"];
