@@ -19,6 +19,7 @@
 | 0.11 | 2026-11-23 | phet526 | Address PR #99 round-2 review: clarify in §8.2 that only `TEST-01-15u`, `TEST-01-17u`, and `TEST-92-01` failed for the defect on `c310768` while `TEST-01-15`'s delegate spy broke `TEST-01-16`/`TEST-01-17` (and failed on `d888ee7`), aligning §8.2 with `docs/traceability.md` `2.19` |
 | 0.12 | 2026-11-23 | ILoveSiesta | Defect #94 group B (`DEF-CLIENT-SESSION`): §3 client session lifecycle — a 401 ends the session with a message on the login page; a failed session check (`/api/auth/me` not 401) keeps the token and offers **Try again**; a failed logout request keeps the user signed in with a message; a late session response is ignored; connection and non-JSON errors have fixed texts. AC-01-16..AC-01-20 and TEST-01-19..TEST-01-24 new; §8.3 added. Server behaviour unchanged. Written before the regression tests |
 | 0.13 | 2026-11-23 | ILoveSiesta | §8.3 filled with executed RED, GREEN and regression results of #94 group B; no rule change |
+| 0.14 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 4 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -179,7 +180,7 @@ Models added to `server/prisma/schema.prisma` with migration `f01_auth_teams`:
 - [x] All AC implemented
 - [x] All STS tests executed and passing (command: `npm run build && npm test`, counts: 16 server passed, 5 client passed, 0 failed)
 - [x] TDD red → green evidence for rule work (failing commit: `020907e`, passing commit: `3bf1b61`, review fix commit: `d24f2c0`)
-- [ ] PR reviewed by teammate and merged into sprint staging (PR #8)
+- [x] PR reviewed by teammate and merged into sprint staging (PR #8) — PR #8 approved by ILoveSiesta on `857ab2b` (2026-11-04 17:24Z), merged into `sprint-1` by ILoveSiesta → `c8df52c`
 - [x] Docs updated
 
 ### 8.1 Follow-up verification — AC-01-10 (#65)
@@ -187,7 +188,7 @@ Models added to `server/prisma/schema.prisma` with migration `f01_auth_teams`:
 - [x] STS test ID `TEST-01-14` added for `AC-01-10` in §7
 - [x] Automated integration test `TEST-01-14` added in `server/tests/api/auth.api.test.ts` (seed already uses idempotent upserts; no `seed.ts` change required)
 - [x] Executed against PostgreSQL on `bbda76d`: `npm run build` OK, `npm test` (server **102 passed** across 12 files including `TEST-01-14`, client **21 passed** across 6 files), `npm run test:e2e` (**4 passed**), `python -m unittest discover -s deploy/tests` (**17 OK**); 0 failed, 0 skipped
-- [ ] PR reviewed and merged into `sprint-2`
+- [x] PR reviewed and merged into `sprint-2` — PR #74 approved by ILoveSiesta on `8338156` (2026-11-21 09:07Z), merged into `sprint-2` by ILoveSiesta → `022acea`
 
 ### 8.2 Defect `#92` (`DEF-SERVER-ERR`) verification
 
@@ -199,11 +200,11 @@ Models added to `server/prisma/schema.prisma` with migration `f01_auth_teams`:
     - Local (`git checkout 9b05789 -- server/src; npx --prefix server vitest run tests/unit/auth-timing.test.ts tests/unit/static-errors.test.ts`): `3 failed` (`TEST-01-15u` expected `401` to be `500`, `TEST-01-17u` `compare` called `0` times, `TEST-92-01` expected `500` to be `416`)
     - PostgreSQL CI (`45108984909`, dispatched from temporary check commit `cbe098e` before deleting branch): server `3 failed | 23 passed (26)` files, `7 failed | 165 passed (172)` tests — `TEST-01-15` (`401` vs `500`), `TEST-01-16` (`500` vs `[204, 401]`), `TEST-01-16s` (`4` rejected `logoutService` calls vs `0`), `TEST-01-17` (`2.40 ms` vs `>= 24.71 ms`), `TEST-01-15u` (`401` vs `500`), `TEST-01-17u` (`0` vs `1`), `TEST-92-01` (`500` vs `416`), with `TEST-01-18` passing immediately confirming `#91` log safety
   - **GREEN (`9eabab2`):** local `npm --prefix server run build` OK, `npm --prefix client run build` OK, `npm --prefix client test -- --run` `42 / 42`, `tests/unit` + `health.api.test.ts` `49 / 49`, `deploy/tests` `17 / 17`; 3 consecutive CI passes (`45108602555` in `2m32s`, `45108892694`, `45109129623` in `2m13s`): `236 / 236` passed (`deploy/tests` `17`, server `26` files / `172` passed including `20` in `auth.api.test.ts`, client `12` files / `42` passed, Playwright E2E `5` passed in `15.6s`, Docker build OK)
-- [ ] PR #99 reviewed by `@ILoveSiesta` and merged into `sprint-3`
+- [x] PR #99 reviewed by `@ILoveSiesta` and merged into `sprint-3` — PR #99 approved by ILoveSiesta on `0abbf84` (2026-11-23 04:27Z), merged into `sprint-3` by ILoveSiesta → `77ef742`
 
 ### 8.3 Defect #94 group B (`DEF-CLIENT-SESSION`, v0.12)
 
 - [x] Contract v0.12 committed before the tests — `fa8bda1` (with F-13 v0.12, SDS 0.23)
 - [x] RED: `5e687d5` (tests only) on the pre-fix code: server 210 passed; client **8 failed / 49 passed (57)** in `client/tests/ClientSession.test.tsx` — TEST-01-19 ×2 (no session-ended message), TEST-01-20 (token deleted, no session-check message), TEST-01-21 (no logout-failed message), TEST-01-22 (the late `/api/auth/me` signed the user back in, no login button), TEST-01-23 and TEST-01-24 (no connection message), TEST-13-21 (no "Could not load students"). Passing at RED as guards: TEST-01-21 logout answered `401`, TEST-13-21 empty list
 - [x] GREEN: `a0f56b6` — `client/src/api.ts` (`sendRequest`), `context/AuthContext.tsx`, `ProtectedRoute.tsx`, `Header.tsx`, `Login.tsx`, `SupervisorTeam.tsx`, `theme.css` (`.alert-inline`); `GradeCard.tsx` unchanged; the same tests pass; full regression on `a0f56b6`: `npm run build` OK; `npm test` server **210 passed** (30 files), client **57 passed** (15 files); `npm run test:e2e` **5 passed** ×3 on a temporary database (ports 3197/5197); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-3` — PR #104 approved by phet526 on `3c8c1f5` (2026-11-23 06:22Z), merged into `sprint-3` by phet526 → `326e66a`; released in `v0.3.0` (`72b589a`); re-test RT-94B PASS (#85 comment 7104098090)

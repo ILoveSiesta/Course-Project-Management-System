@@ -3,6 +3,7 @@
 | Version | Date | Author(s) | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-21 | ILoveSiesta | Contract index, Sprint 2 completion table, Lab 7 maintenance change, Product Definition of Done and known limitations for the Sprint 2 release `v0.2.0` (#79) |
+| 0.2 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 1 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 One contract per feature, committed **before** the tests and the implementation (`docs(F-XX): contract` →
 `test(F-XX)` → `feat(F-XX)`). Staging branch: `sprint-2`, opened from the accepted Sprint 1 release `v0.1.2`
@@ -64,7 +65,7 @@ this PR adds documents only. The same checks are run again on the release commit
 - [x] Integration checks on staging (local, fresh test database): `npm run build` OK; `npm test` server 128/128 (20 files) and client 30/30 (10 files); `npm run test:e2e` 4/4; `python -m unittest discover -s deploy/tests` 17 OK; 0 failed, 0 skipped
 - [x] Documents current: SRS v0.9, System SDS v0.11, features v1.6, traceability v2.2, contracts, contribution table, AI-use declaration
 - [x] `sprint-2` contains `main` (`9dd9239` is an ancestor), so the release PR is up to date
-- [ ] Release PR `sprint-2` → `main` reviewed and merged, tag `v0.2.0`, Deploy demo run green, post-deployment checks on the public URL (#68)
+- [x] Release PR `sprint-2` → `main` reviewed and merged, tag `v0.2.0`, Deploy demo run green, post-deployment checks on the public URL (#68) — PR #80 approved by phet526 on `1f37fb2` (2026-11-21 14:41Z), merged into `main` by phet526 → `7c3a970`; tag `v0.2.0`; Deploy demo run 44915248527 success, revision `cpms-00009-w5t`; signed-in post-deployment checks PD-01..PD-18 PASS (#68 comment 7065312117)
 
 ## 5. Known limitations and incomplete work
 

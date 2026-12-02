@@ -10,6 +10,7 @@
 | 0.3 | 2026-11-06 | phet526 | Updated per PR #12 review: accurate red/green locator description, positive control for team access, refined release checklist and unit/API scope annotations |
 | 0.4 | 2026-11-06 | ILoveSiesta | Release prep (#15): verification commit `5936f32` in §6; contribution table and known limitations done in §5 |
 | 0.5 | 2026-11-06 | ILoveSiesta | §5: NFR-07 manual fresh setup by phet526 recorded (PASS on `559bc29`) |
+| 0.6 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 4 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -67,13 +68,13 @@ The E2E tests run in a real browser using Playwright against the full applicatio
 - [x] README instructions updated and verified for dependencies, database migrations/seed, and test commands (D1 §4.4)
 
 ### Release Execution on Main (To be completed during release prep)
-- [ ] Run full build + `npm test` + `npm run test:e2e` on the release commit on `main`; record command, counts, and tested commit SHA (D1 §3.6)
+- [x] Run full build + `npm test` + `npm run test:e2e` on the release commit on `main`; record command, counts, and tested commit SHA (D1 §3.6) — done on `25211ac` (tag `v0.1.0`): `npm run build` OK, server 73 and client 15 passed, E2E 3 passed, 0 failed; output in the Deliverable 1 PDF Part F.4, pages 65–66 (asset of GitHub Release `v0.1.0`)
 - [x] `docs/contributions.md` filled with Sprint 1 contribution table (D1 §3.6) — #15
 - [x] Known limitations and incomplete work documented (D1 §4.2) — `docs/sprints/sprint-1/README.md` (#15)
 - [x] NFR-07 manual fresh setup from the README by the teammate, recorded in `docs/traceability.md` — phet526, PASS on `559bc29` (PR #16 review)
-- [ ] Final sprint board status recorded
-- [ ] Release PR `sprint-1` → `main` reviewed and merged
-- [ ] Release tag `v0.1.0` created on GitHub with Deliverable 1 PDF attached
+- [x] Final sprint board status recorded — Deliverable 1 PDF Part F.8, page 79: Done 8 (#1–#6, #13, #15), every other column 0; milestone "Sprint 1" closed with 0 open issues/PRs
+- [x] Release PR `sprint-1` → `main` reviewed and merged — PR #17 approved by phet526 on `d0a6b78` (2026-11-06 14:29Z), merged into `main` by phet526 → `25211ac`
+- [x] Release tag `v0.1.0` created on GitHub with Deliverable 1 PDF attached — GitHub Release "v0.1.0 — Sprint 1" (2026-11-06) with `CPE334-D1-Theme6-v0.1.0.pdf`
 
 ## 6. Definition of Done and Verification Evidence
 

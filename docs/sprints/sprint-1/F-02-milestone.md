@@ -14,6 +14,7 @@
 | 0.6 | 2026-11-23 | ILoveSiesta | §8.1 filled with executed RED, GREEN and regression results of #94 group A; no rule change |
 | 0.7 | 2026-11-23 | phet526 | Address PR #105 review (`#102 DEF-MILESTONE-STATE`): revise §3, add `AC-02-14` and STS `TEST-13-22` reference so changing `:teamId` via Back/Forward / `history.go` on `/supervisor/teams/:teamId` resets the **Create milestone** draft immediately to `"Loading…"` and clears **Title**, **Description**, and **Deadline** |
 | 0.8 | 2026-11-23 | phet526 | Record Defect #102 (`DEF-MILESTONE-STATE`) PR #105 review verification (`5bb2620` contract → `822cd03` `TEST-13-22` verified failing against `326e66a -- client/src` and passing on `b1a8eff`) in §8.2 |
+| 0.9 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 2 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -152,14 +153,14 @@ Index `(teamId, deadline)`. Back-relations: `Team.milestones`, `User.milestonesC
 - [x] All STS tests executed and passing on a fresh database — `npm run build && npm test` on `b97f30d`: server 32 passed (F-02: 10 API + 6 unit), client 9 passed (F-02: 4), 0 failed, 0 skipped; E2E smoke 1/1
 - [x] TDD red → green: failing tests `9de3700` (server 10 failed + unit file failed to load, client 4 failed) → implementation `b97f30d` (all pass)
 - [x] `docs/traceability.md`, `docs/features.md`, sprint-1 README updated
-- [ ] PR reviewed by phet526 and merged into `sprint-1`
+- [x] PR reviewed by phet526 and merged into `sprint-1` — PR #9 approved by phet526 on `d41c6b2` (2026-11-05 17:23Z), merged into `sprint-1` by phet526 → `fb9deb9`
 
 ### 8.1 Defect #94 group A (`DEF-DEADLINE`, v0.5)
 
 - [x] Contract v0.5 committed before the tests — `6056d1b` (with F-05 v0.5, F-06 v0.6, SDS 0.22)
 - [x] RED: `33d0cdf` (tests only) on the pre-fix code: server **13 failed / 188 passed (201)** — TEST-02-16 11 values (`2028-02-30…`, `2028-04-31…`, `2029-02-29…`, `T24:00`, `2028`, `2028-05-05`, no zone ×2, `05/06/2028`, space separator, `x 2028`) `expected undefined to deeply equal { deadline: 'INVALID_DATE' }`, TEST-02-17 `expected 201 to be 400`, TEST-05-11 `expected 200 to be 400`; client **2 failed / 43 passed (45)** + 1 unhandled `RangeError: Invalid time value` from `MilestoneEditForm.tsx` — TEST-02-18 and TEST-05-12 "Invalid date" not found. Values that `new Date()` already rejects (month 13, minute/second 60, offset `+24:00`, one-digit month, leading space) and all accepted examples passed at RED as regression guards
 - [x] GREEN: `6eeb7c5` — `parseMilestoneDeadline` in `server/src/utils/validation.ts`, `localDeadlineToIso` in `client/src/milestoneFields.ts`, used in `SupervisorTeam.tsx` and `MilestoneEditForm.tsx`; the same tests pass; full regression on `a0f56b6`: `npm run build` OK; `npm test` server **210 passed** (30 files), client **57 passed** (15 files); `npm run test:e2e` **5 passed** ×3 on a temporary database (ports 3197/5197); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-3` — PR #104 approved by phet526 on `3c8c1f5` (2026-11-23 06:22Z), merged into `sprint-3` by phet526 → `326e66a`; released in `v0.3.0` (`72b589a`); re-test RT-94A PASS (#85 comment 7104098090)
 
 ### 8.2 Defect `#102` (`DEF-MILESTONE-STATE`, PR `#105` review follow-up)
 

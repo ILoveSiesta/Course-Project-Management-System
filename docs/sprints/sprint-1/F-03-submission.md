@@ -14,6 +14,7 @@
 | 0.6 | 2026-11-23 | ILoveSiesta | §8.2 filled with executed RED, GREEN and regression results of #94 group C; no rule change |
 | 0.7 | 2026-11-23 | phet526 | Defect #102 (`DEF-MILESTONE-STATE`): revise §3, §6 (`AC-03-20`), and §7 (`TEST-03-29`) so changing `:milestoneId` via Back/Forward / `history.go` on `/student/milestones/:milestoneId` (and `/supervisor/milestones/:milestoneId`) resets displayed milestone, submissions, team name, errors, and submission form inputs immediately to `"Loading…"` until the new milestone loads |
 | 0.8 | 2026-11-23 | phet526 | Record Defect #102 (`DEF-MILESTONE-STATE`) RED (`70315e0`, `TEST-03-29` failed on stale `Student Milestone B` instead of `"Loading…"`) → GREEN (`b1a8eff`, CI `45125687400`, `293 / 293` passed) verification evidence in §8.3 |
+| 0.9 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 5 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
 
 ## 1. Linked requirements
 
@@ -214,7 +215,7 @@ Constraints:
 - [x] All STS tests executed and passing on a fresh test database — `npm run build && npm test` on `65aaf05`: server 59 passed (F-03: 13 API + 14 unit), client 12 passed (F-03: 3 UI), 0 failed, 0 skipped; E2E smoke 1/1
 - [x] TDD red → green: failing tests `cace581` (server 11 failed [TEST-03-08 and TEST-03-09 passed vacuously at red due to unknown route 404; true scope checked at green] + unit file failed to load, client 3 failed) → implementation `65aaf05` (all pass)
 - [x] `docs/traceability.md`, `docs/features.md`, sprint-1 README updated
-- [ ] PR reviewed by ILoveSiesta and merged into `sprint-1`
+- [x] PR reviewed by ILoveSiesta and merged into `sprint-1` — PR #10 approved by ILoveSiesta on `cdcaac1` (2026-11-06 07:23Z), merged into `sprint-1` by ILoveSiesta → `5e9ba6b`
 
 ### 8.1 Definition of Done — v0.2 change (CR #59, Lab 7)
 
@@ -223,17 +224,17 @@ Constraints:
 - [x] RED: `f5deaf7` `test(F-03)` (test files only), run on the pre-change code: `npm run build` passes (no compile error); server `npx vitest run` **3 failed / 98 passed**, client `npx vitest run` **1 failed / 20 passed**, 0 skipped. Failures: TEST-03-19 `expected 201 to be 409` (the request 1 ms after the window was stored), TEST-03-22 `expected 201 to be 409` (closed-window control accepted), TEST-03-23 notice not found (form still shown), TEST-03-18 `isWithinLateWindow is not a function` (helper missing; not the behavioural evidence). TEST-03-20, TEST-03-21 and TEST-03-24 passed at RED as expected (regression guards); TEST-03-15/16 pass with the fixed clock
 - [x] GREEN: `8259688` `feat(F-03)`; the same tests pass; diff limited to `submissionValidation.ts`, `submissions.service.ts`, `StudentMilestone.tsx` and new `client/src/submissionWindow.ts`
 - [x] Regression on `8259688`: `npm run build` OK; `npm test` server **101 passed** (12 files), client **21 passed** (6 files); `npm run test:e2e` **4 passed**; `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped; CI `test-and-docker` on the PR (see PR)
-- [ ] PR into `sprint-2` reviewed by phet526 (approve before merge); released to `main` through the Deploy demo pipeline; post-deployment check of the changed rule and of a preserved Sprint 1 domain/access path
-- [ ] `docs/traceability.md` BR-05 and AC-03-14..AC-03-18 rows updated with actual tests, result and version
+- [x] PR into `sprint-2` reviewed by phet526 (approve before merge); released to `main` through the Deploy demo pipeline; post-deployment check of the changed rule and of a preserved Sprint 1 domain/access path — PR #72 approved by phet526 on `785392c` (2026-11-21 08:06Z), merged into `sprint-2` by phet526 → `feaafdb`; released in `v0.2.0` (PR #80 → `7c3a970`, Deploy demo run 44915248527, revision `cpms-00009-w5t`); post-deployment check of the changed rule (up to 7 days late accepted, more than 7 days `409 SUBMISSION_WINDOW_CLOSED`) and of a preserved Sprint 1 path by phet526: PASS (#59 comments 7065262659, 7065624902, 7065804018)
+- [x] `docs/traceability.md` BR-05 and AC-03-14..AC-03-18 rows updated with actual tests, result and version — `docs/traceability.md` rows "BR-05 rev." and "FR-12 — 7-day late window (CHG-03)": PASS on `8259688`
 
 ### 8.2 Defect #94 group C (`DEF-F03-CONTRACT`, v0.5)
 
 - [x] Contract v0.5 committed before the tests — `c3b766c` (C3 is a contract correction only; no test or code)
 - [x] RED: `9430b8c` (tests only) on the pre-fix code: server **5 failed / 205 passed (210)** — TEST-03-26 `https:example.com/doc`, `https:/example.com/doc`, `https:///example.com`, `http:\\example.com` `expected undefined to be 'INVALID_URL'`, TEST-03-27 `expected 201 to be 400`; client **1 failed / 46 passed (47)** — TEST-03-28 "Team: Team Alpha" not found. Passing at RED as guards: `https://`, `https://?q`, `https:// example.com`, the accepted controls and the team-read-failure case of TEST-03-28
 - [x] GREEN: `898447f` — `ABSOLUTE_HTTP_URL` check in `server/src/utils/submissionValidation.ts`; team name via `getTeamApi` in `StudentMilestone.tsx`; the same tests pass; full regression on `a0f56b6`: `npm run build` OK; `npm test` server **210 passed** (30 files), client **57 passed** (15 files); `npm run test:e2e` **5 passed** ×3 on a temporary database (ports 3197/5197); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-3` — PR #104 approved by phet526 on `3c8c1f5` (2026-11-23 06:22Z), merged into `sprint-3` by phet526 → `326e66a`; released in `v0.3.0` (`72b589a`); re-test RT-94C PASS (#85 comment 7104098090)
 
 ### 8.3 Defect `#102` (`DEF-MILESTONE-STATE`, v0.7) verification
 
 - [x] Contract v0.7 (`0d2d932`) → RED (`70315e0`: `TEST-03-29` failed with stale `Student Milestone B` form instead of `"Loading…"`, client `4 failed / 57 passed (61)`) → GREEN (`b1a8eff`: key `StudentMilestoneContent` by `milestoneId`, CI `45125687400`, `293 / 293` passed; local client `61 / 61`)
-- [ ] PR reviewed by `@ILoveSiesta` and merged into `sprint-3`; recorded in `#85`
+- [x] PR reviewed by `@ILoveSiesta` and merged into `sprint-3`; recorded in `#85` — PR #105 approved by ILoveSiesta on `569e7b2` (2026-11-23 08:28Z), merged into `sprint-3` by ILoveSiesta → `cef176a`; released in `v0.3.0` (`72b589a`); re-test RT-102 PASS (#85 comment 7104098090)
