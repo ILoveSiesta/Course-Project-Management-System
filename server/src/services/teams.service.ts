@@ -18,7 +18,7 @@ const teamInclude = {
   supervisorAssignments: { include: { supervisor: { select: personSelect } } },
 } satisfies Prisma.TeamInclude;
 
-const milestoneInclude = {
+export const milestoneInclude = {
   createdBy: { select: { id: true, name: true } },
   // F-09 (no N+1): load only the latest submission version and its feedback count.
   submissions: {
@@ -46,15 +46,23 @@ function toTeamDto(team: TeamWithPeople) {
   };
 }
 
-function toMilestoneDto(m: MilestoneWithCreator, now: Date = new Date()) {
+// F-09 status from the latest version loaded by milestoneInclude (also used by the F-11 report).
+export function milestoneStatus(
+  m: { deadline: Date; submissions: MilestoneWithCreator["submissions"] },
+  now: Date
+) {
   const latest = m.submissions[0];
-  const status = deriveMilestoneStatus({
+  return deriveMilestoneStatus({
     deadline: m.deadline,
     now,
     latestSubmission: latest
       ? { daysLate: latest.daysLate, feedbackCount: latest._count.feedback }
       : null,
   });
+}
+
+function toMilestoneDto(m: MilestoneWithCreator, now: Date = new Date()) {
+  const status = milestoneStatus(m, now);
 
   return {
     id: m.id,

@@ -511,3 +511,88 @@ a:hover {
   color: var(--color-success);
   font-size: 0.9rem;
 }
+
+/* --- F-11 summary report: table at >= 768 px, cards below --- */
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.report-table-wrap {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.report-table caption {
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.report-table th,
+.report-table td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border);
+  text-align: right;
+  vertical-align: top;
+}
+
+.report-table th[scope="row"],
+.report-table thead th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.report-table thead th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.report-table tfoot th,
+.report-table tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-border);
+}
+
+.report-cards {
+  display: none;
+}
+
+.report-card h4 {
+  margin-top: 0;
+}
+
+.report-card dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.report-card dt {
+  color: var(--color-muted);
+}
+
+.report-card dd {
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .report-table-wrap {
+    display: none;
+  }
+
+  .report-cards {
+    display: block;
+  }
+}
