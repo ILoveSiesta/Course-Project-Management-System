@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import { resolveTestDatabaseUrl } from "./tests/support/test-db.js";
 
 // Resolve first: it may load server/.env, which can also provide SEED_DEMO_PASSWORD.
@@ -15,5 +15,7 @@ export default defineConfig({
     globalSetup: ["./tests/support/global-setup.ts"],
     // Test files share one database, so run them one at a time.
     fileParallelism: false,
+    // NFR-10 timing runs separately (`npm run test:perf`, vitest.perf.config.ts).
+    exclude: [...configDefaults.exclude, "tests/perf/**"],
   },
 });
