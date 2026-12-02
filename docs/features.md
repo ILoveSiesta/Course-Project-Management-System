@@ -44,7 +44,7 @@ Status values: **Planned** (contract only) · **In progress** · **Implemented**
 | F-08 | Grades and release | Record a grade per team–milestone; release grades; students see released grades only | FR-18, FR-19, BR-11 | F-03 | 2 | #66 | Tested (released `v0.2.0`) |
 | F-09 | Team–milestone status | Derived status (Not submitted, Overdue, Submitted, Submitted late, Reviewed) shown on lists | FR-20, BR-12 | F-03, F-04 | 2 | #67 | Tested (released `v0.2.0`) |
 | F-10 | Progress board | Student: own team's milestones by status; supervisor: teams × milestones board | FR-21 | F-09 | 3 | #84 (contract); #112 | Tested (`af2fb03`, CI `46929513964`; release in `v1.0.0`) |
-| F-11 | Supervisor summary report | Per-team counts by status, late submissions, average released grade | FR-22, NFR-10 | F-08, F-09 | 3 | #84 (contract), #113 | Tested (on `61d2356`, not yet released; contract `docs/sprints/sprint-3/F-11-summary-report.md` v0.4; NFR-10 measured for 2 of 4 endpoints) |
+| F-11 | Supervisor summary report | Per-team counts by status, late submissions, average released grade | FR-22, NFR-10 | F-08, F-09 | 3 | #84 (contract), #113 | Tested (on `61d2356` and, with F-10 merged, `e13f745`; not yet released; contract `docs/sprints/sprint-3/F-11-summary-report.md` v0.5; NFR-10 measured for 3 of 4 endpoints) |
 | F-12 | Submission filtering | Filter supervisor submission list by team, milestone and status | FR-23 | F-09 | 3 | #84 (contract) | Planned (contract `docs/sprints/sprint-3/F-12-submission-filter.md` v0.2); implementation after D2 |
 | F-13 | Team management | Supervisor creates teams they supervise and manages members (D-06) | FR-07, BR-10, BR-14 | F-01 | 3 | #83 | Tested (released in `v0.3.0`, #85) |
 

@@ -4,7 +4,7 @@
 > tests (`test(F-11): ...`), then the implementation (`feat(F-11): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.4):** contract written in #84 (v0.1), revised in #113 before the tests (v0.2) and after the self-review of the screen (v0.3); implemented and tested in #113 (v0.4: Definition of Done). Implementation
+> **Status (v0.5):** contract written in #84 (v0.1), revised in #113 before the tests (v0.2) and after the self-review of the screen (v0.3); implemented and tested in #113 (v0.4: Definition of Done; v0.5: re-run after merging F-10). Implementation
 > in #113 (contract → RED → GREEN).
 
 | Version | Date | Author(s) | Change |
@@ -13,6 +13,7 @@
 | 0.2 | 2026-12-02 | ILoveSiesta | Before the tests (#113): §2.4 late-version count grouped by `milestoneId` (no `teamId` column on `Submission`; note from the PR #87 review); §2.2 rounding with integer arithmetic; §2.4 NFR-10 endpoints are added by each feature's PR and the numbers for the release are taken on the release commit (#119); §3 links and screen layout; §7 tests use their own teams (seed teams can hold data of other test files), TEST-11-08 in its own spec file, new unit test TEST-11-10 |
 | 0.3 | 2026-12-03 | ILoveSiesta | §3 after the self-review of the GREEN code (#113): the table needs about 1000 px for its nine columns, so at 768 px the last two columns were only reachable by scrolling inside the card; the table is now shown from 1024 px and the cards below 1024 px. AC-11-07 (375 px cards, 1280 px table) is unchanged |
 | 0.4 | 2026-12-03 | ILoveSiesta | Definition of Done filled with the RED, GREEN, regression and NFR-10 results (#113); §2.4 records the measured SQL statement count |
+| 0.5 | 2026-12-03 | ILoveSiesta | Definition of Done: regression and NFR-10 table re-run on `e13f745` after merging `sprint-3` with F-10 (#123); `/api/board` added to the NFR-10 run (#113) |
 
 ## 1. Linked requirements
 
@@ -145,17 +146,17 @@ No schema change and no migration. Reads `Team`, `SupervisorAssignment`, `Milest
 
 - [x] AC-11-01..AC-11-07 implemented; AC-11-08 implemented for the endpoints that exist (see the NFR-10 item)
 - [x] All STS tests executed and passing on a fresh test database, on `61d2356` (code of #113): `npm run build` OK; `npm test` server **217 passed** (32 files; F-11: TEST-11-01..06 in `summary-report.api.test.ts`, TEST-11-10 in `summary-report.test.ts`), client **69 passed** (18 files; TEST-11-07 ×4 in `SummaryReport.test.tsx`); `npm run test:e2e` **16 passed** in each of 3 runs on a throwaway database (ports 3197/5197; TEST-11-08 in `e2e/f11-summary-report.spec.ts`); `npm run test:perf --prefix server` **1 passed** (TEST-11-09); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped
-- [x] NFR-10 table (TEST-11-09 on `61d2356`, 20 teams × 10 milestones × 3 versions, 5 warm-up + 30 measured calls; machine: Intel i5-11400H, 12 cores, 16 GB, Windows 11 (10.0.26300), Node v24.14.0, PostgreSQL 16 in Docker):
+- [x] NFR-10 table (TEST-11-09 on `e13f745` = F-11 after merging `sprint-3` with F-10 (#123), 20 teams × 10 milestones × 3 versions, 5 warm-up + 30 measured calls; machine: Intel i5-11400H, 12 cores, 16 GB, Windows 11 (10.0.26300), Node v24.14.0, PostgreSQL 16 in Docker):
 
   | Endpoint | p50 (ms) | p95 (ms) | max (ms) | Target p95 |
   |---|---|---|---|---|
-  | `GET /api/reports/summary` | 14.6 | 16.8 | 19.0 | ≤ 500 ms — PASS |
-  | `GET /api/teams/:teamId/milestones` | 11.0 | 15.6 | 19.6 | ≤ 500 ms — PASS |
-  | `GET /api/board` (F-10) | — | — | — | added by #112 |
+  | `GET /api/reports/summary` (F-11) | 13.5 | 17.8 | 23.2 | ≤ 500 ms — PASS |
+  | `GET /api/board` (F-10) | 14.6 | 15.7 | 16.0 | ≤ 500 ms — PASS |
+  | `GET /api/teams/:teamId/milestones` | 9.8 | 10.7 | 11.5 | ≤ 500 ms — PASS |
   | `GET /api/submissions` (F-12) | — | — | — | added by #114 |
 
-  NFR-10 stays INCOMPLETE until all four endpoints are measured on the release-preparation commit (#119).
+  First run on `61d2356` (before F-10 was merged): summary p95 16.8 ms, team milestones p95 15.6 ms. NFR-10 stays INCOMPLETE until all four endpoints are measured on the release-preparation commit (#119).
 - [x] TDD red → green: contract v0.2 `a443a82` → RED `6a077cb` (tests only, plus the `test:perf` script and its Vitest config): build OK; server **7 failed / 210 passed** (TEST-11-01..06 `expected 404 to be 200` at the supervisor1 positive control because `GET /api/reports/summary` did not exist; TEST-11-10 `mod.averageScore is not a function`); client **3 failed / 66 passed** (no "Summary report" link, heading or alert); `test:perf` 1 failed (`expected 404 to be 200`); E2E TEST-11-08 1 failed (no "Summary report" link). Passing at RED as a guard: the student case of TEST-11-07 (no link, `/supervisor/report` sends a student to `/student`). Two test mistakes were fixed before the RED commit: deadlines exactly N days back gave `daysLate` N+1 by the time of the request (now 10 minutes inside), and the empty-state UI test passed on the dashboard's identical text (now checks the report heading and URL first) → GREEN `764d6b9` (all pass) → self-review fix `61d2356` (layout, contract v0.3; tests unchanged)
-- [x] Existing Sprint 1–3 tests still pass (none weakened or skipped): server 210 → 217, client 65 → 69, E2E 15 → 16
+- [x] Existing Sprint 1–3 tests still pass (none weakened or skipped): server 210 → 217, client 65 → 69, E2E 15 → 16. After merging `sprint-3` with F-10 (#123, merge `2a12e5d`) and adding `/api/board` to the NFR-10 run, on `e13f745`: `npm run build` OK; server **222 passed** (33 files); client **71 passed** (19 files); `npm run test:e2e` **17 passed** in each of 3 runs on a throwaway database; `test:perf` **1 passed**; `deploy/tests` **17 OK**; 0 failed, 0 skipped
 - [x] `docs/system-sds.md`, `docs/traceability.md`, `docs/features.md`, `docs/sprints/sprint-3/README.md` and `docs/ai-use.md` updated
 - [ ] PR reviewed by the teammate (approve before merge) and merged into `sprint-3`
