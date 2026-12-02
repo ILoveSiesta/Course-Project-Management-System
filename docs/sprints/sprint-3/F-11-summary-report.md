@@ -4,13 +4,14 @@
 > tests (`test(F-11): ...`), then the implementation (`feat(F-11): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.2):** contract written in #84 (v0.1) and revised in #113 before the tests (v0.2). Implementation
+> **Status (v0.3):** contract written in #84 (v0.1), revised in #113 before the tests (v0.2) and after the self-review of the screen (v0.3). Implementation
 > in #113 (contract → RED → GREEN).
 
 | Version | Date | Author(s) | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-22 | ILoveSiesta | Initial contract for F-11 and the NFR-10 measurement plan (SR-05) (#84) |
 | 0.2 | 2026-12-02 | ILoveSiesta | Before the tests (#113): §2.4 late-version count grouped by `milestoneId` (no `teamId` column on `Submission`; note from the PR #87 review); §2.2 rounding with integer arithmetic; §2.4 NFR-10 endpoints are added by each feature's PR and the numbers for the release are taken on the release commit (#119); §3 links and screen layout; §7 tests use their own teams (seed teams can hold data of other test files), TEST-11-08 in its own spec file, new unit test TEST-11-10 |
+| 0.3 | 2026-12-03 | ILoveSiesta | §3 after the self-review of the GREEN code (#113): the table needs about 1000 px for its nine columns, so at 768 px the last two columns were only reachable by scrolling inside the card; the table is now shown from 1024 px and the cards below 1024 px. AC-11-07 (375 px cards, 1280 px table) is unchanged |
 
 ## 1. Linked requirements
 
@@ -69,10 +70,10 @@
 
 | Screen | Route | Content | States |
 |---|---|---|---|
-| Supervisor summary report | `/supervisor/report` (link "Summary report" on `/supervisor`; link "Back to dashboard" on the report) | At ≥ 768 px: table with columns Team, Milestones, Not submitted, Overdue, Submitted, Submitted late, Reviewed, Late submissions, Average released grade (shown as "—" when `null`, with the number of released grades), and a Totals row; at < 768 px: one card per team with the same values | Loading (`.loading`); error (`.alert`, 401 → logout); no teams (`.empty-state` "You are not assigned to any team yet.") |
+| Supervisor summary report | `/supervisor/report` (link "Summary report" on `/supervisor`; link "Back to dashboard" on the report) | At ≥ 1024 px: table with columns Team, Milestones, Not submitted, Overdue, Submitted, Submitted late, Reviewed, Late submissions, Average released grade (shown as "—" when `null`, with the number of released grades), and a Totals row; at < 1024 px: one card per team with the same values | Loading (`.loading`); error (`.alert`, 401 → logout); no teams (`.empty-state` "You are not assigned to any team yet.") |
 
 - The student UI has no link to the report (the backend still answers `403` if called). A student who opens `/supervisor/report` is sent to `/student` by the existing role guard.
-- The table and the cards are both in the page; CSS shows one of them by width (`@media (max-width: 767px)`). The table is a `<table>` with a caption, column headers and the Totals row in `<tfoot>`; each card is a `.card` with a definition list, followed by a Totals card.
+- The table and the cards are both in the page; CSS shows one of them by width (`@media (max-width: 1023px)`). The table is a `<table>` with a caption, column headers and the Totals row in `<tfoot>`; each card is a `.card` with a definition list, followed by a Totals card.
 - New classes in `client/src/theme.css` only; no inline styles. NFR-11: no horizontal page scrolling at 375 px and 1280 px.
 
 ## 4. API specification

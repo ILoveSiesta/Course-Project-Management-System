@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.js";
 import { ApiError, REPORT_STATUSES, ReportCounts, SummaryReport as Report, getSummaryReportApi } from "../api.js";
 
-// F-11 (FR-22): supervisor summary report. Table at >= 768 px, one card per team below (theme.css).
+// F-11 (FR-22): supervisor summary report. Table at >= 1024 px, one card per team below (theme.css).
 
+// "77.5 (2 released)" or "— (0 released)".
 function averageText(counts: ReportCounts): string {
   const average = counts.averageReleasedGrade === null ? "—" : counts.averageReleasedGrade.toFixed(1);
   return `${average} (${counts.releasedGradeCount} released)`;

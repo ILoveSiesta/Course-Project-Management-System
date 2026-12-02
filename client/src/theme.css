@@ -512,7 +512,7 @@ a:hover {
   font-size: 0.9rem;
 }
 
-/* --- F-11 summary report: table at >= 768 px, cards below --- */
+/* --- F-11 summary report: table at >= 1024 px, cards below (contract v0.3) --- */
 
 .page-links {
   display: flex;
@@ -546,9 +546,21 @@ a:hover {
   vertical-align: top;
 }
 
+/* .card breaks words anywhere; in the table only the team name may break inside a word. */
+.report-table th,
+.report-table td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .report-table th[scope="row"],
 .report-table thead th:first-child {
   text-align: left;
+}
+
+.report-table th[scope="row"] {
+  min-width: 8rem;
+  max-width: 16rem;
   overflow-wrap: anywhere;
 }
 
@@ -565,6 +577,10 @@ a:hover {
 
 .report-cards {
   display: none;
+}
+
+.report-table td:last-child {
+  min-width: 8.5rem;
 }
 
 .report-card h4 {
@@ -587,7 +603,7 @@ a:hover {
   text-align: right;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .report-table-wrap {
     display: none;
   }
