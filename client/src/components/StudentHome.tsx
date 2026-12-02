@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.js";
 import { ApiError, Milestone, Team, getTeamMilestonesApi, getTeamsApi } from "../api.js";
 import { MilestoneList, TeamSummary } from "./TeamDetails.js";
@@ -38,6 +39,11 @@ export const StudentHome: React.FC = () => {
     <div>
       <h2 className="page-title">Student Dashboard</h2>
       <p className="page-subtitle">Welcome, {user?.name}!</p>
+      <p className="page-actions">
+        <Link className="btn btn-secondary" to="/student/board">
+          Progress board
+        </Link>
+      </p>
       {isLoading && <p className="loading">Loading…</p>}
       {error && <p role="alert" className="alert">{error}</p>}
       {!isLoading && !error && !team && <p className="empty-state">You are not assigned to a team yet.</p>}

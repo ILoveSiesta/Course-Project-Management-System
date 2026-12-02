@@ -97,11 +97,11 @@ describe("F-10 Progress Board UI", () => {
     const expectedOrder = ["Not submitted", "Overdue", "Submitted", "Submitted late", "Reviewed"];
     const groupHeadings = screen
       .getAllByRole("heading", { level: 3 })
-      .filter((h) => expectedOrder.some((s) => h.textContent?.includes(s)));
+      .filter((h) => expectedOrder.some((s) => h.textContent?.startsWith(s)));
     expect(groupHeadings).toHaveLength(5);
-    expect(groupHeadings.map((h) => expectedOrder.find((s) => h.textContent?.includes(s)))).toEqual(expectedOrder);
+    expect(groupHeadings.map((h) => h.textContent?.replace(/\s*\(\d+\)\s*$/, "").trim())).toEqual(expectedOrder);
     for (const h of groupHeadings) {
-      expect(h.textContent).toContain("1");
+      expect(h.textContent).toContain("(1)");
     }
 
     const link101 = screen.getByRole("link", { name: "M1 Not Sub" });
