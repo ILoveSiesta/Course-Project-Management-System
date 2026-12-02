@@ -4,14 +4,14 @@
 > tests (`test(F-10): ...`), then the implementation (`feat(F-10): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.2):** contract only, written in #84 before the Deliverable 2 checkpoint (D2 §3.3). Implementation
-> follows after Deliverable 2 in its own Issue (contract → RED → GREEN); until then every test below is PLANNED.
+> **Status (v0.4):** implemented and verified on `feature/F-10-progress-board` (#112); PR #123 in review (see §8).
 
 | Version | Date | Author(s) | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-22 | ILoveSiesta | Initial contract for F-10 (#84) |
 | 0.2 | 2026-11-22 | ILoveSiesta | §2.2, §3, TEST-10-06: a student without a team sees the text the Student Dashboard already uses, "You are not assigned to a team yet." (v0.1 said "not in a team"); no behaviour change |
 | 0.3 | 2026-12-02 | phet526 | Definition of Done filled with executed RED (`a4c3561`) → GREEN (`af2fb03`, CI `46929513964`) results (#112); no behaviour or rule change |
+| 0.4 | 2026-12-03 | phet526 | Address PR #123 review: update status header (`v0.4`) and record round-2 review fixes (`d53681b` table layout, `.page-actions` button, `TEST-10-06..08` hardening, CI `46935290947`) in §8 |
 
 ## 1. Linked requirements
 
@@ -131,5 +131,6 @@ No schema change and no migration. Reads `Team`, `TeamMembership`, `SupervisorAs
   - Local checks: `npm --prefix server run build` & `npm --prefix client run build` OK; `npm --prefix client test -- --run` **18 files / 67 passed**; `npx --prefix server vitest run tests/unit tests/health.api.test.ts` **16 files / 81 passed**; `python -m unittest discover -s deploy/tests -p "test_*.py"` **17 OK** (`0` failed, `0` skipped)
 - [x] TDD red → green evidence recorded — contract v0.2 (PR `#87` → `8f92f5a`) → RED `a4c3561` (tests only: `npm --prefix server run build` & `npm --prefix client run build` OK; local `npm --prefix client test -- --run` **2 failed | 65 passed (67)** across `TEST-10-06` and `TEST-10-07`; PostgreSQL CI run `46928796008` server **5 failed | 210 passed (215)** across `TEST-10-01..05`, each `expected 404 to be 200`) → GREEN `af2fb03` (`GET /api/board`, `StudentBoard`, `SupervisorBoard`, dashboard links, `theme.css`, plus `TEST-10-06` heading matcher refinement for `"Submitted late"` vs `"Submitted"` prefix): CI `46929513964` all green
 - [x] Existing Sprint 1–2 tests, F-09 status tests and the BR-05 rev. window tests still pass (none weakened or skipped)
-- [x] `docs/system-sds.md` (`0.27`), `docs/traceability.md` (`2.30`), `docs/features.md` (`2.0`) and `docs/ai-use.md` updated
+- [x] `docs/system-sds.md` (`0.27`), `docs/traceability.md` (`2.30`–`2.31`), `docs/features.md` (`2.0`) and `docs/ai-use.md` updated
+- [x] PR `#123` review fixes (`d53681b`): fixed `.board-table` cell wrapping (`overflow-wrap: normal` on cells, `min-width: 10rem` / sticky Team column), replaced undefined `.back-link` with `.page-actions` + `.btn.btn-secondary`, added route/error/`401` assertions in `TEST-10-06`/`TEST-10-07`, made `e2e/sprint3-board-report.spec.ts` (`TEST-10-08`) self-contained via API seeding with Team header width assertion (`≥ 80 px`); verified locally (builds OK, client **18 files / 67 passed**, server unit/health **16 files / 81 passed**, `deploy/tests` **17 OK**) and CI run `46935290947` (`2m25s`: `deploy/tests` **17 OK**, server **31 files** passed, client **18 files** passed, Playwright E2E **16 passed** in `40.3s`, Docker build OK)
 - [ ] PR reviewed by the teammate (approve before merge) and merged into `sprint-3`
