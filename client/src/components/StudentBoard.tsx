@@ -48,8 +48,10 @@ export const StudentBoard: React.FC = () => {
 
   return (
     <div>
-      <p className="back-link">
-        <Link to="/student">← Back to dashboard</Link>
+      <p className="page-actions">
+        <Link className="btn btn-secondary" to="/student">
+          ← Back to dashboard
+        </Link>
       </p>
       <h2 className="page-title">Progress board</h2>
       {team && <p className="page-subtitle">{team.name}</p>}

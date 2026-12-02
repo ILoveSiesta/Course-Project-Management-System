@@ -117,7 +117,7 @@ describe("F-10 Progress Board UI", () => {
     expect(window.location.pathname).toBe("/student/milestones/101");
     unmount();
 
-    // Empty team state (v0.2 exact wording)
+    // Empty team state (v0.2 exact wording) with positive control that we are on /student/board
     stubFetch((url) => {
       if (url.includes("/api/auth/me")) return { status: 200, body: { user: student1 } };
       if (url.endsWith("/api/board")) {
@@ -127,8 +127,41 @@ describe("F-10 Progress Board UI", () => {
     });
 
     startAt("/student/board");
-    render(<App />);
+    const emptyView = render(<App />);
+    expect(await screen.findByRole("heading", { name: "Progress board" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student/board");
     expect(await screen.findByText("You are not assigned to a team yet.")).toBeInTheDocument();
+    emptyView.unmount();
+
+    // Error state (500 -> alert shown on /student/board)
+    stubFetch((url) => {
+      if (url.includes("/api/auth/me")) return { status: 200, body: { user: student1 } };
+      if (url.endsWith("/api/board")) {
+        return { status: 500, body: { error: { code: "INTERNAL_ERROR", message: "Unexpected server error" } } };
+      }
+      return { status: 200, body: { status: "ok" } };
+    });
+
+    startAt("/student/board");
+    const errView = render(<App />);
+    expect(await screen.findByRole("heading", { name: "Progress board" })).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unexpected server error");
+    errView.unmount();
+
+    // 401 -> clears token and redirects to /login
+    stubFetch((url) => {
+      if (url.includes("/api/auth/me")) return { status: 200, body: { user: student1 } };
+      if (url.endsWith("/api/board")) {
+        return { status: 401, body: { error: { code: "UNAUTHENTICATED", message: "Authentication required" } } };
+      }
+      return { status: 200, body: { status: "ok" } };
+    });
+
+    startAt("/student/board");
+    render(<App />);
+    expect(await screen.findByText("Your session has ended. Please log in again.")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/login");
+    expect(sessionStorage.getItem("cpms_token")).toBeNull();
   });
 
   it("TEST-10-07: supervisor board renders teams x milestones matrix with '—', 'No milestones yet', and milestone links", async () => {
@@ -222,7 +255,7 @@ describe("F-10 Progress Board UI", () => {
     expect(window.location.pathname).toBe("/supervisor/milestones/20");
     unmount();
 
-    // Empty supervisor state
+    // Empty supervisor state with positive control that we are on /supervisor/board
     stubFetch((url) => {
       if (url.includes("/api/auth/me")) return { status: 200, body: { user: supervisor1 } };
       if (url.endsWith("/api/board")) {
@@ -232,7 +265,40 @@ describe("F-10 Progress Board UI", () => {
     });
 
     startAt("/supervisor/board");
-    render(<App />);
+    const emptyView = render(<App />);
+    expect(await screen.findByRole("heading", { name: "Progress board" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/supervisor/board");
     expect(await screen.findByText("You are not assigned to any team yet.")).toBeInTheDocument();
+    emptyView.unmount();
+
+    // Error state (500 -> alert shown on /supervisor/board)
+    stubFetch((url) => {
+      if (url.includes("/api/auth/me")) return { status: 200, body: { user: supervisor1 } };
+      if (url.endsWith("/api/board")) {
+        return { status: 500, body: { error: { code: "INTERNAL_ERROR", message: "Unexpected server error" } } };
+      }
+      return { status: 200, body: { status: "ok" } };
+    });
+
+    startAt("/supervisor/board");
+    const errView = render(<App />);
+    expect(await screen.findByRole("heading", { name: "Progress board" })).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unexpected server error");
+    errView.unmount();
+
+    // 401 -> clears token and redirects to /login
+    stubFetch((url) => {
+      if (url.includes("/api/auth/me")) return { status: 200, body: { user: supervisor1 } };
+      if (url.endsWith("/api/board")) {
+        return { status: 401, body: { error: { code: "UNAUTHENTICATED", message: "Authentication required" } } };
+      }
+      return { status: 200, body: { status: "ok" } };
+    });
+
+    startAt("/supervisor/board");
+    render(<App />);
+    expect(await screen.findByText("Your session has ended. Please log in again.")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/login");
+    expect(sessionStorage.getItem("cpms_token")).toBeNull();
   });
 });

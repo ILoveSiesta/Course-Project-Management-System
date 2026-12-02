@@ -34,8 +34,10 @@ export const SupervisorBoard: React.FC = () => {
 
   return (
     <div>
-      <p className="back-link">
-        <Link to="/supervisor">← Back to dashboard</Link>
+      <p className="page-actions">
+        <Link className="btn btn-secondary" to="/supervisor">
+          ← Back to dashboard
+        </Link>
       </p>
       <h2 className="page-title">Progress board</h2>
       {isLoading && <p className="loading">Loading…</p>}
