@@ -24,9 +24,10 @@ const DAY = 24 * 60 * 60 * 1000;
 let token = "";
 let firstTeamId = 0;
 
-// Each feature adds its endpoint here when it is implemented (F-10 /api/board, F-12 /api/submissions).
+// Each feature adds its endpoint here when it is implemented (F-12 /api/submissions still to come, #114).
 const endpoints: Array<{ name: string; path: () => string }> = [
   { name: "GET /api/reports/summary", path: () => "/api/reports/summary" },
+  { name: "GET /api/board", path: () => "/api/board" },
   { name: "GET /api/teams/:teamId/milestones", path: () => `/api/teams/${firstTeamId}/milestones` },
 ];
 
