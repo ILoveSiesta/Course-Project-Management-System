@@ -4,14 +4,15 @@
 > tests (`test(F-12): ...`), then the implementation (`feat(F-12): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.3):** contract revised before the RED commit of #114 (branch `feature/F-12-submission-filter`).
-> Every test below is PLANNED until the GREEN commit; results are recorded in §8.
+> **Status (v0.4):** implemented and tested on the feature branch `feature/F-12-submission-filter` (#114):
+> contract v0.3 `d448bc8` → RED `c9c5b21` → GREEN `3a33af1`; results in §8. Not yet released (final release `v1.0.0`).
 
 | Version | Date | Author(s) | Change |
 |---|---|---|---|
 | 0.1 | 2026-11-22 | ILoveSiesta | Initial contract for F-12 (#84) |
 | 0.2 | 2026-11-22 | ILoveSiesta | §2.2, AC-12-05, TEST-12-05: `teamId` / `milestoneId` above the INT4 maximum `2147483647` → `404 NOT_FOUND`, not `500` (same class of defect as #89); `400` format errors still come first |
 | 0.3 | 2026-12-03 | ILoveSiesta | #114, before the RED commit. Settles the two open notes from the PR #87 review: (1) an **empty value** (`?teamId=&status=`), a value given twice or a bracket form (`teamId[]=1`) → `400 INVALID_FILTER`, and the UI never sends an empty filter (decided by ILoveSiesta 2026-12-02; §2.2, §3, AC-12-09, TEST-12-09, TEST-12-11); (2) `isLatest` is computed from `max(version)` over **all** versions of each milestone, not only the rows that pass the `status` filter (§2.4, AC-12-10, TEST-12-10). Also: exact integer format `^[1-9][0-9]*$` (§2.2); the first invalid parameter in the order `teamId`, `milestoneId`, `status` is reported; the UI drops a `milestoneId` without a `teamId` and shows a fixed text for `404` (§3); tests use their own supervisors and teams so the unfiltered list is fully known (§7); TEST-12-08 moves to its own E2E file; `/api/submissions` joins the NFR-10 run (TEST-11-09) |
+| 0.4 | 2026-12-03 | ILoveSiesta | #114 after GREEN: status header, §2.4 query count as measured, §8 results (RED/GREEN counts, regression, NFR-10, probes). No AC or test changes |
 
 ## 1. Linked requirements
 
@@ -62,7 +63,7 @@ Check order (same precedent as F-06: request format before scope): `401` → `40
 - One `submission.findMany` with `where: { milestone: { team: scopeFilter(user), teamId?, id? }, ...statusWhere }`, `include` milestone (id, title, deadline, team id/name), submitter (id, name), `_count.feedback`, ordered by `submittedAt desc, id desc`.
 - The status filter is applied in the `where`, so the database returns only matching rows: `Reviewed` = `feedback: { some: {} }`; `Submitted late` = `feedback: { none: {} }, daysLate: { gt: 0 }`; `Submitted` = `feedback: { none: {} }, daysLate: 0`.
 - **`isLatest` (v0.3, PR #87 note 2):** one `submission.groupBy({ by: ["milestoneId"], where: { milestoneId: { in: <milestones in the result> } }, _max: { version: true } })`. Its `where` has **no status condition**, so the maximum is taken over all versions of each milestone: an older `Reviewed` version stays `isLatest: false` when a newer `Submitted late` version exists, even when the list is filtered by `status=Reviewed`. No per-row query.
-- Scope checks for `teamId` / `milestoneId` are one `findFirst` each (only when the parameter is given). The number of queries does not depend on the number of rows (at most four).
+- Scope checks for `teamId` / `milestoneId` are one `findFirst` each (only when the parameter is given). At most four Prisma calls; the number of SQL statements does not depend on the number of teams or rows (measured: the same count for 2 and 20 teams, §8).
 
 ### 2.5 Dependencies and layers that need no change
 
@@ -150,9 +151,34 @@ Test data (API tests): the file creates its own teams (`F12 …`) and users (`f1
 
 ## 8. Definition of Done and evidence
 
-- [ ] All AC-12-01..AC-12-10 implemented
-- [ ] All STS tests executed and passing on a fresh test database (command, commit and pass/fail/skip counts recorded here)
-- [ ] TDD red → green evidence recorded (contract commit → RED commit with tests only → GREEN commit)
-- [ ] Existing Sprint 1–3 tests (per-milestone submission list, feedback, revision history, board, report) still pass (none weakened or skipped)
-- [ ] `docs/system-sds.md`, `docs/traceability.md`, `docs/features.md` and `docs/ai-use.md` updated
+- [x] All AC-12-01..AC-12-10 implemented (`3a33af1`)
+- [x] All STS tests executed and passing on a fresh test database (results below)
+- [x] TDD red → green evidence recorded (contract `d448bc8` → RED `c9c5b21` with tests only → GREEN `3a33af1`)
+- [x] Existing Sprint 1–3 tests (per-milestone submission list, feedback, revision history, board, report) still pass (none weakened or skipped)
+- [x] `docs/system-sds.md` (0.29), `docs/traceability.md` (2.33), `docs/features.md` (2.2), `docs/ai-use.md` and `docs/sprints/sprint-3/README.md` (0.4) updated
 - [ ] PR reviewed by the teammate (approve before merge) and merged into `sprint-3`
+
+**RED `c9c5b21`** (tests only; application code as on `sprint-3` `2924f29`):
+
+- `npx vitest run tests/api/submission-filter.api.test.ts` (server): **8 failed of 8** — every test fails on its first positive control or expected status with `expected 404 to be 200/400` (`GET /api/submissions` did not exist; the 401 cases alone would have passed, so each test starts with a supervisor request that must succeed).
+- `npx vitest run tests/SubmissionFilter.test.tsx` (client): **6 failed of 6** — no "Submissions" link, heading, list, filters or alert (the no-teams test checks the page heading first, because the dashboard shows the same no-teams text).
+- E2E `e2e/f12-submission-filter.spec.ts` on a throwaway database: **1 failed** — the API setup (milestone + version) passed, then the "Submissions" link was not found.
+- `npm run test:perf --prefix server`: **1 failed** — `GET /api/submissions: expected 404 to be 200`.
+
+**GREEN `3a33af1`** (all runs on this commit; throwaway databases for E2E, ports 3197/5197):
+
+| Command | Result |
+|---|---|
+| `npm run build` | OK |
+| `npm test` (server) | **230 passed** (34 files), 0 failed, 0 skipped — including `submission-filter.api.test.ts` 8/8 |
+| `npm test` (client) | **77 passed** (20 files), 0 failed, 0 skipped — including `SubmissionFilter.test.tsx` 6/6 |
+| `npm run test:e2e` (all specs) | **18 passed** in each of 3 runs; `f12-submission-filter.spec.ts` also 3/3 alone |
+| `python -m unittest discover -s deploy/tests` | **17 OK** |
+| `npm run test:perf --prefix server` (TEST-11-09, 20 × 10 × 3, 5 warm-up + 30 measured) | PASS. p95 / max (ms): `/api/reports/summary` 15.9 / 16.6, `/api/board` 14.7 / 14.7, **`/api/submissions` 31.5 / 34.7** (600 rows unfiltered), `/api/teams/:id/milestones` 10.4 / 11.5. Machine: Intel i5-11400H, 12 cores, 16 GB, Windows 10.0.26300, Node v24.14.0 |
+
+**Self-review probes** (not committed; `.planning/sprint3/f12/`):
+
+- SQL statements per request (Prisma query log, including the two of `authenticate`): no filter 7, `teamId` 8, `milestoneId` 8, all three filters 9, `status` 7 — the same for 2 teams (12 versions) and 20 teams (120 versions).
+- 25 unusual query strings against the real database: NUL, trailing/leading spaces, `REVIEWED`, full-width digit, 5000-digit id, `__proto__` / `constructor` / `hasOwnProperty` keys, nested and indexed brackets, `Submitted%2Blate`, broken percent-encoding — every response was `400 INVALID_FILTER`, `404 NOT_FOUND` or `200`, never `500`. A 20 kB query string gets `431` from Node's header limit before the app (the same for every route).
+- Browser (dev build, throwaway database): Back/Forward restores filters and list; a hand-edited URL with an empty value and an orphan `milestoneId` is cleaned with `replace` (Back does not return to it); invalid status and out-of-range team show the alert and choosing a team recovers; changing the team drops the milestone and reloads its options; 320 px with a 22 px root font has no horizontal scrolling. The list request is sent twice on the first load in the dev build only (React `StrictMode`).
+- Built single-container app (`CLIENT_DIST_DIR`): `/supervisor/submissions` (with a query string) serves the client; `/api/submissions` and `/api/submissions/` answer `401` JSON without a token.
