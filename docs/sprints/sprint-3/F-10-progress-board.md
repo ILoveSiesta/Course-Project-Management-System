@@ -12,6 +12,7 @@
 | 0.2 | 2026-11-22 | ILoveSiesta | §2.2, §3, TEST-10-06: a student without a team sees the text the Student Dashboard already uses, "You are not assigned to a team yet." (v0.1 said "not in a team"); no behaviour change |
 | 0.3 | 2026-12-02 | phet526 | Definition of Done filled with executed RED (`a4c3561`) → GREEN (`af2fb03`, CI `46929513964`) results (#112); no behaviour or rule change |
 | 0.4 | 2026-12-03 | phet526 | Address PR #123 review: update status header (`v0.4`) and record round-2 review fixes (`d53681b` table layout, `.page-actions` button, `TEST-10-06..08` hardening, CI `46935290947`) in §8 |
+| 0.5 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -122,6 +123,8 @@ No schema change and no migration. Reads `Team`, `TeamMembership`, `SupervisorAs
 | TEST-10-06 | AC-10-01, AC-10-05, AC-10-06 | UI | Mocked API: student board with all five statuses; then `teams: []` | Render `/student/board` | Five group headings in BR-12 order with counts; each card links to `/student/milestones/:id`; empty data shows "You are not assigned to a team yet." | `client/tests/ProgressBoard.test.tsx` › TEST-10-06 |
 | TEST-10-07 | AC-10-02, AC-10-05, AC-10-06 | UI | Mocked API: supervisor board with two teams, shared and team-only titles, one team without milestones | Render `/supervisor/board` | Matrix rows per team; "—" in empty cells; "No milestones yet" row; badges link to `/supervisor/milestones/:id` | same file › TEST-10-07 |
 | TEST-10-08 | AC-10-07 | E2E | Seeded data; Playwright at 375 × 812 and 1280 × 800 | Log in as student1 and supervisor1, open each board | `document.documentElement.scrollWidth <= window.innerWidth` on both boards at both sizes; status badges visible | `e2e/sprint3-board-report.spec.ts` › TEST-10-08 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 8: the board shows Reviewed for the Alpha milestone and Not submitted for the Beta milestone.
 
 ## 8. Definition of Done and evidence
 

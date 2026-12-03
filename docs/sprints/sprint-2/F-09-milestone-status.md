@@ -9,6 +9,7 @@
 | 0.1 | 2026-11-21 | phet526 | Initial contract for F-09 (issue #67), incorporating the team decision on BR-05 rev. / CHG-03 |
 | 0.2 | 2026-11-21 | phet526 | Definition of Done filled with executed RED/GREEN and regression results (#67) |
 | 0.3 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 1 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.4 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -112,6 +113,8 @@ No schema change and no migration. Uses existing `Milestone.deadline`, `Submissi
 | `TEST-09-06` | AC-09-01..04 | Unit | Pure helper `deriveMilestoneStatus` (`server/src/utils/validation.ts`) | Test all 5 statuses, `now === deadline`, `now === deadline + 1 ms`, `now > deadline + 7 d`, resubmission after feedback, and BR-13 deadline extension to future vs past `< now` | Exact status matches rules & precedence at every boundary | `server/tests/unit/milestone-status.test.ts` › TEST-09-06 |
 | `TEST-09-07` | AC-09-07 | UI | Mocked API: student1; Team Alpha with 5 milestones covering all 5 statuses | Render `/student` | All 5 status badges (`Not submitted`, `Overdue`, `Submitted`, `Submitted late`, `Reviewed`) displayed beside their milestone titles | `client/tests/MilestoneStatus.test.tsx` › TEST-09-07 |
 | `TEST-09-08` | AC-09-07 | UI | Mocked API: supervisor1; Team Alpha milestones + create new milestone returning `status: "Not submitted"` | Render `/supervisor/teams/1`, check existing badges, submit New milestone form | Existing status badges shown; created milestone displays `"Not submitted"` badge in the list | same file › TEST-09-08 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — steps 4 and 7: the student's status goes Not submitted → Submitted → Reviewed.
 
 ## 8. Definition of Done and evidence
 

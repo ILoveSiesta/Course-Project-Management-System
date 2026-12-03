@@ -14,6 +14,7 @@
 | 0.6 | 2026-11-23 | ILoveSiesta | §8.1 filled with executed RED, GREEN and regression results of #94 group A; no rule change |
 | 0.7 | 2026-11-23 | phet526 | Defect #102 (`DEF-MILESTONE-STATE`): note in §3 that changing `:milestoneId` via Back/Forward / `history.go` closes and resets `MilestoneEditForm` so edits typed for one milestone cannot overwrite another (`TEST-08-21`) |
 | 0.8 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 2 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.9 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -118,6 +119,8 @@ No schema change and no migration: `Milestone.title`, `description` and `deadlin
 | TEST-05-10 | AC-05-09 | UI | Mocked API returns 409, then 400 details | Save | Alert "The deadline can only be extended, not moved earlier"; "Required" under Title; old title still on the card | same file › TEST-05-10 |
 | TEST-05-11 | AC-05-05 | API + DB | supervisor1 token; milestone on Alpha with deadline +1 day | `PATCH` `{ title: "Changed", deadline }` with `2027-02-30T12:00:00.000Z`, `2027-04-31T12:00:00Z`, `x 2030`, `05/06/2027`, `2027-05-05T10:00:00`; control `2028-02-29T12:00:00.000Z` | 400 `INVALID_DATE` and DB title and deadline unchanged for each invalid value; control 200 with that instant stored | `server/tests/api/deadline-format.api.test.ts` › TEST-05-11 |
 | TEST-05-12 | AC-05-10 | UI | Mocked API: supervisor, milestone | Open Edit milestone, enter Deadline `20266-05-05T10:00`, Save | "Invalid date" under Deadline; no PATCH sent; card still shows the old deadline | `client/tests/DeadlineInput.test.tsx` › TEST-05-12 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 3: an earlier deadline is rejected with the BR-13 message and the shown deadline stays; a later deadline is saved and kept after a reload.
 
 ## 8. Definition of Done and evidence
 

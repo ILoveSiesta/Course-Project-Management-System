@@ -13,6 +13,7 @@
 | 0.5 | 2026-11-23 | ILoveSiesta | §8.1: regression re-run after merging `sprint-3` (PR #91, PR #97) in `8a84210`; traceability revision renumbered from 2.11 to 2.17; no rule change |
 | 0.6 | 2026-11-23 | ILoveSiesta | Defect #94 group A (`DEF-DEADLINE`): §2 notes that `deadline` follows the F-02 v0.5 format through the shared `validateMilestoneInput`; `POST /api/milestones` is covered by F-02 TEST-02-17. No F-06 rule, AC or code change |
 | 0.7 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 2 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.8 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -107,6 +108,8 @@ No schema change and no migration: each team gets an ordinary `Milestone` row (F
 | TEST-06-09 | AC-06-08 | UI | Mocked API: new endpoint answers 404, then 400 `{ teamIds: "TOO_MANY" }` | Tick Team Beta, create (twice) | Alert "Resource not found"; then "Select at most 20 teams" under Teams; no milestone added | same file › TEST-06-09 |
 | TEST-06-10 (new, v0.3) | AC-06-03 rev. | API + DB | supervisor1, student1, no token; controls: `[2147483647]` and `[Alpha]` | `POST /api/milestones` with `2147483648` alone, before and after an assigned team, with `1e20` and with the largest double; `2147483648` with a blank title, twice, 21 such IDs, as student and without a token | controls 404 / 201; each too-large ID → `404 NOT_FOUND` with the SDS §4 body and no row stored; blank title → 404; twice → 400 `DUPLICATE`; 21 → 400 `TOO_MANY`; student 403; no token 401 | `server/tests/api/multi-team-milestone.api.test.ts` › TEST-06-10 |
 | TEST-06-11 (new, v0.3) | SDS §4 (related check of #89; fixed in PR #88) | API + DB | supervisor1; a team, milestone and submission the supervisor can read (controls) | `GET` team, milestone and submission with ID `2147483648` | controls 200; each too-large route ID → 404 `NOT_FOUND`. Regression guard: passes before the #89 fix | same file › TEST-06-11 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 2: one milestone created for Team Alpha and Team Beta from Team Alpha's page, listed on both team pages.
 
 ## 8. Definition of Done and evidence
 
