@@ -400,3 +400,32 @@ export interface SummaryReport {
 export async function getSummaryReportApi(token: string): Promise<SummaryReport> {
   return apiRequest<SummaryReport>(token, "/reports/summary");
 }
+
+// --- F-12: supervisor submission list with filters ---
+
+export type VersionStatus = "Submitted" | "Submitted late" | "Reviewed";
+export const VERSION_STATUSES: VersionStatus[] = ["Submitted", "Submitted late", "Reviewed"];
+
+export interface SubmissionVersionRow {
+  id: number;
+  version: number;
+  isLatest: boolean;
+  title: string;
+  link: string;
+  submittedAt: string;
+  daysLate: number;
+  submittedBy: { id: number; name: string };
+  feedbackCount: number;
+  status: VersionStatus;
+  team: { id: number; name: string };
+  milestone: { id: number; title: string; deadline: string };
+}
+
+// `query` is a URLSearchParams string without "?" (only non-empty filters, contract v0.3 §3).
+export async function getSubmissionVersionsApi(token: string, query: string): Promise<SubmissionVersionRow[]> {
+  const data = await apiRequest<{ submissions?: SubmissionVersionRow[] }>(
+    token,
+    query ? `/submissions?${query}` : "/submissions"
+  );
+  return data.submissions ?? [];
+}

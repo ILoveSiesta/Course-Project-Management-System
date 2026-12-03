@@ -76,6 +76,9 @@ export const SupervisorHome: React.FC = () => {
         <Link className="btn btn-secondary" to="/supervisor/report">
           Summary report
         </Link>
+        <Link className="btn btn-secondary" to="/supervisor/submissions">
+          Submissions
+        </Link>
       </div>
 
       <section className="card">
