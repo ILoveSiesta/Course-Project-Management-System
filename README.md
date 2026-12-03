@@ -2,7 +2,13 @@
 
 CPE334 Software Engineering — Group Project, Theme 6 (Semester 1/2026)
 
-ระบบให้ทีมนักศึกษาส่งงานตาม milestone และให้ supervisor บันทึก feedback
+ระบบให้ทีมนักศึกษาส่งงานตาม milestone และให้ supervisor ติดตามและตรวจงาน:
+
+- **Student:** ดูทีมและ milestone ของทีมตัวเอง, ส่งงาน (title/description/link) ได้สูงสุด 3 version ต่อ milestone (ส่งช้าได้ไม่เกิน 7 วันหลัง deadline), ดู revision history, feedback, คะแนนที่ release แล้ว และ progress board ของทีม
+- **Supervisor:** สร้างทีมและจัดการสมาชิก (นักศึกษาอยู่ได้ทีมเดียว), สร้าง milestone ให้ทีมเดียวหรือหลายทีม, แก้ milestone และเลื่อน deadline ออกไป (เลื่อนเข้าไม่ได้), ให้ feedback ราย version, บันทึกและ release คะแนน, ดู progress board, summary report และรายการ submission ที่กรองตามทีม/milestone/สถานะ
+- สถานะของงาน (Not submitted, Overdue, Submitted, Submitted late, Reviewed) คำนวณจากข้อมูลจริงทุกครั้ง; สิทธิ์ตาม role และขอบเขตทีมบังคับที่ backend
+
+Release ล่าสุด: ดู [Releases](https://github.com/ILoveSiesta/Course-Project-Management-System/releases) (footer ของทุกหน้าแสดง version เช่น `CPMS v1.0.0`) · Demo บน GCP: https://cpms-6pjdhtz32a-as.a.run.app
 
 - Requirements: [docs/srs.md](docs/srs.md)
 - Features / traceability: [docs/features.md](docs/features.md), [docs/traceability.md](docs/traceability.md)
@@ -72,7 +78,13 @@ docker-compose.yml  PostgreSQL for development; full app stack (db, migrate, app
 npm run build      # type-check server, build client
 npm test           # server + client unit/API tests
 npm run test:e2e   # Playwright (รันกับฐานข้อมูล dev ที่ migrate และ seed แล้วในข้อ 4; starts server and client automatically)
+npm run test:perf --prefix server               # NFR-10: p95 ของ 4 endpoint บนข้อมูล 20 ทีม × 10 milestone × 3 version (ฐานข้อมูล cpms_test)
+python -m unittest discover -s deploy/tests -p "test_*.py"   # tests ของสคริปต์ deploy (ไม่ต้องใช้ GCP)
 ```
+
+- server tests และ `test:perf` ใช้ฐานข้อมูลแยก `cpms_test` (สร้างใหม่จาก migration ทุกครั้งที่รัน) ไม่แตะฐานข้อมูล dev
+- E2E บางชุดสร้างข้อมูล (milestone/ทีม) ในฐานข้อมูล dev ที่ใช้รัน; ถ้าต้องการข้อมูล demo เดิมใช้ `npx prisma migrate reset` ใน `server/`
+- `test:e2e` ใช้ server ที่เปิดอยู่แล้วที่ port 3000/5173 ถ้ามี (ปิดแอปอื่นที่ใช้ port นั้นก่อน)
 
 ## Run with Docker
 
@@ -95,7 +107,7 @@ docker compose down            # ข้อมูลยังอยู่ใน v
    3. `feat(F-XX): ...` — implement จน test ผ่าน (green) แล้วอัปเดต docs/traceability
 4. เปิด PR เข้า sprint staging — เพื่อนในทีมรีวิว (ห้าม approve PR ตัวเอง)
 5. รวม feature แล้วรัน integration/acceptance checks บน staging
-6. เปิด release PR จาก staging → `main` แล้ว tag (`v0.1.0`, ..., `v0.3.0`); merge เข้า `main` = deploy อัตโนมัติ (Deploy demo)
+6. เปิด release PR จาก staging → `main` แล้ว tag (`v0.1.0`, ..., `v0.3.0`, `v1.0.0`); merge เข้า `main` = deploy อัตโนมัติ (Deploy demo)
 
 ## Demo accounts
 

@@ -33,6 +33,7 @@ Course Project Management System — CPE334 Theme 6
 | 0.27 | 2026-12-02 | phet526 | F-10 Progress board (#112): add `/student/board` and `/supervisor/board` to §3.1 navigation and screen table, mark `GET /api/board` implemented in §4.3, and note F-10 responsive E2E (`TEST-10-08`) in §9 |
 | 0.28 | 2026-12-03 | ILoveSiesta | F-11 implemented (#113): §2 data note, §3.1 summary report screen and navigation, §4.3 endpoint no longer planned (renumbered from 0.27: PR #123 (F-10) used 0.27 first) |
 | 0.29 | 2026-12-03 | ILoveSiesta | F-12 implemented (#114): §2 data note, §3.1 submissions screen and navigation, §4.3 `GET /api/submissions` no longer planned (filters: 400 `INVALID_FILTER` before 404; empty values rejected), §9 E2E list |
+| 0.30 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §9 test levels after Sprint 3: forced-5xx unit test (#116), the cross-sprint journey TEST-E2E-03 (#117), the viewport suite TEST-NFR11-01 (#115) and the NFR-10 performance run (#113/#114) |
 
 Requirement IDs (FR/BR/NFR/D) refer to `docs/srs.md`. Feature contracts in `docs/sprints/sprint-N/` give the
 exact endpoint request/response shapes; this document defines the shared structure and conventions they follow.
@@ -392,10 +393,11 @@ flowchart LR
 
 | Level | Tool | Scope | Location |
 |---|---|---|---|
-| Unit | Vitest | Pure rules: `daysLate`, URL/length validation, version selection | `server/tests/unit/` |
+| Unit | Vitest | Pure rules: `daysLate`, URL/length validation, version selection; safe 500 error shape on forced failures (`TEST-NFR05-01`, #116) | `server/tests/unit/` |
 | API / integration | Vitest + Supertest + real PostgreSQL test DB | Endpoints, persistence, 401/403/404 access tests, concurrency (NFR-06) | `server/tests/api/` |
 | UI component | Vitest + Testing Library | Forms, states, error display | `client/tests/` |
-| End-to-end | Playwright | Sprint 1 critical and rejection journeys (#6), long-text wrapping (#54), F-13 team management (#83), F-08 double-click at phone width (#103), F-10 progress board at 375/1280 px (#112), F-11 summary report (#113), F-12 submissions filter at 375/1280 px (#114) | `e2e/` |
+| End-to-end | Playwright | Sprint 1 critical and rejection journeys (#6), long-text wrapping (#54), F-13 team management (#83), F-08 double-click at phone width (#103), F-10 progress board at 375/1280 px (#112), F-11 summary report (#113), F-12 submissions filter at 375/1280 px (#114), one journey through the Sprint 2–3 screens F-05..F-12 that removes its own data (`TEST-E2E-03`, #117), all 12 screens at 375 px and 1280 px (`TEST-NFR11-01`, #115) | `e2e/` |
+| Performance | Vitest (`npm run test:perf --prefix server`, not part of `npm test`) | NFR-10: p95 of `/api/reports/summary`, `/api/board`, `/api/submissions`, `/api/teams/:id/milestones` on 20 teams × 10 milestones × 3 versions (F-11 contract §2.4) | `server/tests/perf/` |
 
 The test database is recreated from the committed migrations once per test run (`server/tests/support/global-setup.ts`); each test file creates the data it needs. Test IDs in each feature's STS map
 to test names so results can be traced to acceptance criteria.
