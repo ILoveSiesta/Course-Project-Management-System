@@ -341,3 +341,91 @@ export async function createFeedbackApi(token: string, submissionId: number, com
 export async function logoutApi(token: string): Promise<void> {
   await sendRequest<void>("/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
 }
+
+// --- F-10: progress board ---
+
+export interface BoardColumn {
+  key: string;
+  title: string;
+  firstDeadline: string;
+}
+
+export interface BoardMilestone {
+  id: number;
+  title: string;
+  deadline: string;
+  status: MilestoneStatus;
+  columnKey: string;
+}
+
+export interface BoardTeam {
+  id: number;
+  name: string;
+  milestones: BoardMilestone[];
+}
+
+export interface BoardResponse {
+  generatedAt: string;
+  columns: BoardColumn[];
+  teams: BoardTeam[];
+}
+
+export async function getBoardApi(token: string): Promise<BoardResponse> {
+  return apiRequest<BoardResponse>(token, "/board");
+}
+
+// --- F-11: supervisor summary report ---
+
+export const REPORT_STATUSES: MilestoneStatus[] = ["Not submitted", "Overdue", "Submitted", "Submitted late", "Reviewed"];
+
+export interface ReportCounts {
+  milestoneCount: number;
+  statusCounts: Record<MilestoneStatus, number>;
+  lateSubmissions: number;
+  releasedGradeCount: number;
+  averageReleasedGrade: number | null;
+}
+
+export interface TeamReportRow extends ReportCounts {
+  teamId: number;
+  teamName: string;
+}
+
+export interface SummaryReport {
+  generatedAt: string;
+  teams: TeamReportRow[];
+  totals: ReportCounts;
+}
+
+export async function getSummaryReportApi(token: string): Promise<SummaryReport> {
+  return apiRequest<SummaryReport>(token, "/reports/summary");
+}
+
+// --- F-12: supervisor submission list with filters ---
+
+export type VersionStatus = "Submitted" | "Submitted late" | "Reviewed";
+export const VERSION_STATUSES: VersionStatus[] = ["Submitted", "Submitted late", "Reviewed"];
+
+export interface SubmissionVersionRow {
+  id: number;
+  version: number;
+  isLatest: boolean;
+  title: string;
+  link: string;
+  submittedAt: string;
+  daysLate: number;
+  submittedBy: { id: number; name: string };
+  feedbackCount: number;
+  status: VersionStatus;
+  team: { id: number; name: string };
+  milestone: { id: number; title: string; deadline: string };
+}
+
+// `query` is a URLSearchParams string without "?" (only non-empty filters, contract v0.3 §3).
+export async function getSubmissionVersionsApi(token: string, query: string): Promise<SubmissionVersionRow[]> {
+  const data = await apiRequest<{ submissions?: SubmissionVersionRow[] }>(
+    token,
+    query ? `/submissions?${query}` : "/submissions"
+  );
+  return data.submissions ?? [];
+}

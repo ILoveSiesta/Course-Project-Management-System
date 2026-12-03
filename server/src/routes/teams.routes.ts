@@ -14,7 +14,13 @@ import {
   removeTeamMember,
   updateMilestone,
 } from "../services/teams.service.js";
-import { createSubmission, getRevisionHistory, getSubmission, listSubmissions } from "../services/submissions.service.js";
+import {
+  createSubmission,
+  getRevisionHistory,
+  getSubmission,
+  listSubmissionVersions,
+  listSubmissions,
+} from "../services/submissions.service.js";
 import { createFeedback } from "../services/feedback.service.js";
 import { getGrade, releaseGrade, saveGrade } from "../services/grades.service.js";
 
@@ -106,6 +112,11 @@ milestonesRouter.post("/:milestoneId/submissions", requireRole("STUDENT"), handl
 
 export const submissionsRouter = Router();
 submissionsRouter.use(authenticate);
+
+// F-12 (FR-23): cross-team list of submission versions with optional teamId / milestoneId / status filters.
+submissionsRouter.get("/", requireRole("SUPERVISOR"), handle(async (req, res) => {
+  res.json({ submissions: await listSubmissionVersions(req.user!, req.query as Record<string, unknown>) });
+}));
 
 submissionsRouter.get("/:submissionId", handle(async (req, res) => {
   res.json({ submission: await getSubmission(req.user!, parseId(req.params.submissionId)) });

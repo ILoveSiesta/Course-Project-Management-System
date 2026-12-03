@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { authRouter } from "./routes/auth.routes.js";
 import { teamsRouter, milestonesRouter, submissionsRouter } from "./routes/teams.routes.js";
+import { boardRouter } from "./routes/board.routes.js";
+import { reportsRouter } from "./routes/reports.routes.js";
 import { HttpError } from "./utils/httpError.js";
 import { getPrisma } from "./prisma.js";
 
@@ -46,6 +48,12 @@ export function createApp(options: AppOptions = {}): Express {
   app.use("/api/teams", teamsRouter);
   app.use("/api/milestones", milestonesRouter);
   app.use("/api/submissions", submissionsRouter);
+
+  // Progress board (F-10)
+  app.use("/api/board", boardRouter);
+
+  // Supervisor summary report (F-11)
+  app.use("/api/reports", reportsRouter);
 
   // Unknown API routes
   app.use("/api", (_req: Request, res: Response) => {

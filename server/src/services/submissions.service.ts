@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { getPrisma } from "../prisma.js";
 import { AuthenticatedUser } from "../middleware/auth.js";
 import { HttpError, notFound } from "../utils/httpError.js";
+import { SubmissionFilters, VersionStatus, deriveVersionStatus, parseSubmissionFilters } from "../utils/validation.js";
 import {
   buildRevisionHistory,
   calculateDaysLate,
@@ -163,4 +164,85 @@ export async function getRevisionHistory(user: AuthenticatedUser, milestoneId: n
   };
 
   return buildRevisionHistory(milestoneSummary, milestone.submissions.map(toSubmissionDto), order);
+}
+
+// F-12 (FR-23): database condition for one version status (contract §2.4); same rules as deriveVersionStatus.
+function versionStatusWhere(status: VersionStatus | undefined): Prisma.SubmissionWhereInput {
+  if (status === "Reviewed") return { feedback: { some: {} } };
+  if (status === "Submitted late") return { feedback: { none: {} }, daysLate: { gt: 0 } };
+  if (status === "Submitted") return { feedback: { none: {} }, daysLate: { lte: 0 } };
+  return {};
+}
+
+// F-12 (FR-23): every submission version of the caller's assigned teams, newest first, narrowed by the optional
+// filters (AND). Role is checked by requireRole("SUPERVISOR"); format (400) is checked before scope (404).
+export async function listSubmissionVersions(user: AuthenticatedUser, query: Record<string, unknown>) {
+  const filters: SubmissionFilters = parseSubmissionFilters(query);
+  if (filters.idOutOfRange) throw notFound();
+
+  const prisma = getPrisma();
+  const scope = scopeFilter(user);
+
+  if (filters.teamId !== undefined) {
+    const team = await prisma.team.findFirst({ where: { id: filters.teamId, ...scope }, select: { id: true } });
+    if (!team) throw notFound();
+  }
+  if (filters.milestoneId !== undefined) {
+    const milestone = await prisma.milestone.findFirst({
+      where: { id: filters.milestoneId, team: scope },
+      select: { id: true },
+    });
+    if (!milestone) throw notFound();
+  }
+
+  const rows = await prisma.submission.findMany({
+    where: {
+      milestone: {
+        team: scope,
+        ...(filters.teamId !== undefined ? { teamId: filters.teamId } : {}),
+        ...(filters.milestoneId !== undefined ? { id: filters.milestoneId } : {}),
+      },
+      ...versionStatusWhere(filters.status),
+    },
+    select: {
+      id: true,
+      milestoneId: true,
+      version: true,
+      title: true,
+      link: true,
+      submittedAt: true,
+      daysLate: true,
+      submittedBy: { select: { id: true, name: true } },
+      _count: { select: { feedback: true } },
+      milestone: { select: { id: true, title: true, deadline: true, team: { select: { id: true, name: true } } } },
+    },
+    orderBy: [{ submittedAt: "desc" }, { id: "desc" }],
+  });
+
+  // isLatest (contract v0.3 §2.4): max(version) over all versions of each milestone, not only the filtered rows.
+  const milestoneIds = [...new Set(rows.map((r) => r.milestoneId))];
+  const latest =
+    milestoneIds.length === 0
+      ? []
+      : await prisma.submission.groupBy({
+          by: ["milestoneId"],
+          where: { milestoneId: { in: milestoneIds } },
+          _max: { version: true },
+        });
+  const latestVersion = new Map(latest.map((g) => [g.milestoneId, g._max.version]));
+
+  return rows.map((r) => ({
+    id: r.id,
+    version: r.version,
+    isLatest: latestVersion.get(r.milestoneId) === r.version,
+    title: r.title,
+    link: r.link,
+    submittedAt: r.submittedAt.toISOString(),
+    daysLate: r.daysLate,
+    submittedBy: r.submittedBy,
+    feedbackCount: r._count.feedback,
+    status: deriveVersionStatus({ daysLate: r.daysLate, feedbackCount: r._count.feedback }),
+    team: { id: r.milestone.team.id, name: r.milestone.team.name },
+    milestone: { id: r.milestone.id, title: r.milestone.title, deadline: r.milestone.deadline.toISOString() },
+  }));
 }

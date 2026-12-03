@@ -11,6 +11,8 @@
 | 0.3 | 2026-11-23 | phet526 | Address PR #105 review (`#102 DEF-MILESTONE-STATE`): add §3 route-change note, `AC-07-08`, and `TEST-07-09` so navigating between two milestones' `/history` routes via Back/Forward / `history.go` immediately clears the previous milestone's history to `"Loading…"` and resets sort order to `Newest first` (`desc`) |
 | 0.4 | 2026-11-23 | phet526 | Record Defect #102 (`DEF-MILESTONE-STATE`) PR #105 review verification (`5bb2620` contract → `822cd03` `TEST-07-09` verified failing against `326e66a -- client/src` and passing on `b1a8eff`) in §8.1 |
 | 0.5 | 2026-11-23 | phet526 | Address PR #105 round-2 review: align `TEST-07-09` STS Precondition / input, Action, and Expected result columns with the implemented journey (`Team → A → View revision history → Back to milestone → Back to team → B → View revision history`, then `window.history.go(-4)`) |
+| 0.6 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 1 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.7 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -165,13 +167,15 @@ No schema change and no migration. The query reads existing `Milestone`, `Team`,
 | `TEST-07-08` | AC-07-07 | UI | Mocked API: supervisor1; empty history, then 404 | Render `/supervisor/milestones/10/history` | Empty state shows `"No submissions in revision history yet."`; 404 shows `"Milestone not found or not allowed"` alert with no partial data | same file › TEST-07-08 |
 | `TEST-07-09` | AC-07-08 | UI | Mocked API: supervisor1; starting at `/supervisor/teams/1` with Milestones A (10) and B (20) on Team Alpha; deferred return fetch `GET /api/milestones/10/history` | Navigate Team → A → **View revision history** → **← Back to milestone** → **← Back to team** → B → **View revision history**, click **Oldest first**, then `window.history.go(-4)` back to A while A's history loads; resolve A | Immediately on `history.go(-4)` (URL `/supervisor/milestones/10/history`), `"Loading…"` is shown and `"Milestone B — Revision history"` disappears; once A resolves, `"Milestone A — Revision history"` is shown with **Newest first** (`aria-pressed="true"`) | `client/tests/RouteStateReset.test.tsx` › TEST-07-09 |
 
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 5: two versions, newest first with Latest on version 2, then Oldest first.
+
 ## 8. Definition of Done and evidence
 
 - [x] All AC-07-01..AC-07-07 implemented
 - [x] All STS tests executed and passing on a fresh test database — on `9751f0f`: `npm run build` OK; `npm test` server **114 passed** (16 files; F-07: 5 API + 1 unit), client **25 passed** (8 files; F-07: 2), 0 failed, 0 skipped; `npm run test:e2e` **4 passed**; `python -m unittest discover -s deploy/tests` **17 OK**
 - [x] TDD red → green evidence recorded — contract `7b80e0c` → RED `38f7515` (build OK; server **6 failed / 108 passed**: `TEST-07-01..05` returned `404` because `GET /api/milestones/:milestoneId/history` did not exist yet, `TEST-07-06` `parseHistoryOrder is not a function`; client **2 failed / 23 passed**: `TEST-07-07/08` route/screen missing) → GREEN `9751f0f` (all pass; existing Sprint 1 tests unchanged)
 - [x] System SDS (`docs/system-sds.md` v0.10), `docs/traceability.md` (v2.1), `docs/features.md` (v1.5), and `docs/ai-use.md` updated
-- [ ] PR reviewed by ILoveSiesta (approve before merge) and merged into `sprint-2`
+- [x] PR reviewed by ILoveSiesta (approve before merge) and merged into `sprint-2` — PR #75 approved by ILoveSiesta on `060402c` (2026-11-21 13:48Z), merged into `sprint-2` by ILoveSiesta → `7840ad9`
 
 ### 8.1 Defect `#102` (`DEF-MILESTONE-STATE`, PR `#105` review follow-up)
 

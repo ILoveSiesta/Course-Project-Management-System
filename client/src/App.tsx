@@ -6,10 +6,14 @@ import { Login } from "./components/Login.js";
 import { Header } from "./components/Header.js";
 import { StudentHome } from "./components/StudentHome.js";
 import { SupervisorHome } from "./components/SupervisorHome.js";
+import { StudentBoard } from "./components/StudentBoard.js";
+import { SupervisorBoard } from "./components/SupervisorBoard.js";
 import { SupervisorTeam } from "./components/SupervisorTeam.js";
 import { StudentMilestone } from "./components/StudentMilestone.js";
 import { SupervisorMilestone } from "./components/SupervisorMilestone.js";
 import { RevisionHistory } from "./components/RevisionHistory.js";
+import { SummaryReport } from "./components/SummaryReport.js";
+import { SupervisorSubmissions } from "./components/SupervisorSubmissions.js";
 import { ProtectedRoute } from "./components/ProtectedRoute.js";
 
 export function AppRoutes() {
@@ -41,6 +45,14 @@ export function AppRoutes() {
             }
           />
           <Route
+            path="/student/board"
+            element={
+              <ProtectedRoute allowedRole="STUDENT">
+                <StudentBoard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/student/milestones/:milestoneId"
             element={
               <ProtectedRoute allowedRole="STUDENT">
@@ -61,6 +73,30 @@ export function AppRoutes() {
             element={
               <ProtectedRoute allowedRole="SUPERVISOR">
                 <SupervisorHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/supervisor/board"
+            element={
+              <ProtectedRoute allowedRole="SUPERVISOR">
+                <SupervisorBoard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/supervisor/report"
+            element={
+              <ProtectedRoute allowedRole="SUPERVISOR">
+                <SummaryReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/supervisor/submissions"
+            element={
+              <ProtectedRoute allowedRole="SUPERVISOR">
+                <SupervisorSubmissions />
               </ProtectedRoute>
             }
           />
@@ -103,7 +139,7 @@ export function AppRoutes() {
       <footer className="app-footer">
         <span data-testid="api-status">API: {status}</span>
         <span className="app-footer-release" data-testid="release-version">
-          CPMS v0.3.0
+          CPMS v1.0.0
         </span>
       </footer>
     </>

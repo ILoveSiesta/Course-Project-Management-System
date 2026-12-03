@@ -30,6 +30,10 @@ Course Project Management System — CPE334 Theme 6
 | 0.24 | 2026-11-23 | phet526 | Defect #102 (`DEF-MILESTONE-STATE`): §3.2 require detail pages keyed by a route parameter (`:milestoneId` / `:teamId`, including Supervisor/Student milestone detail, Grade card, Edit milestone, Feedback, Revision history, and Supervisor team detail) to reset page and child-form state to Loading immediately when the route parameter changes |
 | 0.25 | 2026-11-23 | ILoveSiesta | Defect #103 (`DEF-GRADE-BUTTON-SHIFT`): §3.2 an action that cannot be undone is never placed where a moving layout can put it under a click meant for another button; the F-08 Grade card keeps **Save grade** and **Release grade** on one row and its alert after the buttons (F-08 v0.16) |
 | 0.26 | 2026-11-23 | ILoveSiesta | Release candidate `v0.3.0` (#107): §2.1/§3.1 headings and the navigation diagram describe the current product; §2.2 `daysLate` is guaranteed by the service (no database check, F-03 v0.5) and only `TeamMembership` rows are ever deleted (F-13); §2.3 records what was added after Sprint 1; §3.2 validation is done by the API (the client does not repeat length checks); §4 `GET /api/ready` needs no token; §9 the test database is reset once per test run and E2E covers F-13 and F-08 |
+| 0.27 | 2026-12-02 | phet526 | F-10 Progress board (#112): add `/student/board` and `/supervisor/board` to §3.1 navigation and screen table, mark `GET /api/board` implemented in §4.3, and note F-10 responsive E2E (`TEST-10-08`) in §9 |
+| 0.28 | 2026-12-03 | ILoveSiesta | F-11 implemented (#113): §2 data note, §3.1 summary report screen and navigation, §4.3 endpoint no longer planned (renumbered from 0.27: PR #123 (F-10) used 0.27 first) |
+| 0.29 | 2026-12-03 | ILoveSiesta | F-12 implemented (#114): §2 data note, §3.1 submissions screen and navigation, §4.3 `GET /api/submissions` no longer planned (filters: 400 `INVALID_FILTER` before 404; empty values rejected), §9 E2E list |
+| 0.30 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §9 test levels after Sprint 3: forced-5xx unit test (#116), the cross-sprint journey TEST-E2E-03 (#117), the viewport suite TEST-NFR11-01 (#115) and the NFR-10 performance run (#113/#114) |
 
 Requirement IDs (FR/BR/NFR/D) refer to `docs/srs.md`. Feature contracts in `docs/sprints/sprint-N/` give the
 exact endpoint request/response shapes; this document defines the shared structure and conventions they follow.
@@ -138,7 +142,7 @@ Foreign keys use `ON DELETE RESTRICT`: no operation deletes users, teams, milest
 - Grades and grade release (FR-18, FR-19): `Grade` and `Milestone.gradesReleasedAt`, migration `f08_grades` (F-08, §2.2). This is the only migration after Sprint 1.
 - Team–milestone status (FR-20, BR-12) is **derived** from existing data at request time, not stored (F-09).
 - Team management (FR-07, F-13) reuses `Team`, `TeamMembership` and `SupervisorAssignment`; no migration.
-- F-10, F-11 and F-12 (planned) read existing data only; their contracts state no schema change and no migration.
+- F-10 (#112), F-11 (#113) and F-12 (#114) read existing data only; no schema change and no migration.
 
 ### 2.4 Migrations and seed data
 
@@ -162,9 +166,16 @@ Foreign keys use `ON DELETE RESTRICT`: no operation deletes users, teams, milest
 flowchart TD
   L["/login"] -->|Student| SH["/student — My team<br/>team, members, milestones"]
   L -->|Supervisor| PH["/supervisor — My teams<br/>create team"]
+  SH --> SB["/student/board — Progress board"]
   SH --> SM["/student/milestones/:id<br/>submit · versions · feedback · grade"]
+  SB --> SM
   SM --> SR["/student/milestones/:id/history"]
+  PH --> PB["/supervisor/board — Progress board"]
   PH --> PT["/supervisor/teams/:id<br/>members · milestones · create milestone"]
+  PB --> PM
+  PH --> RP["/supervisor/report<br/>summary report"]
+  PH --> SL["/supervisor/submissions<br/>all versions · filters"]
+  SL --> PM
   PT --> PM["/supervisor/milestones/:id<br/>versions · feedback · edit · grade"]
   PM --> PR["/supervisor/milestones/:id/history"]
 ```
@@ -177,7 +188,10 @@ flowchart TD
 | My teams | Supervisor | Assigned teams with members; create-team form (`F-13`) | F-02, F-13 |
 | Supervisor team detail | Supervisor | Member management (unassigned-student picker, add/remove member); milestone list with derived status badge; create-milestone form, optionally for several assigned teams at once | F-02, F-06, F-09, F-13 |
 | Supervisor milestone detail | Supervisor | Versions with late badge; add feedback to a version; edit the milestone and extend its deadline; record, change and release the grade | F-03, F-04, F-05, F-08 |
+| Summary report | Supervisor | Per assigned team: milestones by derived status, late versions, average of released grades, and totals; table from 1024 px, one card per team below | F-11 |
+| Submissions | Supervisor | Every submission version of the assigned teams, newest first, one card per version (team, milestone, version, `Latest`, version status, late badge, feedback count, link to the milestone); Team / Milestone / Status filters kept in the URL query string | F-12 |
 | Revision history | All | Dedicated read-only revision history per milestone: version ordering (`desc`/`asc`), `Latest` badge, submitter/time, late status, and per-version feedback with author and time | F-07 |
+| Progress board | All | Student (`/student/board`): team milestones grouped into 5 BR-12 status sections with counts and links; Supervisor (`/supervisor/board`): teams × milestone titles matrix at ≥ 768 px (cards at < 768 px) with status badges linking to milestone detail | F-10 |
 
 A header on every signed-in page shows the user's name, role and a **Log out** button. Visiting a page for the
 other role redirects to the user's own home.
@@ -279,7 +293,7 @@ Exact request/response shapes are defined in each feature contract.
 
 ### 4.3 Sprint 3 endpoints (contracts in `docs/sprints/sprint-3/`)
 
-F-13 is implemented (#83). F-10, F-11 and F-12 are planned: read-only endpoints, no schema change; status comes from the F-09 helper with one `now` per request.
+F-13 (#83), F-10 (#112), F-11 (#113) and F-12 (#114) are implemented. None of them changes the schema; F-10..F-12 are read-only and take the status from the F-09 helper with one `now` per request.
 
 | Method | Path | Role | Feature | Screen |
 |---|---|---|---|---|
@@ -287,9 +301,9 @@ F-13 is implemented (#83). F-10, F-11 and F-12 are planned: read-only endpoints,
 | GET | `/api/teams/available-students` | Supervisor (student `403`; unassigned students only) | F-13 | `/supervisor/teams/:teamId` |
 | POST | `/api/teams/:teamId/members` | Supervisor, assigned (student `403`) | F-13 | `/supervisor/teams/:teamId` |
 | DELETE | `/api/teams/:teamId/members/:studentId` | Supervisor, assigned (student `403`) | F-13 | `/supervisor/teams/:teamId` |
-| GET | `/api/board` | Any, scoped (student: own team; supervisor: assigned teams) | F-10 (planned) | `/student/board`, `/supervisor/board` |
-| GET | `/api/reports/summary` | Supervisor, assigned teams (student 403) | F-11 (planned) | `/supervisor/report` |
-| GET | `/api/submissions?teamId=&milestoneId=&status=` | Supervisor, assigned teams (student 403; invalid filter 400 `INVALID_FILTER`; out-of-scope team/milestone 404) | F-12 (planned) | `/supervisor/submissions` |
+| GET | `/api/board` | Any, scoped (student: own team; supervisor: assigned teams) | F-10 | `/student/board`, `/supervisor/board` |
+| GET | `/api/reports/summary` | Supervisor, assigned teams (student 403); query parameters ignored | F-11 | `/supervisor/report` |
+| GET | `/api/submissions?teamId=&milestoneId=&status=` | Supervisor, assigned teams (student 403; invalid, empty or repeated filter 400 `INVALID_FILTER`; out-of-scope team/milestone or id above INT4 404) | F-12 | `/supervisor/submissions` |
 
 ## 5. Roles and permissions
 
@@ -379,10 +393,11 @@ flowchart LR
 
 | Level | Tool | Scope | Location |
 |---|---|---|---|
-| Unit | Vitest | Pure rules: `daysLate`, URL/length validation, version selection | `server/tests/unit/` |
+| Unit | Vitest | Pure rules: `daysLate`, URL/length validation, version selection; safe 500 error shape on forced failures (`TEST-NFR05-01`, #116) | `server/tests/unit/` |
 | API / integration | Vitest + Supertest + real PostgreSQL test DB | Endpoints, persistence, 401/403/404 access tests, concurrency (NFR-06) | `server/tests/api/` |
 | UI component | Vitest + Testing Library | Forms, states, error display | `client/tests/` |
-| End-to-end | Playwright | Sprint 1 critical and rejection journeys (#6), long-text wrapping (#54), F-13 team management (#83), F-08 double-click at phone width (#103) | `e2e/` |
+| End-to-end | Playwright | Sprint 1 critical and rejection journeys (#6), long-text wrapping (#54), F-13 team management (#83), F-08 double-click at phone width (#103), F-10 progress board at 375/1280 px (#112), F-11 summary report (#113), F-12 submissions filter at 375/1280 px (#114), one journey through the Sprint 2–3 screens F-05..F-12 that removes its own data (`TEST-E2E-03`, #117), all 12 screens at 375 px and 1280 px (`TEST-NFR11-01`, #115) | `e2e/` |
+| Performance | Vitest (`npm run test:perf --prefix server`, not part of `npm test`) | NFR-10: p95 of `/api/reports/summary`, `/api/board`, `/api/submissions`, `/api/teams/:id/milestones` on 20 teams × 10 milestones × 3 versions (F-11 contract §2.4) | `server/tests/perf/` |
 
 The test database is recreated from the committed migrations once per test run (`server/tests/support/global-setup.ts`); each test file creates the data it needs. Test IDs in each feature's STS map
 to test names so results can be traced to acceptance criteria.

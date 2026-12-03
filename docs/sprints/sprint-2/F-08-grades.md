@@ -23,6 +23,8 @@
 | 0.15 | 2026-11-23 | phet526 | Address PR #105 review: align `TEST-08-21` STS row (Title, Description, Deadline, post-load feedback-draft guard note) and record `5bb2620` → `822cd03` verification against pre-fix `326e66a -- client/src` (`6 failed / 57 passed (63)`) and `b1a8eff` (`63 / 63`) in §8.3 |
 | 0.16 | 2026-11-23 | ILoveSiesta | Defect #103 (`DEF-GRADE-BUTTON-SHIFT`): §3 adds the button layout rule of the Grade card (**Save grade** and **Release grade** on one row at every width, each at most half the row, **Save grade** in the same place whether or not **Release grade** is shown) and moves the card alert after `.form-actions`; §6 `AC-08-14`; §7 `TEST-08-22` (UI) and `TEST-08-23` (browser E2E at 320 px and 375 px with a 20 px font). Written before the tests; no API or data change |
 | 0.17 | 2026-11-23 | ILoveSiesta | §8.4 filled with the #103 RED → GREEN and regression results; no behaviour change |
+| 0.18 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 5 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.19 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -174,13 +176,15 @@ Revision 0.9 (#100): TEST-08-03, TEST-08-04, TEST-08-05 and TEST-08-06 send the 
 
 Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedback.test.tsx`, `MilestoneEdit.test.tsx`) do not mock the grade endpoint; the page must keep working when the grade request returns nothing useful, so these tests stay unchanged.
 
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 6–7: grade saved on version 2 stays hidden from the student until released; after release the form is gone and the student sees the grade.
+
 ## 8. Definition of Done and evidence
 
 - [x] All AC-08-01..AC-08-09 implemented
 - [x] Migration `20261121092553_f08_grades` (with the hand-added `Grade_score_range` check) applied on a fresh test database by the test global setup; all STS tests executed and passing on `249bc1a`: `npm run build` OK; `npm test` server 116 passed (F-08: 7 API + 1 unit), client 26 passed (F-08: 3), 0 failed, 0 skipped; `npm run test:e2e` 4 passed (after `npx prisma migrate deploy` on the local dev database: the first E2E run failed 3 tests with "The column `Milestone.gradesReleasedAt` does not exist" because the dev database did not have the new migration yet); `python -m unittest discover -s deploy/tests` 17 OK. CI `test-and-docker`: recorded on the PR
 - [x] TDD red → green: failing tests `b616439` (tests only) on `517f3a4`: build OK; server 8 failed — 7 API with `404` because the grade routes did not exist (each negative case carries a positive control), 1 unit `validateGradeInput is not a function`; client 3 failed — no "Grade" region → implementation `249bc1a` (all pass). Contract v0.2 corrected AC-08-06 before the test commit (student3's `PUT`/release get 403 by role)
 - [x] SRS BR-11 (v0.8), System SDS (v0.9), `docs/traceability.md` (v2.0), `docs/features.md` (v1.4) updated
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-2`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-2` — PR #76 approved by phet526 on `f340012` (2026-11-21 09:53Z), merged into `sprint-2` by phet526 → `ce9701d`
 
 ### 8.1 Defect `#93` (`DEF-GRADE-RELEASE`) follow-up verification
 
@@ -188,7 +192,7 @@ Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedbac
 - [x] TDD RED → GREEN on `fix/F-08-release-unsaved-grade`:
   - Round 1: Contract `0.4` (`38f89ca`) → RED (`6cd2e11`, test only: `Grades.test.tsx` `1 failed | 3 passed (4)`, CI `45034210203` client `1 failed / 33 passed (34)` at `TEST-08-12` `expect(element).toBeDisabled()`) → GREEN (`f5a0912`, CI `45034474980`, `201 / 201` passed: `deploy/tests` `17`, server `22` files / `145` passed, client `11` files / `34` passed including `TEST-08-12`, Playwright E2E `5` passed in `15.1s`, Docker build OK; local `npm run build`, server unit `41/41`, client `34/34` also passed); synced with `sprint-3` @ `9aebc93` at `8114740` (CI `45040940899`, `224 / 224` passed)
   - Round 2 (PR #97 review): Contract `0.6` (`92e3c18`) → RED (`25b0e18`, tests only: local client `3 failed | 39 passed (42)`, `Grades.test.tsx` `3 failed | 3 passed (6)` on DOM position of notice, equivalent scores `"80.0"`/`"8e1"`/`"080"`, and `isBusy` inputs) → GREEN (`36d0d99`, CI `45044529526`, `226 / 226` passed in `2m12s`: `deploy/tests` `17`, server `24` files / `162` passed, client `12` files / `42` passed incl. `TEST-08-12..14`, Playwright E2E `5` passed in `13.7s`, Docker build OK; local `npm run build`, server unit `44/44`, client `42/42` also passed)
-- [ ] PR reviewed by `@ILoveSiesta` and merged into `sprint-3`
+- [x] PR reviewed by `@ILoveSiesta` and merged into `sprint-3` — PR #97 approved by ILoveSiesta on `3d8ccde` (2026-11-22 17:36Z), merged into `sprint-3` by ILoveSiesta → `1c92061`; released in `v0.3.0` (`72b589a`); re-test RT-93 PASS (#85 comment 7104098090)
 
 ### 8.2 Defect `#100` (`DEF-GRADE-STALE`) verification
 
@@ -196,7 +200,7 @@ Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedbac
 - [x] TDD RED → GREEN on `fix/F-08-stale-grade-release` (from `sprint-3` @ `9b05789`): contract `66f0d93` → RED `5faff1d` (tests only; `npm run build` OK; server `3 failed / 164 passed (167)`: TEST-08-15 `expected 200 to be 409`, TEST-08-16 `expected 200 to be 400`, TEST-08-17 `save 200 release 200 stored 60 released true` (the old grade's release published the new grade); client `4 failed / 39 passed (43)`: TEST-08-09, TEST-08-12, TEST-08-14, TEST-08-18 `expected [ undefined ] to deeply equal [ { score, version } ]` because the release had no body) → GREEN `cf7161b`: `npm run build` OK, server `167 passed`, client `43 passed`, `npm run test:e2e` `5 passed` three times, `deploy/tests` `17 OK`; 0 failed, 0 skipped. TEST-08-17 saw both lock orders in one run (6 × save first → release 409 `GRADE_CHANGED`, nothing released; 4 × release first → released `80` / v2, save 409)
 - [x] #100 probe (built client, throwaway database): on `9b05789` both stale cases released `60` / v1 and `95` / v2 while the card showed `80` / v2; on `cf7161b` nothing is released, the card shows the `GRADE_CHANGED` message and the reloaded `60 / 100 (graded on Version 1)` with the form filled, and the next release publishes `60` / v1
 - [x] `docs/traceability.md` updated (2.21; first written as 2.18, renumbered after #92 PR #99 took 2.18–2.20; SDS 0.19 likewise became 0.21)
-- [ ] PR reviewed by `@phet526` and merged into `sprint-3`; re-tested on the release that contains the fix (#85)
+- [x] PR reviewed by `@phet526` and merged into `sprint-3`; re-tested on the release that contains the fix (#85) — PR #101 approved by phet526 on `1fdb674` (2026-11-23 04:40Z), merged into `sprint-3` by phet526 → `910a424`; released in `v0.3.0` (`72b589a`); re-test RT-100 PASS (#85 comment 7104098090)
 
 ### 8.3 Defect `#102` (`DEF-MILESTONE-STATE`) verification
 
@@ -207,7 +211,7 @@ Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedbac
   - `TEST-08-20` covers both `(a)` differing stored grades (`80/v1` vs `70/v1`) and `(b)` equal stored grades (`80/v2`); `TEST-08-21` checks Title, Description, Deadline, and post-load feedback draft; `TEST-13-22` (`F-13`/`F-02`) and `TEST-07-09` (`F-07`) added in `client/tests/RouteStateReset.test.tsx`.
   - Proven failing against pre-fix `git checkout 326e66a -- client/src` (`npm --prefix client test -- --run -- tests/RouteStateReset.test.tsx`: **1 failed | 15 passed (16) files, 6 failed | 57 passed (63) tests** — all 6 cases in `RouteStateReset.test.tsx` fail, noting that the post-load feedback-draft check in `TEST-08-21` passes on `326e66a` as a regression guard because `SubmissionList` keys `<li key={s.id}>`, while `TEST-08-21` fails on `326e66a` because `Edit milestone` stays open with Milestone B's values).
   - Restored `HEAD` (`git checkout HEAD -- client/src`): `npm --prefix client run build` OK and `npm --prefix client test -- --run` **16 files / 63 passed**.
-- [ ] PR reviewed by `@ILoveSiesta` and merged into `sprint-3`; re-tested on the release that contains the fix (#85)
+- [x] PR reviewed by `@ILoveSiesta` and merged into `sprint-3`; re-tested on the release that contains the fix (#85) — PR #105 approved by ILoveSiesta on `569e7b2` (2026-11-23 08:28Z), merged into `sprint-3` by ILoveSiesta → `cef176a`; released in `v0.3.0` (`72b589a`); re-test RT-102 PASS (#85 comment 7104098090)
 
 ### 8.4 Defect `#103` (`DEF-GRADE-BUTTON-SHIFT`) verification
 
@@ -215,4 +219,4 @@ Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedbac
 - [x] RED `5342792` (tests only, client source as on `sprint-3` @ `cef176a`): `npm test` client **2 failed / 63 passed (65)** (TEST-08-22: the alert comes before the buttons, `expected false to be true`; no `grade-actions` container), server unchanged; `e2e/f08-grade-double-click.spec.ts` **9 failed / 1 passed** on a throwaway database: case (a) released `95` at 320 px (16 and 20 px font) and 375 px (20 px), case (b) released `95` at 320 px with a 20 px font, the other cases had **Release grade** on a second row (`50.5`/`58` px lower); the control passed
 - [x] GREEN `6523f7a` (`.form-actions.grade-actions` one row, each button at most half the row, card alert after the buttons): `npm run build` OK; `npm test` server **210 passed**, client **65 passed**; `npm run test:e2e` **15 passed** ×3 on a throwaway database (ports 3197/5197; the new spec 10/10 in each run); `python -m unittest discover -s deploy/tests` **17 OK**; 0 failed, 0 skipped. #103 browser probe on the built client (`.planning/sprint3/f08-p13/repro.sh`): `shift-alert-cleared` (8 cases), `shift-grade-line-shorter` (8) and `field-error-shift` (1) all `not released`, scroll and keyboard cases 30 `not released` and 9 with the button off screen
 - [x] `docs/traceability.md` (2.26 planned, 2.27 results) and `docs/ai-use.md` updated
-- [ ] PR reviewed by `@phet526` (approve before merge) and merged into `sprint-3`; re-tested on the release that contains the fix (#85)
+- [x] PR reviewed by `@phet526` (approve before merge) and merged into `sprint-3`; re-tested on the release that contains the fix (#85) — PR #106 approved by phet526 on `daa9ce5` (2026-11-23 08:58Z), merged into `sprint-3` by phet526 → `f0041ff`; released in `v0.3.0` (`72b589a`); re-test RT-103 PASS (#85 comment 7104098090)

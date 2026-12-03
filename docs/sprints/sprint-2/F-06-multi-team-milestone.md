@@ -12,6 +12,8 @@
 | 0.4 | 2026-11-22 | ILoveSiesta | §8.1 filled with executed RED, GREEN and regression results of #89; no rule change |
 | 0.5 | 2026-11-23 | ILoveSiesta | §8.1: regression re-run after merging `sprint-3` (PR #91, PR #97) in `8a84210`; traceability revision renumbered from 2.11 to 2.17; no rule change |
 | 0.6 | 2026-11-23 | ILoveSiesta | Defect #94 group A (`DEF-DEADLINE`): §2 notes that `deadline` follows the F-02 v0.5 format through the shared `validateMilestoneInput`; `POST /api/milestones` is covered by F-02 TEST-02-17. No F-06 rule, AC or code change |
+| 0.7 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 2 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.8 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -107,13 +109,15 @@ No schema change and no migration: each team gets an ordinary `Milestone` row (F
 | TEST-06-10 (new, v0.3) | AC-06-03 rev. | API + DB | supervisor1, student1, no token; controls: `[2147483647]` and `[Alpha]` | `POST /api/milestones` with `2147483648` alone, before and after an assigned team, with `1e20` and with the largest double; `2147483648` with a blank title, twice, 21 such IDs, as student and without a token | controls 404 / 201; each too-large ID → `404 NOT_FOUND` with the SDS §4 body and no row stored; blank title → 404; twice → 400 `DUPLICATE`; 21 → 400 `TOO_MANY`; student 403; no token 401 | `server/tests/api/multi-team-milestone.api.test.ts` › TEST-06-10 |
 | TEST-06-11 (new, v0.3) | SDS §4 (related check of #89; fixed in PR #88) | API + DB | supervisor1; a team, milestone and submission the supervisor can read (controls) | `GET` team, milestone and submission with ID `2147483648` | controls 200; each too-large route ID → 404 `NOT_FOUND`. Regression guard: passes before the #89 fix | same file › TEST-06-11 |
 
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 2: one milestone created for Team Alpha and Team Beta from Team Alpha's page, listed on both team pages.
+
 ## 8. Definition of Done and evidence
 
 - [x] All AC-06-01..AC-06-08 implemented
 - [x] All STS tests executed and passing on a fresh test database — on `997b7d1`: `npm run build` OK; `npm test` server 107 passed (F-06: 5 API + 1 unit), client 23 passed (F-06: 2), 0 failed, 0 skipped; `npm run test:e2e` 4 passed; `python -m unittest discover -s deploy/tests` 17 OK. CI `test-and-docker`: recorded on the PR
 - [x] TDD red → green: failing tests `29ac32c` (tests only) on the pre-change code `feaafdb`: build OK; server 6 failed — 5 API with `404` because `POST /api/milestones` did not exist (each negative case has a positive control, so none passed vacuously), 1 unit with `validateTeamIds is not a function`; client 2 failed — no **Teams** group → implementation `997b7d1` (all pass). TEST-06-07 (existing F-02 tests) passed at RED and GREEN, as intended
 - [x] SRS: no change needed (FR-11 and BR-04 already state the rule; the details are in this contract). System SDS §3.1 / §4.2 / §5 (v0.8), `docs/traceability.md` (v1.9), `docs/features.md` (v1.3) updated
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-2`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-2` — PR #73 approved by phet526 on `f07a766` (2026-11-21 09:08Z); the head at merge was `05f0204`, a merge of `sprint-2` into the branch (traceability row renumbered to 1.9) pushed after the approval, and phet526 merged it without approving again (09:12Z) → `517f3a4`
 
 ### 8.1 Defect #89 (v0.3)
 
@@ -123,4 +127,4 @@ No schema change and no migration: each team gets an ordinary `Milestone` row (F
 - [x] Local regression on `09a5408`: `npm run build` OK; `npm test` server 147 and client 33 passed, 0 failed, 0 skipped; `npm run test:e2e` 5 passed in each of three runs; `python -m unittest discover -s deploy/tests` 17 OK. CI `test-and-docker`: recorded on the PR
 - [x] Regression after merging `sprint-3` @ `1c92061` (PR #91, PR #97), on the merge commit `8a84210`: `npm run build` OK; `npm test` server 164 and client 42 passed, 0 failed, 0 skipped; Playwright E2E 5 passed in each of three runs (throwaway database, retries off, no reused server); `python -m unittest discover -s deploy/tests` 17 OK; edge-ID probe 0 of 39 wrong. With the fix line removed on that tree, TEST-06-10 still fails with `expected 500 to be 404`
 - [x] Traceability updated (v2.17, first written as v2.11: FR-11, BR-02, NFR-05, §4). SRS, System SDS and features: no change needed (they already state 404 for an unknown team); no schema, migration or UI change
-- [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
+- [x] PR reviewed by phet526 (approve before merge) and merged into `sprint-3` — PR #98 approved by phet526 on `f913387` (2026-11-22 17:53Z), merged into `sprint-3` by phet526 → `9b05789`; released in `v0.3.0` (`72b589a`); re-test RT-89 PASS (#85 comment 7104098090)

@@ -8,8 +8,9 @@
 | 0.4 | 2026-11-21 | ILoveSiesta | Lab 6 contributions as in the Lab 6 report §D.5 (issues #48, #49, #52, #54, #56; PRs #50, #51, #53, #55, #57, #58) (#60) |
 | 0.5 | 2026-11-21 | ILoveSiesta | Sprint 2 and Lab 7 contributions so far (issues #59, #60, #62–#68, #79; PRs #61, #69, #71–#78) (#79) |
 | 0.6 | 2026-11-23 | ILoveSiesta | `v0.2.0` release and post-deployment checks completed; Sprint 3 and the defect fixes up to the release candidate `v0.3.0` (issues #70, #81, #83–#85, #89, #90, #92–#94, #100, #102, #103, #107; PRs #80, #82, #86–#88, #91, #97–#99, #101, #104–#106) (#107) |
+| 0.7 | 2026-12-03 | ILoveSiesta | Sprint 3 completion after `v0.3.0` up to the final release preparation (issues #85, #110, #112–#117, #121; PRs #109, #111, #122–#128) and the final release work in progress (#118–#120) (#119) |
 
-Sources: GitHub issues and PRs (author, reviewer, merged by) and `git log` on `sprint-1` (Sprint 1 and Lab 6), `lab5-staging` / `main` (Lab 5), `sprint-2` (Sprint 2, Lab 7 change) and `sprint-3` (Sprint 3, Lab 7 records). Both students
+Sources: GitHub issues and PRs (author, reviewer, merged by) and `git log` on `sprint-1` (Sprint 1 and Lab 6), `lab5-staging` / `main` (Lab 5), `sprint-2` (Sprint 2, Lab 7 change) and `sprint-3` (Sprint 3, Lab 7 records, final release). Both students
 worked on requirements/design, tests, implementation and review; issues alternated between
 them, and the student who did not write an issue reviewed its PR.
 
@@ -68,5 +69,21 @@ Source: GitHub issues #70, #81, #83–#85, #89, #90, #92–#94, #100, #102, #103
 | Reviews | PR #88 (5× request changes, then approve); PR #91 (3×), PR #97 (2×), PR #99 (2×), PR #105 (2×), each then approved; merged all of them | Reviewed, approved and merged PR #98, #101, #104, #106 |
 | Release candidate | #107: footer `CPMS v0.3.0` RED → GREEN, change register, Sprint 3 README and remaining-work plan, SRS/features/SDS/traceability updates, regression; #85: release PR and deployment | Reviews #107 and the release PR; signed-in post-deployment checks on `v0.3.0` (#85) |
 | Pair work | Agreed the split of the defect issues and the order of the parallel PRs; renumbered document revisions when parallel PRs collided (the author who merged later renumbered) | (same) |
+
+## Sprint 3 completion and final release (after `v0.3.0`)
+
+Source: GitHub issues #85, #110, #112–#121 and PRs #109, #111, #122–#128 (author, reviewer, merged by) on `sprint-3` and
+`main`. Every PR was approved by the other student before it was merged, and the reviewer merged it.
+
+| Work | ILoveSiesta | phet526 |
+|---|---|---|
+| Release `v0.3.0` (#85) | Release PR #109, tag `v0.3.0`, checks without sign-in, defect re-tests RT-89..RT-103 in the browser pane (#85) | Approved and merged PR #109; signed-in post-deployment checks PD3-*, Lab 7 re-checks L7-RT-*, and NFR08-01/02 after the Deploy demo re-run (#85) |
+| Status documents | #110 (PR #111): change register v0.2, Sprint 3 README v0.2; #121 (PR #122): Definition of Done items ticked with evidence | Reviewed, approved and merged PR #111 and PR #122 |
+| Sprint 3 features (contract → RED → GREEN) | F-11 summary report and the NFR-10 performance test (#113, PR #124); F-12 submission filter, settling the two PR #87 notes in the contract first (#114, PR #125) | F-10 progress board (#112, PR #123) |
+| Lab 7 technical debt | TD-01: cross-sprint browser journey TEST-E2E-03 with data clean-up (#117, PR #128) | TD-02: NFR-05 forced 5xx shape (#116, PR #126); TD-03: NFR-11 viewport suite for all 12 screens (#115, PR #127) |
+| Reviews | PR #123 (request changes: table layout, test isolation, positive controls, traceability; then approve), PR #126 (request changes: a mutation not caught; then approve), PR #127 (request changes: fixture titles too short to catch a wrapping regression; then approve); merged all three | Reviewed, approved and merged PR #124, PR #125, PR #128 (with notes on the F-11/F-12 documents, answered in PR #125) |
+| Final release (in progress at this revision) | #119: footer `CPMS v1.0.0` RED → GREEN, final documents, UAT plan v0.5 and its dry run, regression; #120: release PR and deployment (with phet526) | Reviews #119 and the release PR; signed-in post-deployment checks on `v1.0.0` (#120) |
+| Independent re-test (#118, planned) | Handoff to the partner team and triage of their findings (with phet526) | Handoff and private account details for the partner team (with ILoveSiesta) |
+| Pair work | Agreed the order of the parallel PRs after the examinations; the author who merged later renumbered document revisions | (same) |
 
 AI assistance is declared in [`ai-use.md`](ai-use.md).
