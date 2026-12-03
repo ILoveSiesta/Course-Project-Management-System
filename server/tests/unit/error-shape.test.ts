@@ -16,10 +16,9 @@ describe("NFR-05 forced 5xx error shape (TD-02, #116)", () => {
       'SELECT id, "passwordHash" FROM "User" WHERE email = \'student1@cpms.test\' -- relation "User" does not exist'
     );
 
+    const findUnique = vi.fn().mockRejectedValueOnce(dbError);
     vi.spyOn(prismaModule, "getPrisma").mockReturnValue({
-      user: {
-        findUnique: vi.fn().mockRejectedValueOnce(dbError),
-      },
+      user: { findUnique },
     } as any);
 
     const res = await request(app)
@@ -32,7 +31,9 @@ describe("NFR-05 forced 5xx error shape (TD-02, #116)", () => {
       error: { code: "INTERNAL_ERROR", message: "Unexpected server error" },
     });
     expect(res.text).not.toMatch(/stack|SELECT|FROM|passwordHash|relation|at\s+\S+/i);
+    expect(findUnique).toHaveBeenCalledTimes(1);
     expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(errorSpy).toHaveBeenCalledWith(dbError);
   });
 
   it("TEST-NFR05-01: PrismaClientUnknownRequestError and non-Error throws on /api/auth/login return safe 500 JSON without Prisma details", async () => {
@@ -72,6 +73,9 @@ describe("NFR-05 forced 5xx error shape (TD-02, #116)", () => {
       error: { code: "INTERNAL_ERROR", message: "Unexpected server error" },
     });
     expect(stringThrowRes.text).not.toMatch(/Prisma|clientVersion|5\.22\.0|raw SQL|raw-db-secret-token|stack/i);
+    expect(findUnique).toHaveBeenCalledTimes(2);
     expect(errorSpy).toHaveBeenCalledTimes(2);
+    expect(errorSpy).toHaveBeenNthCalledWith(1, prismaUnknown);
+    expect(errorSpy).toHaveBeenNthCalledWith(2, "raw-db-secret-token");
   });
 });
