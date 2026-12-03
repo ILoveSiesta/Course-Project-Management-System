@@ -12,6 +12,7 @@
 | 0.4 | 2026-11-23 | phet526 | Record Defect #102 (`DEF-MILESTONE-STATE`) PR #105 review verification (`5bb2620` contract → `822cd03` `TEST-07-09` verified failing against `326e66a -- client/src` and passing on `b1a8eff`) in §8.1 |
 | 0.5 | 2026-11-23 | phet526 | Address PR #105 round-2 review: align `TEST-07-09` STS Precondition / input, Action, and Expected result columns with the implemented journey (`Team → A → View revision history → Back to milestone → Back to team → B → View revision history`, then `window.history.go(-4)`) |
 | 0.6 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 1 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.7 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -165,6 +166,8 @@ No schema change and no migration. The query reads existing `Milestone`, `Team`,
 | `TEST-07-07` | AC-07-06 | UI | Mocked API: student1; milestone 10 with 2 versions (v1 with feedback, v2 without) | Render `/student/milestones/10/history`, inspect default `desc` view, click `Oldest first`; also render `/student/milestones/10` | Shows team name, `Total versions: 2 / 3`, `Latest` badge only on v2, feedback author/time on v1, empty feedback note on v2; clicking `Oldest first` requests `?order=asc` and lists v1 before v2; detail page has `View revision history` link | `client/tests/RevisionHistory.test.tsx` › TEST-07-07 |
 | `TEST-07-08` | AC-07-07 | UI | Mocked API: supervisor1; empty history, then 404 | Render `/supervisor/milestones/10/history` | Empty state shows `"No submissions in revision history yet."`; 404 shows `"Milestone not found or not allowed"` alert with no partial data | same file › TEST-07-08 |
 | `TEST-07-09` | AC-07-08 | UI | Mocked API: supervisor1; starting at `/supervisor/teams/1` with Milestones A (10) and B (20) on Team Alpha; deferred return fetch `GET /api/milestones/10/history` | Navigate Team → A → **View revision history** → **← Back to milestone** → **← Back to team** → B → **View revision history**, click **Oldest first**, then `window.history.go(-4)` back to A while A's history loads; resolve A | Immediately on `history.go(-4)` (URL `/supervisor/milestones/10/history`), `"Loading…"` is shown and `"Milestone B — Revision history"` disappears; once A resolves, `"Milestone A — Revision history"` is shown with **Newest first** (`aria-pressed="true"`) | `client/tests/RouteStateReset.test.tsx` › TEST-07-09 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 5: two versions, newest first with Latest on version 2, then Oldest first.
 
 ## 8. Definition of Done and evidence
 

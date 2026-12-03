@@ -24,6 +24,7 @@
 | 0.16 | 2026-11-23 | ILoveSiesta | Defect #103 (`DEF-GRADE-BUTTON-SHIFT`): §3 adds the button layout rule of the Grade card (**Save grade** and **Release grade** on one row at every width, each at most half the row, **Save grade** in the same place whether or not **Release grade** is shown) and moves the card alert after `.form-actions`; §6 `AC-08-14`; §7 `TEST-08-22` (UI) and `TEST-08-23` (browser E2E at 320 px and 375 px with a 20 px font). Written before the tests; no API or data change |
 | 0.17 | 2026-11-23 | ILoveSiesta | §8.4 filled with the #103 RED → GREEN and regression results; no behaviour change |
 | 0.18 | 2026-12-02 | ILoveSiesta | Definition of Done: ticked 5 finished item(s) with the merge, review, release and re-test evidence (#121); no behaviour or test changed |
+| 0.19 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -174,6 +175,8 @@ Migration `f08_grades`:
 Revision 0.9 (#100): TEST-08-03, TEST-08-04, TEST-08-05 and TEST-08-06 send the grade that is stored (or, where none is stored, a valid body) with each release, and TEST-08-09, TEST-08-12 and TEST-08-14 also check that the release body is the loaded grade; their expected results do not change.
 
 Existing tests that render the milestone pages (`Submissions.test.tsx`, `Feedback.test.tsx`, `MilestoneEdit.test.tsx`) do not mock the grade endpoint; the page must keep working when the grade request returns nothing useful, so these tests stay unchanged.
+
+**System-level E2E (#117):** [`TEST-E2E-03`](../sprint-3/E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 6–7: grade saved on version 2 stays hidden from the student until released; after release the form is gone and the student sees the grade.
 
 ## 8. Definition of Done and evidence
 

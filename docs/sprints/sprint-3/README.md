@@ -8,6 +8,7 @@
 | 0.4 | 2026-12-03 | ILoveSiesta | F-12 and SR-05 status after #114; §2 F-10 row Tested (PR #123 had not updated it) and F-11 row TEST-11-09 count corrected (phet526 review notes) |
 | 0.5 | 2026-12-03 | phet526 | Close TD-02 (NFR-05 forced 5xx error shape) in §5 (#116) (renumbered from 0.4: PR #125 (F-12) used 0.4 first) |
 | 0.6 | 2026-12-03 | phet526 | Mark SR-06 / NFR-11 Tested and close TD-03 in §5 (#115) |
+| 0.7 | 2026-12-03 | ILoveSiesta | Close TD-01 (browser E2E for the Sprint 2 and 3 screens) in §5 (#117) (renumbered from 0.6: PR #127 (NFR-11) used 0.6 first) |
 
 Staging branch: `sprint-3`, opened from the Sprint 2 release `v0.2.0` (`7c3a970`) on 2026-11-21 (#81, PR #82). It
 stays open until the final release `v1.0.0`. Scope and dates: [`../plan.md`](../plan.md) v0.7. Findings and
@@ -81,7 +82,7 @@ are targets, not commitments.
 | F-11 Summary report + NFR-10 (AC-11-01..08) | Planned, contract v0.1 | Settle the `groupBy` note from the PR #87 review in the contract; RED (TEST-11-01..09), implementation, `npm run test:perf` against the 20 × 10 × 3 dataset | ILoveSiesta | F-08, F-09 (done) | 9–10 Dec (was 4 Dec) |
 | F-12 Submission filter (AC-12-01..10) | Tested on `3a33af1` (#114); both PR #87 notes settled in contract v0.3 | Review and merge (PR into `sprint-3`) | ILoveSiesta | F-09 (done) | 10 Dec (was 2 Dec) |
 | NFR-11 viewport checks (TD-03) | **Done** (#115, `b331a23` → `ca9b959`, CI `47059901658`, `47060508329`, `47061019117`, `47068381866`): all 12 student and supervisor screens pass at 375 px and 1280 px with 80-char unbroken titles (24 screenshots) | — | phet526 | F-10..F-12 merged | 10 Dec (met 3 Dec) |
-| TD-01 browser E2E for Sprint 2 and 3 screens | E2E covers Sprint 1, #54, F-13 and #103 | One E2E journey through F-05..F-09 and F-10..F-12 | ILoveSiesta | F-10..F-12 merged | 11 Dec (was 6 Dec) |
+| TD-01 browser E2E for Sprint 2 and 3 screens | **Done** (#117, `e6d3142`): `TEST-E2E-03` (`e2e/sprint2-3-journey.spec.ts`) goes through F-05..F-12 and removes its own data; full E2E suite 19 passed ×3 | — | ILoveSiesta | F-10..F-12 merged | 11 Dec (met 3 Dec) |
 | TD-02 NFR-05 forced 5xx shape | **Done** (#116, `cdeb96b`, CI `47044774251`): covered by `TEST-90-13`, `TEST-01-15`, `TEST-01-15u`, and `TEST-NFR05-01` (`server/tests/unit/error-shape.test.ts`) | — | phet526 | — | 10 Dec (met 3 Dec) |
 | E2E TEST-13-15 intermittent "Failed to fetch" (1 of 69 runs on `c553148`) | Not reproduced in 63 further runs | Watch in every regression; open a defect with the run log if it happens again | phet526 | — | each release |
 | Independent UAT re-test (Final §3.4) | Lab 6 cases UAT-01..07 accepted on `v0.1.2` | Ask the partner team to re-run the affected UAT cases on the final release; fix and re-test findings | ILoveSiesta, phet526 | Final candidate deployed | 12 Dec (was 10 Dec) |

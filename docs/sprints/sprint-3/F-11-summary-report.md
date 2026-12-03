@@ -14,6 +14,7 @@
 | 0.3 | 2026-12-03 | ILoveSiesta | §3 after the self-review of the GREEN code (#113): the table needs about 1000 px for its nine columns, so at 768 px the last two columns were only reachable by scrolling inside the card; the table is now shown from 1024 px and the cards below 1024 px. AC-11-07 (375 px cards, 1280 px table) is unchanged |
 | 0.4 | 2026-12-03 | ILoveSiesta | Definition of Done filled with the RED, GREEN, regression and NFR-10 results (#113); §2.4 records the measured SQL statement count |
 | 0.5 | 2026-12-03 | ILoveSiesta | Definition of Done: regression and NFR-10 table re-run on `e13f745` after merging `sprint-3` with F-10 (#123); `/api/board` added to the NFR-10 run (#113) |
+| 0.6 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -141,6 +142,8 @@ No schema change and no migration. Reads `Team`, `SupervisorAssignment`, `Milest
 | TEST-11-08 | AC-11-07 | E2E | Seeded data; Playwright at 375 × 812 and 1280 × 800 | Log in as supervisor1, open the report from the dashboard link | No horizontal page scrolling at both sizes; Team Alpha row (table at 1280, card at 375) and Totals visible | `e2e/f11-summary-report.spec.ts` › TEST-11-08 |
 | TEST-11-09 | AC-11-08 | Performance (API) | Dataset of §2.4 in `cpms_test` (created by the test, removed after) | `npm run test:perf --prefix server`: 5 warm-up + 30 measured calls to each endpoint in the test's list (§2.4) | Every endpoint p95 ≤ 500 ms; printed table (p50/p95/max) recorded with commit and machine | `server/tests/perf/nfr10.perf.test.ts` › TEST-11-09 |
 | TEST-11-10 | AC-11-03, AC-11-04 | Unit | Score lists and team rows | `averageScore` and the totals helper | 70, 85 → 77.5; 70, 80, 81 → 77.0; 70, 70, 71 → 70.3; 0, 1 → 0.5; no score → `null`; totals of two rows are their sums and the average is over all scores | `server/tests/unit/summary-report.test.ts` › TEST-11-10 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — steps 1 and 9: the Team Alpha and Team Beta rows change by exactly the journey's milestones, statuses and released grade.
 
 ## 8. Definition of Done and evidence
 

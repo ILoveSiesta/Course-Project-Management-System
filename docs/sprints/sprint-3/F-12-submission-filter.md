@@ -13,6 +13,7 @@
 | 0.2 | 2026-11-22 | ILoveSiesta | §2.2, AC-12-05, TEST-12-05: `teamId` / `milestoneId` above the INT4 maximum `2147483647` → `404 NOT_FOUND`, not `500` (same class of defect as #89); `400` format errors still come first |
 | 0.3 | 2026-12-03 | ILoveSiesta | #114, before the RED commit. Settles the two open notes from the PR #87 review: (1) an **empty value** (`?teamId=&status=`), a value given twice or a bracket form (`teamId[]=1`) → `400 INVALID_FILTER`, and the UI never sends an empty filter (decided by ILoveSiesta 2026-12-02; §2.2, §3, AC-12-09, TEST-12-09, TEST-12-11); (2) `isLatest` is computed from `max(version)` over **all** versions of each milestone, not only the rows that pass the `status` filter (§2.4, AC-12-10, TEST-12-10). Also: exact integer format `^[1-9][0-9]*$` (§2.2); the first invalid parameter in the order `teamId`, `milestoneId`, `status` is reported; the UI drops a `milestoneId` without a `teamId` and shows a fixed text for `404` (§3); tests use their own supervisors and teams so the unfiltered list is fully known (§7); TEST-12-08 moves to its own E2E file; `/api/submissions` joins the NFR-10 run (TEST-11-09) |
 | 0.4 | 2026-12-03 | ILoveSiesta | #114 after GREEN: status header, §2.4 query count as measured, §8 results (RED/GREEN counts, regression, NFR-10, probes). No AC or test changes |
+| 0.5 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
 
 ## 1. Linked requirements
 
@@ -148,6 +149,8 @@ Test data (API tests): the file creates its own teams (`F12 …`) and users (`f1
 | TEST-12-10 | AC-12-10 | API + DB | Data of TEST-12-01 (A v1 has feedback, A v2 late without feedback) | `?status=Reviewed` and `?milestoneId=A&status=Reviewed` as supervisor A | A v1 returned with `isLatest: false`; A v2 not returned | same file › TEST-12-10 |
 | TEST-12-11 | AC-12-09 | UI | Mocked API | Render `/supervisor/submissions?teamId=&status=Reviewed`, then `?milestoneId=5&status=Submitted` | List request has `status` only (no `teamId=`, no `milestoneId`); the URL no longer holds the empty / orphan parameter | `client/tests/SubmissionFilter.test.tsx` › TEST-12-11 |
 | TEST-11-09 | NFR-10 | Perf | F-11 dataset (20 × 10 × 3) | `GET /api/submissions` unfiltered among the measured endpoints | p95 ≤ 500 ms | `server/tests/perf/nfr10.perf.test.ts` › TEST-11-09 |
+
+**System-level E2E (#117):** [`TEST-E2E-03`](E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 10: team + milestone filter shows the two versions (Latest, statuses, feedback count); the Reviewed filter leaves one; the filters survive a reload.
 
 ## 8. Definition of Done and evidence
 
