@@ -5,7 +5,7 @@
 | 0.1 | 2026-11-23 | ILoveSiesta | First register for the release candidate `v0.3.0` (#107): Sprint 1 baseline, approved baseline changes and every deployment, UAT, maintenance and review finding up to `sprint-3` @ `f0041ff` |
 | 0.2 | 2026-12-02 | ILoveSiesta | Status after `v0.3.0` was released and deployed (#110): the eight Sprint 3 defect issues (#89, #90, #92, #93, #94 ×3, #100, #102, #103) set to Resolved with their re-tests on `v0.3.0` from #85; #59 re-checked on `v0.3.0`; §1 current release; §4 open items |
 | 0.3 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 next release; §3.1 the Lab 7 technical debt TD-01..TD-03 and how each was closed after `v0.3.0` (#115, #116, #117, and NFR-10 in #113/#114); §4 open items and the independent re-test planned on `v1.0.0` (#118) |
-| 0.4 | 2026-12-03 | phet526 | Fix `TEST-08-19` test timing defect (#130, `54a87af`) in §4: await `"Loading…"` with `findByText` across `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` (`client/tests/RouteStateReset.test.tsx`) |
+| 0.4 | 2026-12-03 | phet526 | Record `#130` test timing defect fix (`54a87af`, PR #131) in §1, as a §3 Findings row (`Minor`, `Fixed, release pending`), and remove it from §4 Open items (`TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` in `client/tests/RouteStateReset.test.tsx`) |
 
 This register covers the deployment (Lab 5), UAT (Lab 6), maintenance (Lab 7) and review/audit findings. It
 records the decision and the status of each finding: resolved or remaining, the release that contains the fix
@@ -20,7 +20,7 @@ under the IDs given. Contract and test details are in `docs/sprints/` and `docs/
 | Accepted Sprint 1 release (Lab 6) | `v0.1.2` = `9dd9239`, Deploy demo run 44744094900, Cloud Run revision `cpms-00008-qwd`; accepted without conditions by the partner team (YourMoneyOurMoney) on 2026-11-20 |
 | Previous release on `main` | `v0.2.0` = `7c3a970` (Sprint 2), Deploy demo run 44915248527, revision `cpms-00009-w5t` |
 | Current release on `main` | `v0.3.0` = `72b589a` (Sprint 3 release candidate, Deliverable 2 and Lab 7), release PR #109, Deploy demo run 45149777839 (`cpms-00010-6x8`), then re-run 45198256294 with an empty `image_tag` (`cpms-00011-hwv`, the revision submitted for Deliverable 2) |
-| Next release | `v1.0.0` from `sprint-3` (final delivery): release preparation #119, release #120; adds F-10, F-11, F-12 (#112–#114) and closes TD-01..TD-03 (§3.1). No defect fix after `v0.3.0`: no new finding was accepted |
+| Next release | `v1.0.0` from `sprint-3` (final delivery): release preparation #119, release #120; adds F-10, F-11, F-12 (#112–#114) and closes TD-01..TD-03 (§3.1). One test-only defect fix after `v0.3.0`: #130 (§3; product behaviour unaffected) |
 | Original critical journey | Supervisor creates a milestone → student submits → supervisor records feedback → student sees it (TEST-E2E-01, `e2e/sprint1-normal-journey.spec.ts`); rejection journey TEST-E2E-02 (4th version rejected). Both run in `npm run test:e2e` on every release candidate |
 
 ## 2. Approved baseline changes
@@ -63,6 +63,7 @@ on the final release (`docs/sprints/sprint-3/README.md` §5).
 | #100 | Review of PR #97 | F-08, BR-11 | Accepted defect (Major): **Release grade** published a grade that had changed after the page loaded | PR #101 → `910a424` (RED `5faff1d` → GREEN `cf7161b`) | `v0.3.0` | RT-100 on `v0.3.0`: **Release grade** from a stale tab refused with a message, current grade reloaded, `released: false`: PASS (#85 comment 7104098090) | Resolved |
 | #102 | Review of PR #97 | F-02, F-03, F-05, F-07, F-08, F-13 | Accepted defect (Major): after Back/Forward a page kept the previous record's state, so Save, Release, Edit and Add member could act on a record other than the one shown | PR #105 → `cef176a` (RED `70315e0` → GREEN `b1a8eff`; tests extended in `822cd03`) | `v0.3.0` | RT-102 on `v0.3.0`: Back/Forward between milestones 24 and 23 shows only the current milestone's data, the unsaved draft is not carried: PASS (#85 comment 7104098090) | Resolved |
 | #103 | Review of PR #97 | F-08, BR-11, NFR-11 | Accepted defect (Major): a double-click on **Save grade** at phone width could release the grade | PR #106 → `f0041ff` (RED `5342792` → GREEN `6523f7a`) | `v0.3.0` | RT-103 on `v0.3.0`: double-click **Save grade** at 375 px and 320 px → saved only, `released: false`: PASS (#85 comment 7104098090) | Resolved |
+| #130 | #119 regression (PR #129) | TEST-08-19, TEST-03-29, TEST-13-22, TEST-07-09 (`client/tests/RouteStateReset.test.tsx`, tests of #102: F-08, F-03, F-13, F-07); product behaviour unaffected | Accepted test defect (Minor): checked `"Loading…"` synchronously right after `history.go` before the route re-rendered | PR #131 (`54a87af`; merge commit recorded at merge) | `v1.0.0` | 60 ms `popstate` delay: `4 failed → 6 passed`; removing each of the four route keys still fails its test; repeated runs (`10/10` file, `3/3` full `77/77` client, `8` parallel runs in review) and CI `47124862891` PASS | Fixed, release pending |
 
 Issue numbers #95 and #96 do not exist. The two Minor findings opened under those numbers on 2026-11-22 were
 merged into #94 the same day, and the two issues were deleted. #94 keeps their content as `DEF-CLIENT-SESSION`
@@ -84,7 +85,7 @@ verification, not a wrong behaviour.
 ## 4. Open items
 
 **At the final release preparation (#119, 2026-12-03):** no accepted defect is open on `sprint-3`. Every finding in §3 is
-Resolved or Not a defect, and TD-01..TD-03 (§3.1) are fixed on `sprint-3`. The team's own cross-feature check on
+Resolved, Not a defect, or Fixed, release pending (#130, test-only), and TD-01..TD-03 (§3.1) are fixed on `sprint-3`. The team's own cross-feature check on
 `2411b8e` (401/403/404 on every endpoint added after Sprint 1, CHG-03 and BR-13, F-06 and F-10..F-13 rules, concurrent
 team changes and unusual input; 84 checks on a throwaway database) found no defect. Still open:
 
@@ -94,12 +95,6 @@ team changes and unusual input; 84 checks on a throwaway database) found no defe
   `c553148`) and once in about 70 runs of TEST-E2E-03 (#117), and in neither case again in 60+ further runs. No server or proxy
   error was logged; TEST-E2E-03 now logs failed requests. It is watched in every regression and becomes a defect issue if
   it happens again with a log.
-- **UI test timing (TEST-08-19, #102 → fixed #130):** in the #119 regression, `client/tests/RouteStateReset.test.tsx` › TEST-08-19 failed once
-  while the same machine ran a browser test session: it checked `"Loading…"` synchronously right after the address changed, and the
-  page had not re-rendered yet (the old milestone was still shown). Fixed in #130 (`54a87af`) by awaiting `screen.findByText("Loading…")`
-  after `history.go` in `TEST-08-19` and the same pattern in `TEST-03-29`, `TEST-13-22`, and `TEST-07-09`, keeping all old-route absence
-  assertions while fetches stay deferred (reproduced `4 failed | 2 passed` with a 60 ms `popstate` delay before fix → `6 passed` with the
-  same delay after fix; `10/10` file runs and `3/3` full `77/77` client suite runs pass).
 
 **At `v0.3.0` (2026-12-02):** no accepted defect is open on `v0.3.0` (`72b589a`). Every finding in §3 is Resolved or
 Not a defect. Two checks remain limited, as stated in §3: the `v0.3.0` defect re-tests are the team's own checks
