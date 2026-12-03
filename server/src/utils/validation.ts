@@ -1,4 +1,4 @@
-import { HttpError } from "./httpError.js";
+import { HttpError, PG_INT4_MAX } from "./httpError.js";
 
 export interface MilestoneInput {
   title: string;
@@ -220,11 +220,56 @@ export function deriveMilestoneStatus(input: {
   latestSubmission: { daysLate: number; feedbackCount: number } | null;
 }): MilestoneStatus {
   const { deadline, now, latestSubmission } = input;
-  if (latestSubmission) {
-    if (latestSubmission.feedbackCount > 0) return "Reviewed";
-    return latestSubmission.daysLate > 0 ? "Submitted late" : "Submitted";
-  }
+  if (latestSubmission) return deriveVersionStatus(latestSubmission);
   return now.getTime() > deadline.getTime() ? "Overdue" : "Not submitted";
+}
+
+// F-12 (FR-23): the BR-12 vocabulary applied to one submission version (first match wins).
+export type VersionStatus = "Submitted" | "Submitted late" | "Reviewed";
+export const VERSION_STATUSES: readonly VersionStatus[] = ["Submitted", "Submitted late", "Reviewed"];
+
+export function deriveVersionStatus(version: { daysLate: number; feedbackCount: number }): VersionStatus {
+  if (version.feedbackCount > 0) return "Reviewed";
+  return version.daysLate > 0 ? "Submitted late" : "Submitted";
+}
+
+export interface SubmissionFilters {
+  teamId?: number;
+  milestoneId?: number;
+  status?: VersionStatus;
+  // A well-formed id above the INT4 maximum: it cannot exist, so the caller answers 404 (contract §2.2).
+  idOutOfRange: boolean;
+}
+
+const FILTER_ID = /^[1-9][0-9]*$/;
+
+// F-12 (FR-23, contract v0.3 §2.2): query filters of GET /api/submissions, checked in the order teamId,
+// milestoneId, status; the first invalid one is reported. Only an absent parameter means "no filter": an
+// empty value, a repeated parameter (array) or a bracket form (object) is invalid.
+export function parseSubmissionFilters(query: Record<string, unknown>): SubmissionFilters {
+  const has = (name: string) => Object.prototype.hasOwnProperty.call(query, name);
+  const filters: SubmissionFilters = { idOutOfRange: false };
+
+  for (const name of ["teamId", "milestoneId"] as const) {
+    if (!has(name)) continue;
+    const raw = query[name];
+    if (typeof raw !== "string" || !FILTER_ID.test(raw)) {
+      throw new HttpError(400, "INVALID_FILTER", `${name} must be a positive integer`);
+    }
+    const id = Number(raw);
+    if (id > PG_INT4_MAX) filters.idOutOfRange = true;
+    else filters[name] = id;
+  }
+
+  if (has("status")) {
+    const raw = query.status;
+    if (typeof raw !== "string" || !(VERSION_STATUSES as readonly string[]).includes(raw)) {
+      throw new HttpError(400, "INVALID_FILTER", `status must be one of: ${VERSION_STATUSES.join(", ")}`);
+    }
+    filters.status = raw as VersionStatus;
+  }
+
+  return filters;
 }
 
 // F-11 (FR-22): summary report aggregation. Pure functions; the service only loads the data.
