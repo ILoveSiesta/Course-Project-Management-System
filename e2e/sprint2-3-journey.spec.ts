@@ -65,6 +65,9 @@ test.describe("Sprint 2–3 cross-sprint journey (TEST-E2E-03)", () => {
 
   test("supervisor and student go through F-05..F-12 and every screen shows the persisted result", async ({ page }) => {
     test.setTimeout(180_000);
+    // A rare "Cannot reach the server" (fetch rejected) was seen once in ~70 runs, as in TEST-13-15 (#117):
+    // log every failed request so a recurrence shows which call failed and why.
+    page.on("requestfailed", (r) => console.log(`requestfailed ${r.method()} ${r.url()} ${r.failure()?.errorText}`));
     const first = deadlineIn(7);
     const earlier = deadlineIn(5);
     const later = deadlineIn(10);
