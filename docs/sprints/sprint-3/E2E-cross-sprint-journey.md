@@ -60,7 +60,7 @@ throwaway databases) or from `server/.env`, which is what the dev server uses.
 - [x] A run forced to fail in the middle still removes its data
 - [x] Each step's assertion is shown to fail when the behaviour it checks is broken (mutation check)
 - [x] Full regression: `npm run build`, `npm test`, `npm run test:e2e`, `deploy/tests`
-- [x] `TEST-E2E-03` referenced in the STS of F-05..F-12 and in `docs/traceability.md` (2.35); TD-01 closed in `docs/sprints/sprint-3/README.md` (0.6)
+- [x] `TEST-E2E-03` referenced in the STS of F-05..F-12 and in `docs/traceability.md` (2.36, renumbered from 2.35 after PR #127); TD-01 closed in `docs/sprints/sprint-3/README.md` (0.7, renumbered from 0.6)
 - [ ] PR reviewed by phet526 (approve before merge) and merged into `sprint-3`
 
 **Results on `e6d3142`** (throwaway databases; `.planning` scripts are not committed):
