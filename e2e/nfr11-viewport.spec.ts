@@ -13,8 +13,8 @@ const VIEWPORTS = [
 ] as const;
 
 const ts = Date.now();
-const milestoneTitle = `NFR11 Viewport Milestone ${ts}`;
-const submissionTitle = `NFR11 Viewport v1 ${ts}`;
+const milestoneTitle = `NFR11 Viewport Milestone ${ts}-${"W".repeat(80)}`;
+const submissionTitle = `NFR11 Viewport v1 ${ts}-${"V".repeat(80)}`;
 
 let alphaId = 0;
 let milestoneId = 0;
