@@ -45,15 +45,22 @@ async function reportRow(page: Page, team: string): Promise<ReportRow> {
 async function openTeam(page: Page, team: string) {
   await page.goto("/supervisor");
   await page.locator(".card").filter({ hasText: team }).getByRole("link", { name: "Open team" }).click();
-  await expect(page.getByRole("heading", { name: team })).toBeVisible();
+  // The dashboard card has the same heading text, so wait for the team page's URL first.
+  await expect(page).toHaveURL(/\/supervisor\/teams\/\d+$/);
+  await expect(page.getByRole("heading", { name: "New milestone" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: team, exact: true })).toBeVisible();
 }
 
 function milestoneItem(page: Page): Locator {
   return page.locator(".milestone-list li").filter({ hasText: TITLE });
 }
 
-function idFromUrl(page: Page): number {
-  return Number(/\/milestones\/(\d+)/.exec(page.url())![1]);
+// Opens the milestone from the team page and waits until its own page is shown (not the team list).
+async function openMilestoneFromTeam(page: Page): Promise<number> {
+  await milestoneItem(page).getByRole("link", { name: TITLE }).click();
+  await expect(page).toHaveURL(/\/supervisor\/milestones\/\d+$/);
+  await expect(page.getByRole("heading", { level: 2, name: TITLE })).toBeVisible();
+  return Number(/\/milestones\/(\d+)$/.exec(page.url())![1]);
 }
 
 test.describe("Sprint 2–3 cross-sprint journey (TEST-E2E-03)", () => {
@@ -89,16 +96,13 @@ test.describe("Sprint 2–3 cross-sprint journey (TEST-E2E-03)", () => {
 
     await openTeam(page, "Team Beta");
     await expect(milestoneItem(page)).toBeVisible();
-    await milestoneItem(page).getByRole("link", { name: TITLE }).click();
-    const betaId = idFromUrl(page);
+    const betaId = await openMilestoneFromTeam(page);
 
     // 3. Deadline can only be extended (F-05, BR-13)
     await openTeam(page, "Team Alpha");
-    await milestoneItem(page).getByRole("link", { name: TITLE }).click();
-    await expect(page).toHaveURL(/\/supervisor\/milestones\/\d+$/);
-    const alphaId = idFromUrl(page);
+    const alphaId = await openMilestoneFromTeam(page);
     expect(alphaId).not.toBe(betaId);
-    const due = page.locator(".milestone-meta");
+    const due = page.locator("section.card").filter({ has: page.getByRole("heading", { level: 2, name: TITLE }) }).locator(".milestone-meta");
     await expect(due).toHaveText(`Due: ${first.shown}`);
 
     await page.getByRole("button", { name: "Edit milestone" }).click();
@@ -120,6 +124,7 @@ test.describe("Sprint 2–3 cross-sprint journey (TEST-E2E-03)", () => {
     await loginAs(page, "student1@cpms.test");
     await expect(milestoneItem(page)).toContainText("Not submitted");
     await milestoneItem(page).getByRole("link", { name: TITLE }).click();
+    await expect(page).toHaveURL(new RegExp(`/student/milestones/${alphaId}$`));
     await expect(page.getByText(`Due: ${later.shown}`)).toBeVisible();
     for (const version of [1, 2]) {
       await page.getByLabel("Submission title").fill(`${PREFIX} v${version}`);
