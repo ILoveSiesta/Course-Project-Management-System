@@ -69,6 +69,7 @@ throwaway databases) or from `server/.env`, which is what the dev server uses.
 |---|---|
 | `npx playwright test e2e/sprint2-3-journey.spec.ts` | **1 passed** in each of 3 runs (~8 s); clean-up removed 2 milestones each time |
 | `npm run test:e2e` (all 19 tests) | **19 passed** in each of 3 runs |
+| `npm run test:e2e` after merging `sprint-3` with NFR-11 (#127) (`f8df21b`, 20 tests) | **20 passed** in each of 3 runs; clean-up removed 2 milestones each time |
 | `npm run build`; `npm test`; `deploy/tests` (on `9e6acfc`, no source change since) | OK; server **232**, client **77**; **17 OK**; 0 failed, 0 skipped |
 | Forced failure after step 6, then rows with the run's prefix in the database | the run failed (1 failed), clean-up still ran; milestones / submissions / feedback / grades left: **0 / 0 / 0 / 0** (also 0 after a passing run) |
 | Clean-up without `DATABASE_URL` (falls back to `server/.env`) and with a short prefix | removed 0 for an unknown prefix; a prefix shorter than 12 characters is refused |
