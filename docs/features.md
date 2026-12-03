@@ -24,6 +24,7 @@
 | 2.0 | 2026-12-02 | phet526 | F-10 Progress board status updated to Tested (#112, `af2fb03`, CI `46929513964`) |
 | 2.1 | 2026-12-03 | ILoveSiesta | F-11 status Tested (#113, not yet released) (renumbered from 1.10: PR #123 (F-10) used 2.0 first) |
 | 2.2 | 2026-12-03 | ILoveSiesta | F-12 status Tested (#114, `3a33af1`, not yet released) |
+| 2.3 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): F-10, F-11, F-12 statuses name the merge commits on `sprint-3` and the release they ship in; F-11 no longer says NFR-10 is measured for 3 of 4 endpoints; SR-05, SR-06 verification issues |
 
 Requirement IDs refer to `docs/srs.md`. Every feature has a GitHub issue and an engineering contract in
 `docs/sprints/sprint-1/`, `docs/sprints/sprint-2/` or `docs/sprints/sprint-3/`. Defect fixes are listed in
@@ -44,9 +45,9 @@ Status values: **Planned** (contract only) · **In progress** · **Implemented**
 | F-07 | Revision history | Full version history per team–milestone with feedback on each version | FR-15, BR-09 | F-03, F-04 | 2 | #64 | Tested (released `v0.2.0`) |
 | F-08 | Grades and release | Record a grade per team–milestone; release grades; students see released grades only | FR-18, FR-19, BR-11 | F-03 | 2 | #66 | Tested (released `v0.2.0`) |
 | F-09 | Team–milestone status | Derived status (Not submitted, Overdue, Submitted, Submitted late, Reviewed) shown on lists | FR-20, BR-12 | F-03, F-04 | 2 | #67 | Tested (released `v0.2.0`) |
-| F-10 | Progress board | Student: own team's milestones by status; supervisor: teams × milestones board | FR-21 | F-09 | 3 | #84 (contract); #112 | Tested (`af2fb03`, CI `46929513964`; release in `v1.0.0`) |
-| F-11 | Supervisor summary report | Per-team counts by status, late submissions, average released grade | FR-22, NFR-10 | F-08, F-09 | 3 | #84 (contract), #113 | Tested (on `61d2356` and, with F-10 merged, `e13f745`; not yet released; contract `docs/sprints/sprint-3/F-11-summary-report.md` v0.5; NFR-10 measured for 3 of 4 endpoints) |
-| F-12 | Submission filtering | Filter supervisor submission list by team, milestone and status | FR-23 | F-09 | 3 | #84 (contract), #114 | Tested (on `3a33af1`; not yet released; contract `docs/sprints/sprint-3/F-12-submission-filter.md` v0.4) |
+| F-10 | Progress board | Student: own team's milestones by status; supervisor: teams × milestones board | FR-21 | F-09 | 3 | #84 (contract); #112 | Tested (`af2fb03`, CI `46929513964`; merged PR #123 → `1c4155b`; ships in `v1.0.0`, #120) |
+| F-11 | Supervisor summary report | Per-team counts by status, late submissions, average released grade | FR-22, NFR-10 | F-08, F-09 | 3 | #84 (contract), #113 | Tested (on `61d2356` and, with F-10 merged, `e13f745`; merged PR #124 → `2924f29`; ships in `v1.0.0`, #120; contract `docs/sprints/sprint-3/F-11-summary-report.md`) |
+| F-12 | Submission filtering | Filter supervisor submission list by team, milestone and status | FR-23 | F-09 | 3 | #84 (contract), #114 | Tested (on `3a33af1`; merged PR #125 → `2366b64`; ships in `v1.0.0`, #120; contract `docs/sprints/sprint-3/F-12-submission-filter.md`) |
 | F-13 | Team management | Supervisor creates teams they supervise and manages members (D-06) | FR-07, BR-10, BR-14 | F-01 | 3 | #83 | Tested (released in `v0.3.0`, #85) |
 
 ## 2. System responsibilities (cross-cutting)
@@ -59,8 +60,8 @@ These are not user features; they are established in one sprint and re-verified 
 | SR-02 | Safe and understandable errors: JSON error shape without internals; UI shows the reason | NFR-05, NFR-12 | Sprint 1 (skeleton + F-01–F-04) | Every feature |
 | SR-03 | Delivery pipeline: Docker image, CI checks on PRs, GCP deployment with durable database | NFR-08, NFR-09 | Sprint 2 (Lab 5) | Each release |
 | SR-04 | Reproducible setup: README, `.env.example`, migrations and seed | NFR-07 | Sprint 1 (release of #6) | Each release |
-| SR-05 | Performance of list and report endpoints | NFR-10 | Sprint 3 (with F-11) | Final release |
-| SR-06 | Responsive UI at phone and desktop widths | NFR-11 | Sprint 3 | Final release |
+| SR-05 | Performance of list and report endpoints | NFR-10 | Sprint 3 (with F-11, #113; all four endpoints with F-12, #114) | Final release (#119) |
+| SR-06 | Responsive UI at phone and desktop widths | NFR-11 | Sprint 3 (`TEST-NFR11-01`, #115) | Final release (#119) |
 
 ## 3. Sprint 1 verification work
 

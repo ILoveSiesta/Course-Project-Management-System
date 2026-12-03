@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 0.1 | 2026-11-23 | ILoveSiesta | First register for the release candidate `v0.3.0` (#107): Sprint 1 baseline, approved baseline changes and every deployment, UAT, maintenance and review finding up to `sprint-3` @ `f0041ff` |
 | 0.2 | 2026-12-02 | ILoveSiesta | Status after `v0.3.0` was released and deployed (#110): the eight Sprint 3 defect issues (#89, #90, #92, #93, #94 ×3, #100, #102, #103) set to Resolved with their re-tests on `v0.3.0` from #85; #59 re-checked on `v0.3.0`; §1 current release; §4 open items |
+| 0.3 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 next release; §3.1 the Lab 7 technical debt TD-01..TD-03 and how each was closed after `v0.3.0` (#115, #116, #117, and NFR-10 in #113/#114); §4 open items and the independent re-test planned on `v1.0.0` (#118) |
 
 This register covers the deployment (Lab 5), UAT (Lab 6), maintenance (Lab 7) and review/audit findings. It
 records the decision and the status of each finding: resolved or remaining, the release that contains the fix
@@ -18,7 +19,7 @@ under the IDs given. Contract and test details are in `docs/sprints/` and `docs/
 | Accepted Sprint 1 release (Lab 6) | `v0.1.2` = `9dd9239`, Deploy demo run 44744094900, Cloud Run revision `cpms-00008-qwd`; accepted without conditions by the partner team (YourMoneyOurMoney) on 2026-11-20 |
 | Previous release on `main` | `v0.2.0` = `7c3a970` (Sprint 2), Deploy demo run 44915248527, revision `cpms-00009-w5t` |
 | Current release on `main` | `v0.3.0` = `72b589a` (Sprint 3 release candidate, Deliverable 2 and Lab 7), release PR #109, Deploy demo run 45149777839 (`cpms-00010-6x8`), then re-run 45198256294 with an empty `image_tag` (`cpms-00011-hwv`, the revision submitted for Deliverable 2) |
-| Next release | `v1.0.0` from `sprint-3` (final delivery) |
+| Next release | `v1.0.0` from `sprint-3` (final delivery): release preparation #119, release #120; adds F-10, F-11, F-12 (#112–#114) and closes TD-01..TD-03 (§3.1). No defect fix after `v0.3.0`: no new finding was accepted |
 | Original critical journey | Supervisor creates a milestone → student submits → supervisor records feedback → student sees it (TEST-E2E-01, `e2e/sprint1-normal-journey.spec.ts`); rejection journey TEST-E2E-02 (4th version rejected). Both run in `npm run test:e2e` on every release candidate |
 
 ## 2. Approved baseline changes
@@ -66,9 +67,38 @@ Issue numbers #95 and #96 do not exist. The two Minor findings opened under thos
 merged into #94 the same day, and the two issues were deleted. #94 keeps their content as `DEF-CLIENT-SESSION`
 and `DEF-F03-CONTRACT`.
 
+### 3.1 Technical debt from Lab 7
+
+Recorded in `docs/labs/lab-07/release-readiness.md` (#70) when `v0.2.0` was declared ready. Each item was a known gap in
+verification, not a wrong behaviour.
+
+| ID | Gap (Lab 7) | Affected requirement | Closed by (issue, PR → merge commit on `sprint-3`) | Verification | Release | Status |
+|---|---|---|---|---|---|---|
+| TD-01 | Sprint 2 screens (F-05..F-09) had no browser E2E | FR-10, FR-11, FR-15, FR-19..FR-23 | #117, PR #128 → `2411b8e` | `TEST-E2E-03` (`e2e/sprint2-3-journey.spec.ts`) goes through F-05..F-12 in one browser journey; full E2E suite 20 passed ×3 on `f8df21b`; each of eight mutations (one per feature) makes it fail at that feature's step | `v1.0.0` | Fixed, release pending |
+| TD-02 | NFR-05 forced 5xx error shape and NFR-10 response time not automated | NFR-05, NFR-10 | NFR-05: #116, PR #126 → `ea9ef38`; NFR-10: #113, PR #124 → `2924f29` and #114, PR #125 → `2366b64` | `TEST-NFR05-01` (`server/tests/unit/error-shape.test.ts`); `TEST-11-09` (`npm run test:perf --prefix server`), p95 of all four endpoints far below 500 ms (traceability NFR-10 row) | `v1.0.0` | Fixed, release pending |
+| TD-03 | NFR-11 layout at 375/1280 px checked by hand on two screens only | NFR-11 | #115, PR #127 → `3936f1e` | `TEST-NFR11-01` (`e2e/nfr11-viewport.spec.ts`): all 12 student and supervisor screens at 375 px and 1280 px with 80-character unbroken titles, no horizontal overflow | `v1.0.0` | Fixed, release pending |
+
+"Fixed, release pending" becomes Resolved when `v1.0.0` is released and the same tests pass on the release commit (#120).
+
 ## 4. Open items
 
-No accepted defect is open on `v0.3.0` (`72b589a`), checked on 2026-12-02. Every finding in §3 is Resolved or
+**At the final release preparation (#119, 2026-12-03):** no accepted defect is open on `sprint-3`. Every finding in §3 is
+Resolved or Not a defect, and TD-01..TD-03 (§3.1) are fixed on `sprint-3`. The team's own cross-feature check on
+`2411b8e` (401/403/404 on every endpoint added after Sprint 1, CHG-03 and BR-13, F-06 and F-10..F-13 rules, concurrent
+team changes and unusual input; 84 checks on a throwaway database) found no defect. Still open:
+
+- **Independent re-test on `v1.0.0`** by the partner team (#118, cases UAT-01..UAT-14 in `docs/labs/lab-06/uat-plan.md`
+  v0.5). Its findings are triaged as in §3; the results are recorded in #118 and the final report.
+- **Rare E2E fetch failure:** "Failed to fetch" / "Cannot reach the server" was seen once in 69 runs of TEST-13-15 (on
+  `c553148`) and once in about 70 runs of TEST-E2E-03 (#117), and in neither case again in 60+ further runs. No server or proxy
+  error was logged; TEST-E2E-03 now logs failed requests. It is watched in every regression and becomes a defect issue if
+  it happens again with a log.
+- **UI test timing (TEST-08-19, #102):** in the #119 regression, `client/tests/RouteStateReset.test.tsx` › TEST-08-19 failed once
+  while the same machine ran a browser test session: it checks "Loading…" synchronously right after the address changes, and the
+  page had not re-rendered yet (the old milestone was still shown). It passed in the 8 runs after that. This is a test timing issue,
+  not a product fault; it is reported to the team and gets its own issue if agreed.
+
+**At `v0.3.0` (2026-12-02):** no accepted defect is open on `v0.3.0` (`72b589a`). Every finding in §3 is Resolved or
 Not a defect. Two checks remain limited, as stated in §3: the `v0.3.0` defect re-tests are the team's own checks
 (independent re-tests planned on the final release), and the DB-failure part of #92 is covered by automated
 tests only. Remaining Sprint 3 work and known limitations are listed in `docs/sprints/sprint-3/README.md`.
