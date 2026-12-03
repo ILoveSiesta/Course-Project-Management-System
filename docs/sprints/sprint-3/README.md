@@ -10,6 +10,7 @@
 | 0.6 | 2026-12-03 | phet526 | Mark SR-06 / NFR-11 Tested and close TD-03 in §5 (#115) |
 | 0.7 | 2026-12-03 | ILoveSiesta | Close TD-01 (browser E2E for the Sprint 2 and 3 screens) in §5 (#117) (renumbered from 0.6: PR #127 (NFR-11) used 0.6 first) |
 | 0.8 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 PRs after `v0.3.0`; §2 F-10..F-12 merged and re-run on the release-preparation code; §3 and §4.2 the final regression; §5 status of every item; §6.2 known limitations at the final release |
+| 0.9 | 2026-12-03 | phet526 | Record `TEST-08-19` test timing fix (#130, `54a87af`) in §1, §5, and §6.2, and update #119 PR/merge (`#129` → `44388ba`) in §1 |
 
 Staging branch: `sprint-3`, opened from the Sprint 2 release `v0.2.0` (`7c3a970`) on 2026-11-21 (#81, PR #82). It
 stays open until the final release `v1.0.0`. Scope and dates: [`../plan.md`](../plan.md) v0.7. Findings and
@@ -40,7 +41,8 @@ the other student before merging, and was merged with a merge commit.
 | TD-02 NFR-05 forced 5xx shape | — | #116 | #126 | phet526 → ILoveSiesta (1 round of requested changes, then approve) | `ea9ef38` |
 | TD-03 NFR-11 viewport suite | — | #115 | #127 | phet526 → ILoveSiesta (1 round of requested changes, then approve) | `3936f1e` |
 | TD-01 cross-sprint E2E journey | [`E2E-cross-sprint-journey.md`](E2E-cross-sprint-journey.md) | #117 | #128 | ILoveSiesta → phet526 | `2411b8e` |
-| Final release preparation (footer `CPMS v1.0.0`, documents, UAT plan v0.5) | — | #119 | this PR | ILoveSiesta → phet526 | — |
+| Final release preparation (footer `CPMS v1.0.0`, documents, UAT plan v0.5) | — | #119 | #129 | ILoveSiesta → phet526 | `44388ba` |
+| Test timing fix for `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` (`RouteStateReset.test.tsx`) | — | #130 | this PR | phet526 → ILoveSiesta | — |
 | Final release `sprint-3` → `main`, tag `v1.0.0`, deployment checks | — | #120 | planned | ILoveSiesta, phet526 | — |
 
 ## 2. Sprint 3 feature status
@@ -110,9 +112,9 @@ are targets, not commitments.
 | NFR-11 viewport checks (TD-03) | **Done** (#115, `b331a23` → `ca9b959`, CI `47059901658`, `47060508329`, `47061019117`, `47068381866`): all 12 student and supervisor screens pass at 375 px and 1280 px with 80-char unbroken titles (24 screenshots) | — | phet526 | F-10..F-12 merged | 10 Dec (met 3 Dec) |
 | TD-01 browser E2E for Sprint 2 and 3 screens | **Done** (#117, `e6d3142`): `TEST-E2E-03` (`e2e/sprint2-3-journey.spec.ts`) goes through F-05..F-12 and removes its own data; full E2E suite 19 passed ×3 | — | ILoveSiesta | F-10..F-12 merged | 11 Dec (met 3 Dec) |
 | TD-02 NFR-05 forced 5xx shape | **Done** (#116, `cdeb96b`, CI `47044774251`): covered by `TEST-90-13`, `TEST-01-15`, `TEST-01-15u`, and `TEST-NFR05-01` (`server/tests/unit/error-shape.test.ts`) | — | phet526 | — | 10 Dec (met 3 Dec) |
-| Rare test failures not reproduced | E2E "Failed to fetch" / "Cannot reach the server": TEST-13-15 1 of 69 runs (`c553148`), TEST-E2E-03 1 of about 70 runs (#117); not seen again in 60+ further runs each. UI test TEST-08-19 failed once while the machine also ran a browser test session (§6.2) | Watch in every regression; open a defect with the log if a failure is seen again | ILoveSiesta, phet526 | — | each release |
+| Rare test failures not reproduced | E2E "Failed to fetch" / "Cannot reach the server": TEST-13-15 1 of 69 runs (`c553148`), TEST-E2E-03 1 of about 70 runs (#117); not seen again in 60+ further runs each. UI test TEST-08-19 timing issue was fixed in #130 (`54a87af`, §6.2) | Watch E2E in every regression; open a defect with the log if a failure is seen again | ILoveSiesta, phet526 | — | each release |
 | Independent UAT re-test (Final §3.4) | Lab 6 cases UAT-01..07 accepted on `v0.1.2`; UAT plan v0.5 with UAT-08..UAT-14 ready and dry-run (#119) | Handoff to the partner team; they run UAT-01..UAT-14 on the deployed `v1.0.0`; triage, fix and re-test findings (#118) | ILoveSiesta, phet526 | `v1.0.0` deployed (#120) | 12 Dec (was 10 Dec) |
-| Final release `v1.0.0`, demonstration video, final PDF | Release preparation #119 (this PR) | Release PR, deploy, post-deployment checks (#120); video with both students; final report | ILoveSiesta, phet526 | All items above | release 11 Dec; video and PDF 13 Dec (was 12–13 Dec) |
+| Final release `v1.0.0`, demonstration video, final PDF | Release preparation #119 (#129 → `44388ba`); #130 (this PR) | Release PR, deploy, post-deployment checks (#120); video with both students; final report | ILoveSiesta, phet526 | All items above | release 11 Dec; video and PDF 13 Dec (was 12–13 Dec) |
 
 ## 6. Known limitations
 
@@ -133,6 +135,6 @@ The first three rows are resolved for `v1.0.0` (§2, register §3.1); the last o
 |---|---|---|
 | Independent re-test of `v1.0.0` not done yet | Acceptance of Sprint 2–3 features by another team is still open | #118 after #120; results in the issue and the final report |
 | Rare test failures not reproduced (§5) | A regression run can fail once without a product fault | Watch; a recurrence with a log becomes a defect issue |
-| TEST-08-19 (`client/tests/RouteStateReset.test.tsx`, #102) checks "Loading…" right after the address changes; it failed once while the machine was busy with a browser test session (the page had not re-rendered yet), and passed in 8 later runs | A test timing issue, not a product fault: the page shows "Loading…" once React renders the new address | Reported to the team; fix in its own issue if agreed |
+| TEST-08-19 (`client/tests/RouteStateReset.test.tsx`, #102) checked `"Loading…"` synchronously right after the address changed and failed once under load; fixed in #130 (`54a87af`) by awaiting `findByText("Loading…")` across `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, and `TEST-07-09` | A test timing issue, not a product fault; fixed without weakening assertions (proven with a 60 ms `popstate` delay: `4 failed` before → `6 passed` after, `10/10` file runs and `3/3` full `77/77` client runs pass) | Closed in #130 (PR into `sprint-3`) |
 | No delete operation for milestones, submissions, feedback or teams (by design, SRS) | Test data stays on the deployed release (our checks and UAT runs use their own named milestones and teams) | Accepted |
 | E2E tests and local browser checks leave timestamped data in the dev database (TEST-E2E-03 removes its own) | Repeated runs add milestones, submissions and teams to the dev data | Accepted (as in Sprints 1 and 2) |

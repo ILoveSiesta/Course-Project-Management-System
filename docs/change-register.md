@@ -5,6 +5,7 @@
 | 0.1 | 2026-11-23 | ILoveSiesta | First register for the release candidate `v0.3.0` (#107): Sprint 1 baseline, approved baseline changes and every deployment, UAT, maintenance and review finding up to `sprint-3` @ `f0041ff` |
 | 0.2 | 2026-12-02 | ILoveSiesta | Status after `v0.3.0` was released and deployed (#110): the eight Sprint 3 defect issues (#89, #90, #92, #93, #94 ×3, #100, #102, #103) set to Resolved with their re-tests on `v0.3.0` from #85; #59 re-checked on `v0.3.0`; §1 current release; §4 open items |
 | 0.3 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 next release; §3.1 the Lab 7 technical debt TD-01..TD-03 and how each was closed after `v0.3.0` (#115, #116, #117, and NFR-10 in #113/#114); §4 open items and the independent re-test planned on `v1.0.0` (#118) |
+| 0.4 | 2026-12-03 | phet526 | Fix `TEST-08-19` test timing defect (#130, `54a87af`) in §4: await `"Loading…"` with `findByText` across `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` (`client/tests/RouteStateReset.test.tsx`) |
 
 This register covers the deployment (Lab 5), UAT (Lab 6), maintenance (Lab 7) and review/audit findings. It
 records the decision and the status of each finding: resolved or remaining, the release that contains the fix
@@ -93,10 +94,12 @@ team changes and unusual input; 84 checks on a throwaway database) found no defe
   `c553148`) and once in about 70 runs of TEST-E2E-03 (#117), and in neither case again in 60+ further runs. No server or proxy
   error was logged; TEST-E2E-03 now logs failed requests. It is watched in every regression and becomes a defect issue if
   it happens again with a log.
-- **UI test timing (TEST-08-19, #102):** in the #119 regression, `client/tests/RouteStateReset.test.tsx` › TEST-08-19 failed once
-  while the same machine ran a browser test session: it checks "Loading…" synchronously right after the address changes, and the
-  page had not re-rendered yet (the old milestone was still shown). It passed in the 8 runs after that. This is a test timing issue,
-  not a product fault; it is reported to the team and gets its own issue if agreed.
+- **UI test timing (TEST-08-19, #102 → fixed #130):** in the #119 regression, `client/tests/RouteStateReset.test.tsx` › TEST-08-19 failed once
+  while the same machine ran a browser test session: it checked `"Loading…"` synchronously right after the address changed, and the
+  page had not re-rendered yet (the old milestone was still shown). Fixed in #130 (`54a87af`) by awaiting `screen.findByText("Loading…")`
+  after `history.go` in `TEST-08-19` and the same pattern in `TEST-03-29`, `TEST-13-22`, and `TEST-07-09`, keeping all old-route absence
+  assertions while fetches stay deferred (reproduced `4 failed | 2 passed` with a 60 ms `popstate` delay before fix → `6 passed` with the
+  same delay after fix; `10/10` file runs and `3/3` full `77/77` client suite runs pass).
 
 **At `v0.3.0` (2026-12-02):** no accepted defect is open on `v0.3.0` (`72b589a`). Every finding in §3 is Resolved or
 Not a defect. Two checks remain limited, as stated in §3: the `v0.3.0` defect re-tests are the team's own checks
