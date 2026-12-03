@@ -151,7 +151,7 @@ describe("Defect #102 route-param reset across Back/Forward (F-08, F-03, F-05)",
     window.history.go(-2);
     await waitFor(() => expect(window.location.pathname).toBe("/supervisor/milestones/10"));
 
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByText("Loading…")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Milestone B" })).not.toBeInTheDocument();
     expect(screen.queryByText("70 / 100 (graded on Version 1)")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Save grade" })).not.toBeInTheDocument();
@@ -364,7 +364,7 @@ describe("Defect #102 route-param reset across Back/Forward (F-08, F-03, F-05)",
     window.history.go(-2);
     await waitFor(() => expect(window.location.pathname).toBe("/student/milestones/10"));
 
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByText("Loading…")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Student Milestone B" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Submit work" })).not.toBeInTheDocument();
 
@@ -437,7 +437,7 @@ describe("Defect #102 route-param reset across Back/Forward (F-08, F-03, F-05)",
     window.history.go(-2);
     await waitFor(() => expect(window.location.pathname).toBe("/supervisor/teams/1"));
 
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByText("Loading…")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Team Beta" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Add member" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Create milestone" })).not.toBeInTheDocument();
@@ -520,7 +520,7 @@ describe("Defect #102 route-param reset across Back/Forward (F-08, F-03, F-05)",
     window.history.go(-4);
     await waitFor(() => expect(window.location.pathname).toBe("/supervisor/milestones/10/history"));
 
-    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByText("Loading…")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Milestone B — Revision history" })).not.toBeInTheDocument();
 
     deferredHistoryA!.resolve({ status: 200, body: historyPayload(mA) });
