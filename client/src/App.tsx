@@ -139,7 +139,7 @@ export function AppRoutes() {
       <footer className="app-footer">
         <span data-testid="api-status">API: {status}</span>
         <span className="app-footer-release" data-testid="release-version">
-          CPMS v1.0.0
+          CPMS v1.0.1
         </span>
       </footer>
     </>
