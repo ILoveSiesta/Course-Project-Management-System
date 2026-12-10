@@ -12,6 +12,7 @@
 | 0.8 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 PRs after `v0.3.0`; §2 F-10..F-12 merged and re-run on the release-preparation code; §3 and §4.2 the final regression; §5 status of every item; §6.2 known limitations at the final release |
 | 0.9 | 2026-12-03 | phet526 | Record `TEST-08-19` test timing fix (#130, `54a87af`) in §1 and §5, remove the resolved `TEST-08-19` row from §6.2 Known limitations (recorded in `docs/change-register.md` §3), and update #119 PR/merge (`#129` → `44388ba`) in §1 |
 | 0.10 | 2026-12-10 | ILoveSiesta | Partner re-test of `v1.0.0` done (#118, Accepted with documented minor limitations); §1 and §5 the fix for its Minor finding #133 and the planned `v1.0.1`; §2 F-10 evidence; §6.2 updated |
+| 0.11 | 2026-12-10 | ILoveSiesta | `v1.0.1` release preparation (#135): §1 PR #134 merged and the `v1.0.1` issues; §4.3 regression on the release-preparation code |
 
 Staging branch: `sprint-3`, opened from the Sprint 2 release `v0.2.0` (`7c3a970`) on 2026-11-21 (#81, PR #82). It
 stays open until the final release `v1.0.0`. Scope and dates: [`../plan.md`](../plan.md) v0.7. Findings and
@@ -45,7 +46,9 @@ the other student before merging, and was merged with a merge commit.
 | Final release preparation (footer `CPMS v1.0.0`, documents, UAT plan v0.5) | — | #119 | #129 | ILoveSiesta → phet526 | `44388ba` |
 | Test timing fix for `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` (`RouteStateReset.test.tsx`) | — | #130 | this PR | phet526 → ILoveSiesta | — |
 | Final release `sprint-3` → `main`, tag `v1.0.0`, deployment checks | — | #120 | #132 | ILoveSiesta → phet526 | `1e7e930` on `main` (tag `v1.0.0`) |
-| Partner finding #133: scrolled supervisor progress board (F-10 v0.6) | [`F-10-progress-board.md`](F-10-progress-board.md) | #133 | this PR | ILoveSiesta → phet526 | — |
+| Partner finding #133: scrolled supervisor progress board (F-10 v0.6) | [`F-10-progress-board.md`](F-10-progress-board.md) | #133 | #134 | ILoveSiesta → phet526 | `54daf50` |
+| Fix release preparation (footer `CPMS v1.0.1`, UAT plan v0.6 re-test note) | — | #135 | this PR | ILoveSiesta → phet526 | — |
+| Fix release `sprint-3` → `main`, tag `v1.0.1`, partner re-test, deployment checks | — | #136 | planned | ILoveSiesta, phet526 | — |
 
 ## 2. Sprint 3 feature status
 
@@ -95,6 +98,10 @@ Checked on `chore/v1.0.0-prep` (#119). The code is `2cd260e` (= `sprint-3` `2411
 - [ ] Release PR `sprint-3` → `main` reviewed and merged, tag `v1.0.0`, Deploy demo run green, post-deployment checks and data kept after a redeploy (NFR-08) on the public URL (#120)
 - [ ] README fresh setup on another machine (NFR-07), checked by the reviewer (#120)
 - [ ] Independent re-test by the partner team on the deployed `v1.0.0` with tester and release ID (#118)
+
+### 4.3 Fix release `v1.0.1`
+
+`v1.0.1` = `v1.0.0` + the fix for the partner finding #133 (PR #134) + footer `CPMS v1.0.1`. Checked on `chore/v1.0.1-prep` (#135), code `585523d`: `npm run build` OK; `npm test` server **232 passed** (35 files) and client **77 passed** (20 files); `npm run test:e2e` **21 passed in 5 of 6 runs; in 1 run TEST-08-23 (c) timed out on a blank page from the local Vite dev server (the known local-environment issue, register §4), then 21 passed in each of the next 3 runs** on a throwaway database (ports 3197/5197); `python -m unittest discover -s deploy/tests -p "test_*.py"` **17 OK**; `npm run test:perf --prefix server` NFR-10 p95 summary 14.8 ms, board 15.3 ms, submissions 30.2 ms, team milestones 11.6 ms (limit 500 ms); 0 failed, 0 skipped. The release, the partner re-test of #133, the post-deployment checks, NFR-08 and NFR-07 are done on the released `v1.0.1` (#136); the unticked items of §4.2 move there.
 
 ## 5. Remaining work to the final release (13 Dec)
 

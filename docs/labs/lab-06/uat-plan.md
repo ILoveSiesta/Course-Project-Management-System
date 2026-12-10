@@ -7,6 +7,7 @@
 | 0.3 | 2026-11-19 | phet526 | Address #52: make UAT-06 independent with its own fresh milestone (`UAT-<team>-UAT06-<run>`) and state the 3-version limit (`BR-07`) in preconditions (§1.5, UAT-06) |
 | 0.4 | 2026-11-20 | ILoveSiesta | #56: retest release `v0.1.2` (footer `CPMS v0.1.2`) added to §1.2 for the #54 retest; §1.3 note updated (#54 fixed in PR #55); UAT-04 step 3 expected result now states that the title wraps inside its card |
 | 0.5 | 2026-12-03 | ILoveSiesta | #119, final release `v1.0.0` (Final delivery §3.4: reuse the Lab 6 cases and re-test the affected journeys): §1.2 final release; §1.3 final scope; §1.4–§1.6 data rules for the final release; UAT-01 and UAT-05 team lists allow teams created during testing; new cases UAT-08 to UAT-14 for the journeys added or changed after Lab 6 (F-05 to F-13, CHG-03); run order for UAT-13; §3 coverage of the Sprint 2–3 acceptance criteria. Dry run of UAT-01 to UAT-14 on the release-preparation code |
+| 0.6 | 2026-12-10 | ILoveSiesta | #135: re-test release `v1.0.1` in §1.2 for the partner finding #133 (UAT-12, supervisor progress board); §3.1 no longer calls AC-01-10 a known limitation (TEST-01-14 since `v0.2.0`, as noted in the `v1.0.0` handoff) |
 
 This document is given to the independent UAT Team. It must be possible to run every case from this
 document alone. Lab 6 handout §3.1 (Part A) asks for executable cases with stable IDs, Sprint 1
@@ -62,6 +63,16 @@ Results and acceptance apply only to the version you recorded.
 | Commit and deployed revision | Sent to you before the session, and recorded with your results |
 | Contract that defines expected behaviour | The contracts in `docs/sprints/sprint-1/`, `sprint-2/` and `sprint-3/` at tag `v1.0.0` (AC IDs in each case) |
 | Cases to run | UAT-01 to UAT-14 (§2). UAT-13 changes team membership: run it **last**, when no other case is running |
+
+**Re-test release for #133 (`v1.0.1`).** The partner team ran UAT-01 to UAT-14 on `v1.0.0` (`cpms-00012-f25`, 9–10 Dec 2026; Accepted with documented minor limitations) and reported one Minor finding, #133. This release is for re-testing it:
+
+| Item | Value |
+|---|---|
+| Release | tag `v1.0.1`, released from `sprint-3` to `main` |
+| Changes compared with `v1.0.0` | Fix for #133 (PR #134): on `/supervisor/board` the table scrolls inside its card without drawing anything to the left of the sticky `Team` column; a divider marks that column; long milestone titles show at most 3 lines (full title on hover and on the milestone page); a team without milestones shows "No milestones yet" under its name and "—" in every column. Footer `CPMS v1.0.1`. No API, data or rule change |
+| How to check the version on screen | Footer of every page shows `CPMS v1.0.1` |
+| Commit and deployed revision | Sent to you before the deployment, and recorded with your re-test result |
+| Case to re-test | UAT-12 step 5 with the #133 reproduction: as SV1 open **Progress board**, scroll the table sideways and check the three points of #133 (nothing drawn left of the `Team` column, header rows not stretched by long titles, teams without milestones labelled). Optionally re-run any other case; the rest of the product is unchanged |
 
 ### 1.3 Accepted-for-test scope
 
@@ -493,7 +504,7 @@ fetch('/api/milestones/<milestoneId>/submissions', { method: 'POST', headers: { 
 Not covered by manual UAT, because they cannot be observed through the user interface; they are covered
 by the automated tests listed in each Sprint 1 contract: AC-01-03 (missing fields in the API request),
 AC-01-05 (expired/malformed token), AC-01-08 (bcrypt hash), AC-01-09 (database unique constraints),
-AC-01-10 (seed is idempotent; known limitation, no test ID yet), AC-02-04 / AC-03-10 / AC-04-08 (calls
+AC-01-10 (seed is idempotent; TEST-01-14 since `v0.2.0`), AC-02-04 / AC-03-10 / AC-04-08 (calls
 without a token), AC-03-08 (supervisor calling the submission API), AC-03-11 (10 concurrent submissions),
 AC-04-05 (5000/5001-character feedback), AC-04-09 (no edit/delete endpoint for feedback).
 
