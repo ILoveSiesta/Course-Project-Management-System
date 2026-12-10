@@ -107,7 +107,7 @@ docker compose down            # ข้อมูลยังอยู่ใน v
    3. `feat(F-XX): ...` — implement จน test ผ่าน (green) แล้วอัปเดต docs/traceability
 4. เปิด PR เข้า sprint staging — เพื่อนในทีมรีวิว (ห้าม approve PR ตัวเอง)
 5. รวม feature แล้วรัน integration/acceptance checks บน staging
-6. เปิด release PR จาก staging → `main` แล้ว tag (`v0.1.0`, ..., `v0.3.0`, `v1.0.0`); merge เข้า `main` = deploy อัตโนมัติ (Deploy demo)
+6. เปิด release PR จาก staging → `main` แล้ว tag (`v0.1.0`, ..., `v0.3.0`, `v1.0.0`, `v1.0.1`); merge เข้า `main` = deploy อัตโนมัติ (Deploy demo)
 
 ## Demo accounts
 

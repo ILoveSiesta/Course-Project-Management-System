@@ -23,7 +23,7 @@ describe("App shell", () => {
       vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: "ok", service: "CPMS API" }) })
     );
     render(<App />);
-    expect(screen.getByTestId("release-version")).toHaveTextContent("CPMS v1.0.0");
+    expect(screen.getByTestId("release-version")).toHaveTextContent("CPMS v1.0.1");
     expect(await screen.findByText("API: ok")).toBeInTheDocument();
   });
 
