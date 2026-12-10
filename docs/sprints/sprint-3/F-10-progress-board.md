@@ -4,7 +4,7 @@
 > tests (`test(F-10): ...`), then the implementation (`feat(F-10): ...`). Revise it with a new version row
 > rather than rewriting history. After merge, add the AC and test IDs to `docs/traceability.md`.
 >
-> **Status (v0.4):** implemented and verified on `feature/F-10-progress-board` (#112); PR #123 in review (see §8).
+> **Status (v0.6):** implemented in PR #123 (#112) and released in `v1.0.0`; v0.6 revises the supervisor matrix layout for defect #133 (found in the partner UAT of `v1.0.0`), fixed on `fix/issue-133-board-layout` (see §8).
 
 | Version | Date | Author(s) | Change |
 |---|---|---|---|
@@ -13,6 +13,7 @@
 | 0.3 | 2026-12-02 | phet526 | Definition of Done filled with executed RED (`a4c3561`) → GREEN (`af2fb03`, CI `46929513964`) results (#112); no behaviour or rule change |
 | 0.4 | 2026-12-03 | phet526 | Address PR #123 review: update status header (`v0.4`) and record round-2 review fixes (`d53681b` table layout, `.page-actions` button, `TEST-10-06..08` hardening, CI `46935290947`) in §8 |
 | 0.5 | 2026-12-03 | ILoveSiesta | #117: STS references the cross-sprint E2E journey `TEST-E2E-03`; no AC or test of this contract changed |
+| 0.6 | 2026-12-10 | ILoveSiesta | Defect #133 (partner UAT of `v1.0.0`, UAT-12, Minor): §2.2 and §3 define the scrolled supervisor matrix (nothing drawn left of the sticky `Team` column, a divider on it, column titles limited to 3 lines with the full title kept, a team without milestones keeps "No milestones yet" in its sticky row header and "—" in every milestone column); new AC-10-08 and TEST-10-09; TEST-10-07 expects the new empty-team row; no API, data or rule change |
 
 ## 1. Linked requirements
 
@@ -36,7 +37,7 @@
 - No input other than the token; query parameters are ignored (filtering is F-12).
 - A student without a team gets `200` with `teams: []` (UI: "You are not assigned to a team yet.").
 - A supervisor without assigned teams gets `200` with `teams: []` (UI: "You are not assigned to any team yet.").
-- A team without milestones (for example a team just created with F-13) is still returned with `milestones: []`; in the supervisor matrix its row shows "No milestones yet".
+- A team without milestones (for example a team just created with F-13) is still returned with `milestones: []`; in the supervisor matrix its row header shows the team name and "No milestones yet" (so the note stays visible while the table scrolls sideways), and every milestone column shows "—" like any other empty cell (v0.6, #133).
 - Boundaries inherited from F-09: `now === deadline` → Not submitted; `now > deadline` with no submission → Overdue (inside and after the 7-day window); a resubmission after feedback returns to Submitted / Submitted late.
 
 ### 2.3 Permissions
@@ -68,6 +69,7 @@ One `team.findMany({ where: scopeFilter(user), include: { milestones: { include:
 
 - Badges reuse the F-09 mapping in `client/src/theme.css`: Reviewed `.badge-success`, Submitted `.badge`, Submitted late `.badge-warning`, Overdue `.badge-danger`, Not submitted `.badge-neutral`. New layout classes (for example `.board-grid`, `.board-table`) go into `theme.css`; no inline styles.
 - NFR-11: no horizontal page scrolling at 375 px and 1280 px (the narrow layout replaces the table).
+- Wide matrix (v0.6, #133): when there are more milestone columns than fit, the table scrolls sideways inside its card. The scrolling area has no padding of its own, so nothing is drawn to the left of the sticky `Team` column; the sticky column has a divider on its right. A column title shows at most 3 lines (longer titles end with an ellipsis); the header cell keeps the full title as its text and in a `title` attribute, and the milestone page shows it in full.
 
 ## 4. API specification
 
@@ -110,6 +112,7 @@ No schema change and no migration. Reads `Team`, `TeamMembership`, `SupervisorAs
 | AC-10-05 | **Given** a supervisor team without milestones, a student without a team, or a supervisor without teams, **when** the board loads, **then** the response is `200` with the team listed with `milestones: []` or with `teams: []`, and the UI shows "No milestones yet" / the empty-state message. |
 | AC-10-06 | **Given** a board cell or card, **when** the user selects it, **then** they reach the existing milestone page (`/student/milestones/:id` or `/supervisor/milestones/:id`). |
 | AC-10-07 | **Given** viewport widths of 375 px and 1280 px, **when** each board is shown, **then** there is no horizontal page scrolling and every status remains readable (NFR-11). |
+| AC-10-08 | **Given** supervisor1 at 1280 px with more milestone columns than fit, one of them with a 120-character title without spaces, and a team without milestones, **when** the matrix is scrolled sideways, **then** no milestone header or cell is visible to the left of the sticky `Team` column, the header row is at most 3 title lines high while the header cell keeps the full title, and the team without milestones still shows "No milestones yet" uncovered (v0.6, #133). |
 
 ## 7. Software Test Specification (STS)
 
@@ -121,8 +124,9 @@ No schema change and no migration. Reads `Team`, `TeamMembership`, `SupervisorAs
 | TEST-10-04 | AC-10-04 | API + DB | Positive controls student1 / supervisor1 see Alpha; student3, supervisor2, no token | `GET /api/board` | student3 and supervisor2: no team with id Alpha and no Alpha milestone ids; no token: `401 UNAUTHENTICATED` | same file › TEST-10-04 |
 | TEST-10-05 | AC-10-05 | API + DB | New team with supervisor1 assigned and no milestones (inserted directly); a student user without membership; a supervisor without assignments | `GET /api/board` as each | `200`; empty team listed with `milestones: []`; `teams: []` for the other two | same file › TEST-10-05 |
 | TEST-10-06 | AC-10-01, AC-10-05, AC-10-06 | UI | Mocked API: student board with all five statuses; then `teams: []` | Render `/student/board` | Five group headings in BR-12 order with counts; each card links to `/student/milestones/:id`; empty data shows "You are not assigned to a team yet." | `client/tests/ProgressBoard.test.tsx` › TEST-10-06 |
-| TEST-10-07 | AC-10-02, AC-10-05, AC-10-06 | UI | Mocked API: supervisor board with two teams, shared and team-only titles, one team without milestones | Render `/supervisor/board` | Matrix rows per team; "—" in empty cells; "No milestones yet" row; badges link to `/supervisor/milestones/:id` | same file › TEST-10-07 |
+| TEST-10-07 | AC-10-02, AC-10-05, AC-10-06 | UI | Mocked API: supervisor board with two teams, shared and team-only titles, one team without milestones | Render `/supervisor/board` | Matrix rows per team; "—" in empty cells; the team without milestones has "No milestones yet" in its row header and "—" in every milestone column (v0.6); badges link to `/supervisor/milestones/:id` | same file › TEST-10-07 |
 | TEST-10-08 | AC-10-07 | E2E | Seeded data; Playwright at 375 × 812 and 1280 × 800 | Log in as student1 and supervisor1, open each board | `document.documentElement.scrollWidth <= window.innerWidth` on both boards at both sizes; status badges visible | `e2e/sprint3-board-report.spec.ts` › TEST-10-08 |
+| TEST-10-09 | AC-10-08 | E2E | Seeded through the API: 8 milestones for Team Alpha (one with a 120-character title without spaces) and a new team without milestones for supervisor1; Playwright at 1280 × 800 | Open `/supervisor/board`, scroll the table's scrolling area sideways | The element drawn just inside the left edge of the scrolling area is in the sticky first column, never a milestone header or cell; header row height ≤ 110 px and the long title's header cell text equals the full title; "No milestones yet" is the element drawn at its own centre (not covered) | `e2e/board-scroll-layout.spec.ts` › TEST-10-09 |
 
 **System-level E2E (#117):** [`TEST-E2E-03`](E2E-cross-sprint-journey.md) (`e2e/sprint2-3-journey.spec.ts`) also covers this feature in a browser journey across Sprint 1–3 — step 8: the board shows Reviewed for the Alpha milestone and Not submitted for the Beta milestone.
 
@@ -136,4 +140,5 @@ No schema change and no migration. Reads `Team`, `TeamMembership`, `SupervisorAs
 - [x] Existing Sprint 1–2 tests, F-09 status tests and the BR-05 rev. window tests still pass (none weakened or skipped)
 - [x] `docs/system-sds.md` (`0.27`), `docs/traceability.md` (`2.30`–`2.31`), `docs/features.md` (`2.0`) and `docs/ai-use.md` updated
 - [x] PR `#123` review fixes (`d53681b`): fixed `.board-table` cell wrapping (`overflow-wrap: normal` on cells, `min-width: 10rem` / sticky Team column), replaced undefined `.back-link` with `.page-actions` + `.btn.btn-secondary`, added route/error/`401` assertions in `TEST-10-06`/`TEST-10-07`, made `e2e/sprint3-board-report.spec.ts` (`TEST-10-08`) self-contained via API seeding with Team header width assertion (`≥ 80 px`); verified locally (builds OK, client **18 files / 67 passed**, server unit/health **16 files / 81 passed**, `deploy/tests` **17 OK**) and CI run `46935290947` (`2m25s`: `deploy/tests` **17 OK**, server **31 files** passed, client **18 files** passed, Playwright E2E **16 passed** in `40.3s`, Docker build OK)
-- [ ] PR reviewed by the teammate (approve before merge) and merged into `sprint-3`
+- [x] PR #123 reviewed by the teammate (approve before merge) and merged into `sprint-3` (`1c4155b`)
+- [ ] Defect #133 (v0.6): AC-10-08 implemented; TEST-10-07 (revised) and TEST-10-09 fail on `v1.0.0` code and pass after the fix; PR reviewed by phet526 and merged into `sprint-3`; released and re-tested by the partner team
