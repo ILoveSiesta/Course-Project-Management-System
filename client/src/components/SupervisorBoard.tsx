@@ -48,7 +48,9 @@ export const SupervisorBoard: React.FC = () => {
       {!isLoading && !error && teams.length > 0 && (
         <>
           <div className="board-desktop">
-            <div className="card board-table-wrap">
+            {/* #133: the card keeps its padding; the scrolling area inside has none, so nothing is drawn left of the sticky Team column. */}
+            <div className="card">
+              <div className="board-table-wrap">
               <table className="board-table">
                 <thead>
                   <tr>
@@ -57,8 +59,8 @@ export const SupervisorBoard: React.FC = () => {
                       <th scope="col">Milestones</th>
                     ) : (
                       columns.map((col) => (
-                        <th key={col.key} scope="col">
-                          {col.title}
+                        <th key={col.key} scope="col" title={col.title}>
+                          <span className="board-col-title">{col.title}</span>
                         </th>
                       ))
                     )}
@@ -67,11 +69,17 @@ export const SupervisorBoard: React.FC = () => {
                 <tbody>
                   {teams.map((team) => (
                     <tr key={team.id}>
-                      <th scope="row">{team.name}</th>
+                      <th scope="row">
+                        {team.name}
+                        {team.milestones.length === 0 && <span className="board-empty-note">No milestones yet</span>}
+                      </th>
                       {team.milestones.length === 0 ? (
-                        <td colSpan={Math.max(columns.length, 1)} className="muted">
-                          No milestones yet
-                        </td>
+                        // #133: the note stays in the sticky row header; every milestone column shows "—" like other empty cells.
+                        Array.from({ length: Math.max(columns.length, 1) }, (_, i) => (
+                          <td key={columns[i]?.key ?? "none"} className="muted">
+                            —
+                          </td>
+                        ))
                       ) : (
                         columns.map((col) => {
                           const cellItems = team.milestones.filter((m) => m.columnKey === col.key);
@@ -103,6 +111,7 @@ export const SupervisorBoard: React.FC = () => {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
 
