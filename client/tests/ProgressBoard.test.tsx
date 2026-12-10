@@ -245,9 +245,17 @@ describe("F-10 Progress Board UI", () => {
     expect(betaLink).toHaveAttribute("href", "/supervisor/milestones/20");
     expect(within(rows[2]).getByText("—")).toBeInTheDocument();
 
-    // Gamma row: "No milestones yet"
-    expect(within(rows[3]).getByText("Team Gamma")).toBeInTheDocument();
-    expect(within(rows[3]).getByText("No milestones yet")).toBeInTheDocument();
+    // Column headers keep the full title in a title attribute (v0.6, #133: long titles are clamped to 3 lines)
+    expect(within(rows[0]).getByText("SRS draft").closest("th")).toHaveAttribute("title", "SRS draft");
+    expect(within(rows[0]).getByText("Prototype").closest("th")).toHaveAttribute("title", "Prototype");
+
+    // Gamma row (v0.6, #133): "No milestones yet" sits in the sticky row header, "—" in every milestone column
+    const gammaHeader = within(rows[3]).getByRole("rowheader");
+    expect(gammaHeader).toHaveTextContent("Team Gamma");
+    expect(within(gammaHeader).getByText("No milestones yet")).toBeInTheDocument();
+    const gammaCells = within(rows[3]).getAllByRole("cell");
+    expect(gammaCells).toHaveLength(2);
+    gammaCells.forEach((cell) => expect(cell).toHaveTextContent("—"));
 
     // AC-10-06: clicking badge navigates to /supervisor/milestones/20
     fireEvent.click(betaLink);
