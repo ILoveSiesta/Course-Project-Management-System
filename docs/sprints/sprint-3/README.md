@@ -11,6 +11,8 @@
 | 0.7 | 2026-12-03 | ILoveSiesta | Close TD-01 (browser E2E for the Sprint 2 and 3 screens) in §5 (#117) (renumbered from 0.6: PR #127 (NFR-11) used 0.6 first) |
 | 0.8 | 2026-12-03 | ILoveSiesta | Final release preparation `v1.0.0` (#119): §1 PRs after `v0.3.0`; §2 F-10..F-12 merged and re-run on the release-preparation code; §3 and §4.2 the final regression; §5 status of every item; §6.2 known limitations at the final release |
 | 0.9 | 2026-12-03 | phet526 | Record `TEST-08-19` test timing fix (#130, `54a87af`) in §1 and §5, remove the resolved `TEST-08-19` row from §6.2 Known limitations (recorded in `docs/change-register.md` §3), and update #119 PR/merge (`#129` → `44388ba`) in §1 |
+| 0.10 | 2026-12-10 | ILoveSiesta | Partner re-test of `v1.0.0` done (#118, Accepted with documented minor limitations); §1 and §5 the fix for its Minor finding #133 and the planned `v1.0.1`; §2 F-10 evidence; §6.2 updated |
+| 0.11 | 2026-12-10 | ILoveSiesta | `v1.0.1` release preparation (#135): §1 PR #134 merged and the `v1.0.1` issues; §4.3 regression on the release-preparation code |
 
 Staging branch: `sprint-3`, opened from the Sprint 2 release `v0.2.0` (`7c3a970`) on 2026-11-21 (#81, PR #82). It
 stays open until the final release `v1.0.0`. Scope and dates: [`../plan.md`](../plan.md) v0.7. Findings and
@@ -43,14 +45,17 @@ the other student before merging, and was merged with a merge commit.
 | TD-01 cross-sprint E2E journey | [`E2E-cross-sprint-journey.md`](E2E-cross-sprint-journey.md) | #117 | #128 | ILoveSiesta → phet526 | `2411b8e` |
 | Final release preparation (footer `CPMS v1.0.0`, documents, UAT plan v0.5) | — | #119 | #129 | ILoveSiesta → phet526 | `44388ba` |
 | Test timing fix for `TEST-08-19`, `TEST-03-29`, `TEST-13-22`, `TEST-07-09` (`RouteStateReset.test.tsx`) | — | #130 | this PR | phet526 → ILoveSiesta | — |
-| Final release `sprint-3` → `main`, tag `v1.0.0`, deployment checks | — | #120 | planned | ILoveSiesta, phet526 | — |
+| Final release `sprint-3` → `main`, tag `v1.0.0`, deployment checks | — | #120 | #132 | ILoveSiesta → phet526 | `1e7e930` on `main` (tag `v1.0.0`) |
+| Partner finding #133: scrolled supervisor progress board (F-10 v0.6) | [`F-10-progress-board.md`](F-10-progress-board.md) | #133 | #134 | ILoveSiesta → phet526 | `54daf50` |
+| Fix release preparation (footer `CPMS v1.0.1`, UAT plan v0.6 re-test note) | — | #135 | this PR | ILoveSiesta → phet526 | — |
+| Fix release `sprint-3` → `main`, tag `v1.0.1`, partner re-test, deployment checks | — | #136 | planned | ILoveSiesta, phet526 | — |
 
 ## 2. Sprint 3 feature status
 
 | Feature | Requirements | AC | Status | Evidence |
 |---|---|---|---|---|
 | F-13 Team management | FR-07, BR-10, BR-14, NFR-08 | AC-13-01..AC-13-15 | **Tested**; post-deployment checks on `v0.3.0` PASS (PD3-10, PD3-11, PD3-13, PD3-15, and NFR08-01/02 after a redeploy that ran the seed; #85 comment 7130573242). Independent acceptance by the partner team is planned on the final release (§5) | Contract `26b20bc` → RED `eae26bf` (server 11 failed: routes and validation functions missing) → implementation `0f39b85`. Fixes found in review followed the same order: RED `a1632b9` (case-insensitive duplicate names, INT4 ids, concurrent creation) and RED for TEST-13-19 (`cpms-migrate` seed re-run restoring removed memberships) before each fix. TEST-13-01..TEST-13-20 pass on `1397c2e` (CI 45005779308); TEST-13-21 (#94) and TEST-13-22 (#102) added later. E2E `e2e/f13-team-management.spec.ts` |
-| F-10 Progress board | FR-21 | AC-10-01..AC-10-07 | **Tested** on `4acbc3f` (#112, PR #123 merged `1c4155b`); re-run on the release-preparation code (§4.2); ships in `v1.0.0` | RED `a4c3561` (CI `46928796008`) → GREEN `af2fb03` (CI `46929513964`); TEST-10-01..TEST-10-08 pass; review fixes `d53681b`, `4acbc3f` |
+| F-10 Progress board | FR-21 | AC-10-01..AC-10-08 | **Tested** on `4acbc3f` (#112, PR #123 merged `1c4155b`); released in `v1.0.0` and re-tested by the partner team (UAT-12 PASS with Minor finding #133); AC-10-08 added for #133 (RED `cf3d5cb` → GREEN `105190d`) | RED `a4c3561` (CI `46928796008`) → GREEN `af2fb03` (CI `46929513964`); TEST-10-01..TEST-10-08 pass; review fixes `d53681b`, `4acbc3f` |
 | F-11 Summary report | FR-22, NFR-10 | AC-11-01..AC-11-08 | **Tested** on `61d2356`, re-run with F-10 merged on `e13f745` (#113, PR #124 merged `2924f29`); re-run on the release-preparation code (§4.2); ships in `v1.0.0` | Contract v0.2 `a443a82` → RED `6a077cb` → GREEN `764d6b9`; TEST-11-01..08 and TEST-11-10 pass; TEST-11-09 measured for 3 of 4 endpoints on `e13f745` and for all 4 on `3a33af1` (with F-12, #114) |
 | F-12 Submission filter | FR-23 | AC-12-01..AC-12-10 | **Tested** on `3a33af1` (#114, PR #125 merged `2366b64`); re-run on the release-preparation code (§4.2); ships in `v1.0.0` | Contract v0.3 `d448bc8` → RED `c9c5b21` → GREEN `3a33af1`; TEST-12-01..TEST-12-11 pass |
 | SR-05 Performance (NFR-10) | NFR-10 | AC-11-08 | **Tested** for all 4 endpoints on `3a33af1`: p95 `/api/reports/summary` 15.9 ms, `/api/board` 14.7 ms, `/api/submissions` 31.5 ms, `/api/teams/:id/milestones` 10.4 ms (limit 500 ms) | `npm run test:perf --prefix server`; on the release-preparation code `2cd260e`: p95 summary 16.6 ms, board 17.9 ms, submissions 30.0 ms, team milestones 12.3 ms (§4.2) |
@@ -94,6 +99,10 @@ Checked on `chore/v1.0.0-prep` (#119). The code is `2cd260e` (= `sprint-3` `2411
 - [ ] README fresh setup on another machine (NFR-07), checked by the reviewer (#120)
 - [ ] Independent re-test by the partner team on the deployed `v1.0.0` with tester and release ID (#118)
 
+### 4.3 Fix release `v1.0.1`
+
+`v1.0.1` = `v1.0.0` + the fix for the partner finding #133 (PR #134) + footer `CPMS v1.0.1`. Checked on `chore/v1.0.1-prep` (#135), code `585523d`: `npm run build` OK; `npm test` server **232 passed** (35 files) and client **77 passed** (20 files); `npm run test:e2e` **21 passed in 5 of 6 runs; in 1 run TEST-08-23 (c) timed out on a blank page from the local Vite dev server (the known local-environment issue, register §4), then 21 passed in each of the next 3 runs** on a throwaway database (ports 3197/5197); `python -m unittest discover -s deploy/tests -p "test_*.py"` **17 OK**; `npm run test:perf --prefix server` NFR-10 p95 summary 14.8 ms, board 15.3 ms, submissions 30.2 ms, team milestones 11.6 ms (limit 500 ms); apart from that one run, 0 failed and 0 skipped. The release, the partner re-test of #133, the post-deployment checks, NFR-08 and NFR-07 are done on the released `v1.0.1` (#136); the unticked items of §4.2 move there.
+
 ## 5. Remaining work to the final release (13 Dec)
 
 Owners and dates were first planned at the release candidate (v0.1 of this file) to finish F-10..F-12 before
@@ -113,7 +122,7 @@ are targets, not commitments.
 | TD-01 browser E2E for Sprint 2 and 3 screens | **Done** (#117, `e6d3142`): `TEST-E2E-03` (`e2e/sprint2-3-journey.spec.ts`) goes through F-05..F-12 and removes its own data; full E2E suite 19 passed ×3 | — | ILoveSiesta | F-10..F-12 merged | 11 Dec (met 3 Dec) |
 | TD-02 NFR-05 forced 5xx shape | **Done** (#116, `cdeb96b`, CI `47044774251`): covered by `TEST-90-13`, `TEST-01-15`, `TEST-01-15u`, and `TEST-NFR05-01` (`server/tests/unit/error-shape.test.ts`) | — | phet526 | — | 10 Dec (met 3 Dec) |
 | Rare test failures not reproduced | E2E "Failed to fetch" / "Cannot reach the server": TEST-13-15 1 of 69 runs (`c553148`), TEST-E2E-03 1 of about 70 runs (#117); not seen again in 60+ further runs each. UI test TEST-08-19 timing issue was fixed in #130 (`54a87af`, register §3) | Watch E2E in every regression; open a defect with the log if a failure is seen again | ILoveSiesta, phet526 | — | each release |
-| Independent UAT re-test (Final §3.4) | Lab 6 cases UAT-01..07 accepted on `v0.1.2`; UAT plan v0.5 with UAT-08..UAT-14 ready and dry-run (#119) | Handoff to the partner team; they run UAT-01..UAT-14 on the deployed `v1.0.0`; triage, fix and re-test findings (#118) | ILoveSiesta, phet526 | `v1.0.0` deployed (#120) | 12 Dec (was 10 Dec) |
+| Independent UAT re-test (Final §3.4) | Lab 6 cases UAT-01..07 accepted on `v0.1.2`; UAT plan v0.5 with UAT-08..UAT-14 ready and dry-run (#119) | **Done on `v1.0.0`** (2026-12-09/10, #118): UAT-01..UAT-14 PASS, Accepted with documented minor limitations; Minor finding #133 fixed on this PR → `v1.0.1`, then the partner re-tests the UAT-12 board step | ILoveSiesta, phet526 | `v1.0.0` deployed (#120) | 12 Dec (met 10 Dec; re-test of `v1.0.1` 12 Dec) |
 | Final release `v1.0.0`, demonstration video, final PDF | Release preparation #119 (#129 → `44388ba`); #130 (this PR) | Release PR, deploy, post-deployment checks (#120); video with both students; final report | ILoveSiesta, phet526 | All items above | release 11 Dec; video and PDF 13 Dec (was 12–13 Dec) |
 
 ## 6. Known limitations
@@ -133,7 +142,7 @@ The first three rows are resolved for `v1.0.0` (§2, register §3.1); the last o
 
 | Item | Impact | Plan |
 |---|---|---|
-| Independent re-test of `v1.0.0` not done yet | Acceptance of Sprint 2–3 features by another team is still open | #118 after #120; results in the issue and the final report |
+| Partner re-test of the `v1.0.1` fix (#133) not done yet | Acceptance of `v1.0.0` is recorded (Accepted with documented minor limitations); the board fix still needs the partner's re-test | Re-test of the UAT-12 board step on `v1.0.1` (#118) |
 | Rare test failures not reproduced (§5) | A regression run can fail once without a product fault | Watch; a recurrence with a log becomes a defect issue |
 | No delete operation for milestones, submissions, feedback or teams (by design, SRS) | Test data stays on the deployed release (our checks and UAT runs use their own named milestones and teams) | Accepted |
 | E2E tests and local browser checks leave timestamped data in the dev database (TEST-E2E-03 removes its own) | Repeated runs add milestones, submissions and teams to the dev data | Accepted (as in Sprints 1 and 2) |

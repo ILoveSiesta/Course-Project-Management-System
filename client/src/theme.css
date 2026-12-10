@@ -576,6 +576,17 @@ a:hover {
   position: sticky;
   left: 0;
   z-index: 2;
+  box-shadow: inset -1px 0 0 var(--color-border);
+}
+
+/* #133: a long column title shows at most 3 lines; the full title stays in the cell text and its title attribute. */
+.board-col-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .board-table th[scope="row"] {
@@ -586,6 +597,15 @@ a:hover {
   left: 0;
   background: var(--color-surface);
   z-index: 1;
+  box-shadow: inset -1px 0 0 var(--color-border);
+}
+
+.board-empty-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-muted);
 }
 
 .board-table td {
